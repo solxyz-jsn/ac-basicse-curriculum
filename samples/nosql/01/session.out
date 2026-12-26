@@ -1,0 +1,21 @@
+# ログインしたとき、AP サーバー 1 が書く。30 分さわらなければ消える
+> HSET session:9f3a user sato cart 2
+2
+> EXPIRE session:9f3a 1800
+1
+# 次の要求は、AP サーバー 2 に届いた。同じ中身が読める
+> HGETALL session:9f3a
+user
+sato
+cart
+2
+# さわるたびに、残り時間を 30 分に戻す
+> EXPIRE session:9f3a 1800
+1
+> TTL session:9f3a
+1800
+# ログアウト
+> DEL session:9f3a
+1
+> EXISTS session:9f3a
+0

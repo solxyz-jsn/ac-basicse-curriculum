@@ -1,0 +1,18 @@
+                 QUERY PLAN                  
+---------------------------------------------
+ Seq Scan on item (actual rows=1.00 loops=1)
+   Filter: (name ~~ '%c4ca42%'::text)
+   Rows Removed by Filter: 199999
+   Buffers: shared hit=1870
+
+                           QUERY PLAN                            
+-----------------------------------------------------------------
+ Bitmap Heap Scan on item (actual rows=1.00 loops=1)
+   Recheck Cond: (name ~~ '%c4ca42%'::text)
+   Rows Removed by Index Recheck: 1
+   Heap Blocks: exact=2
+   Buffers: shared hit=15
+   ->  Bitmap Index Scan on item_name (actual rows=2.00 loops=1)
+         Index Cond: (name ~~ '%c4ca42%'::text)
+         Index Searches: 1
+         Buffers: shared hit=13

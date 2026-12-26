@@ -116,6 +116,7 @@ import MockSwap from './figures/MockSwap.vue'
 - 監視(`samples/monitor/`): トレースの時間と番号は、毎回変わるので標準エラー出力に分ける
 - 性能試験(`samples/perf-test/`): `01/run.sh` が JMeter を取得してハッシュ値を確かめ、同じフォルダの `App.java` だけに負荷をかける。時間の値は標準エラー出力に分け、目標に対する○×と回数だけを `.out` と比べる
 - はじめは不合格になる演習の点検は `check.sh` にする。`test.sh` という名前のものは、CI がすべて動かし、失敗とみなす
+- キャッシュと全文検索(`samples/nosql/`): `lib.sh` が Redis と OpenSearch のコンテナを用意し、毎回空にする。`<名前>.sh` の出力を `.out` と比べる。消えた件数のように毎回変わる値は、標準エラー出力に分ける
 - 静的解析(`samples/static/`)と依存関係(`samples/deps/`): 道具の出力は、毎回同じになる部分だけを `.out` に残す。脆弱性の情報は、調べた時点のものを JSON で置き、テストのたびに外へ聞きに行かない
 - Docker(`samples/docker/`): `test.sh` が箱を作り、動かし、片付ける。起動や停止の時間は出力に含めない。ECS と Kubernetes は動かさず、決まりをまねる `Main.java` で確かめる
 - OpenAPI(`samples/openapi/`)、TypeScript(`samples/ts/`)、SPA(`samples/spa/`): `npm ci` で入る部品を使う。画面は `check.mjs` が Chrome で操作して確かめる。YAML の項目名に `no` や `yes` を使わない(真偽の値と読まれることがある)
