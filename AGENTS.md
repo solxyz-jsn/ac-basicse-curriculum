@@ -122,7 +122,8 @@ import MockSwap from './figures/MockSwap.vue'
 - AI の出力(`samples/ai-assist/`、`samples/ai-docs/`): AI は呼び出さない。「AI が作りそうなもの」として教材用に書いた例だと、本文で必ず断る
 - ほかのサーバーへ送る手順(`samples/integration/02/`): `samples/linux` の練習用サーバーを受け取る側として使う
 - 手元で動かせない製品(Oracle、MySQL、SQL Server など): 動かしたとは書かない。公式の説明書へのリンクを付け、似た動きを別の製品で作ったものには「まねる」と書く
-- 設計書の例(`samples/basic-design/`): 設計書は `.txt`、点検できる表は `.csv` にし、表を点検する `Main.java` を同じフォルダに置く
+- 移行(`samples/migration/`): `run.sh` が `01/setup.sql` の移行元のデータを作り直してから SQL を動かす。DB は `samples/db-lab` のものを使う
+- 設計書の例(`samples/basic-design/`、`samples/req/`): 設計書は `.txt`、点検できる表は `.csv` にし、表を点検する `Main.java` を同じフォルダに置く
 - 並行処理(`samples/concurrency/`): 不具合を起こすサンプルは、`CountDownLatch` や待ちで処理が必ず重なるようにし、毎回同じ結果にする。毎回変わる件数や時間は、標準エラー出力に分ける
 - JVM(`samples/jvm/`): わざと落とす、固まらせるプログラムは `Main.java` にせず、`test.sh` が終了コードやダンプを確かめる。落とすものには `-Xmx` と `-XX:+ExitOnOutOfMemoryError` を付ける(付けないと、落ちずに固まることがある)
 - SQL の性能(`samples/db-perf/`): `run.sh` が `setup.sql` のデータを毎回作り直して `.sql` を動かす。比べるのは、時間ではなく読んだブロックの数。`UPDATE=1 bash test.sh` で `.out` を書き直せる
