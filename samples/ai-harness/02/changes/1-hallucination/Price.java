@@ -1,0 +1,10 @@
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
+/** 仕様: 10 個以上で 5% 引き。端数は切り捨て */
+class Price {
+    static BigDecimal total(BigDecimal unit, int quantity) {
+        BigDecimal rate = DiscountRates.of(quantity);
+        return unit.multiply(BigDecimal.valueOf(quantity)).multiply(rate).setScale(0, RoundingMode.DOWN);
+    }
+}

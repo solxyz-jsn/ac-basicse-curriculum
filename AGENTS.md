@@ -124,6 +124,7 @@ import MockSwap from './figures/MockSwap.vue'
 - サポートの終わった製品(`samples/legacy/`): 取得も実行もしない。動きをまねた `Main.java` を置き、本文で「まねた」と断る
 - 帳票(`samples/report/`): `lib.sh` の `run` でクラスを動かす。できた PDF は、位置を取り出して調べ、画像にして目でも見る。文字は `fonts/` のもの(使用条件の `OFL.txt` も一緒に置く)を使う
 - AI の出力(`samples/ai-assist/`、`samples/ai-docs/`): AI は呼び出さない。「AI が作りそうなもの」として教材用に書いた例だと、本文で必ず断る
+- エージェント運用(`samples/ai-harness/`): AI は呼び出さない。AI の変更の代わりに `02/changes/` の例を、AI の代わりに決まった順で道具を呼ぶ `03/host.mjs` を使う。MCP の部品は `03/package.json` にだけ入れる(`npm ci` は `test.sh` が動かす)
 - ほかのサーバーへ送る手順(`samples/integration/02/`): `samples/linux` の練習用サーバーを受け取る側として使う
 - 手元で動かせない製品(Oracle、MySQL、SQL Server など): 動かしたとは書かない。公式の説明書へのリンクを付け、似た動きを別の製品で作ったものには「まねる」と書く
 - 移行(`samples/migration/`): `run.sh` が `01/setup.sql` の移行元のデータを作り直してから SQL を動かす。DB は `samples/db-lab` のものを使う
