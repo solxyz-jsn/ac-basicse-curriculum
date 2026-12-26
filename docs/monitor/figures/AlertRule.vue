@@ -22,7 +22,7 @@ const y = (v: number) => 170 - (v - 50) * 3
         <button v-for="(k, i) in rules" :key="k.b" role="radio" :aria-checked="n === i" @click="n = i">{{ k.b }}</button>
       </div>
     </div>
-    <svg class="fx" viewBox="0 0 680 212" role="img" aria-label="20 分間の CPU 使用率と、通知が出た時刻">
+    <svg class="fx" viewBox="0 0 680 200" role="img" aria-label="20 分間の CPU 使用率と、通知が出た時刻">
       <line class="line bad dash" x1="56" x2="664" :y1="y(80)" :y2="y(80)" />
       <text class="t-sub t-end" x="50" :y="y(80)">80%</text>
       <template v-if="n === 2">
@@ -34,8 +34,8 @@ const y = (v: number) => 170 - (v - 50) * 3
       <circle v-for="i in r.off" :key="'b' + i" class="box good" :cx="x(i)" :cy="y(cpu[i])" r="7" />
       <line class="line" x1="56" x2="664" y1="176" y2="176" />
       <text v-for="t in [0, 5, 10, 15]" :key="t" class="t-sub t-mid" :x="x(t)" y="190">{{ t }} 分</text>
-      <circle class="box bad" cx="420" cy="202" r="6" /><text class="t-sub" x="432" y="202">発生の通知</text>
-      <circle class="box good" cx="530" cy="202" r="6" /><text class="t-sub" x="542" y="202">復旧の通知</text>
+      <circle class="box bad" cx="440" cy="12" r="6" /><text class="t-sub" x="452" y="12">発生の通知</text>
+      <circle class="box good" cx="560" cy="12" r="6" /><text class="t-sub" x="572" y="12">復旧の通知</text>
       <text class="t-strong" :class="'t-' + r.c" x="60" y="12">通知 {{ r.on.length + r.off.length }} 通</text>
     </svg>
     <p class="fx-note">{{ r.n }}</p>

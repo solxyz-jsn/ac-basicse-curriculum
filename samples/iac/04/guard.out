@@ -1,0 +1,15 @@
+$ sed -i 's/count    = 3/count    = 4/' main.tf
+
+$ terraform show -json change.tfplan | node check-plan.mjs
+○ local_file.ap[3]: create
+続けてよい
+終了コード: 0
+
+$ sed -i 's/encrypted=false/encrypted=true/' main.tf
+
+$ terraform show -json change.tfplan | node check-plan.mjs
+○ local_file.ap[3]: create
+× terraform_data.orders_db: delete+create
+止める: データを持つものが消える。理由と手順を確かめる
+終了コード: 1
+

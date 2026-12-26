@@ -1,0 +1,9 @@
+{
+  "name": "iac-cdk",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "aws-cdk-lib": "2.279.0",
+    "constructs": "10.8.1"
+  }
+}

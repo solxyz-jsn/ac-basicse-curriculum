@@ -1,0 +1,52 @@
+$ echo "port=9090" > servers/ap1.conf
+
+$ terraform plan
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # local_file.ap["ap1"] will be created
+  + resource "local_file" "ap" {
+      + content              = <<-EOT
+            address=10.0.11.10
+            port=8080
+        EOT
+      + filename             = "servers/ap1.conf"
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+$ terraform apply
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # local_file.ap["ap1"] will be created
+  + resource "local_file" "ap" {
+      + content              = <<-EOT
+            address=10.0.11.10
+            port=8080
+        EOT
+      + filename             = "servers/ap1.conf"
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+local_file.ap["ap1"]: Creating...
+local_file.ap["ap1"]: Creation complete after 0s
+
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+backends = 2
+
+$ cat servers/ap1.conf
+address=10.0.11.10
+port=8080
+

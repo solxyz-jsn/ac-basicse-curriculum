@@ -18,3 +18,4 @@ samples/openapi/03/work/
 samples/spa/dist/
 samples/spa/exercise/dist/
 .DS_Store
+samples/iac/work/

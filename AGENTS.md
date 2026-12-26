@@ -112,6 +112,8 @@ import MockSwap from './figures/MockSwap.vue'
 - Web サーバーと AP サーバー(`samples/ap-server/`): `lib.sh` の `start_ap 番号` で `App.java` を、`start_web nginx 設定ファイル` で nginx か Apache のコンテナを起動し、`get` で応答を、`weblog` で Web サーバーの失敗の記録を出す。Tomcat は `02/tomcat.sh` が決まった版を取得し、ハッシュ値を確かめて `02/work/` に置く
 - CI の設定(`samples/cicd/`): 本物の GitHub Actions では動かさない。`run.mjs` が `run:` の行を手元で順に動かす。本文では「まねる」と書く
 - AWS(`samples/aws/`): **アカウントにはつながない。** 決まりをまねるプログラムと、CloudFormation のテンプレートを置く。テンプレートは `cfn-lint` と `review.mjs` で調べるだけで、作ったとは書かない。料金の数値は書かない
+- IaC(`samples/iac/`): AWS にはつながず、ファイルを作るプロバイダーで動かす。`lib.sh` が Terraform をコンテナで動かし、プロバイダーは公式の配布元から決まった版を取得してハッシュ値を確かめる。`<名前>.sh` の出力を、行の順番を並べ替えてから `.out` と比べる
+- 監視(`samples/monitor/`): トレースの時間と番号は、毎回変わるので標準エラー出力に分ける
 - 静的解析(`samples/static/`)と依存関係(`samples/deps/`): 道具の出力は、毎回同じになる部分だけを `.out` に残す。脆弱性の情報は、調べた時点のものを JSON で置き、テストのたびに外へ聞きに行かない
 - Docker(`samples/docker/`): `test.sh` が箱を作り、動かし、片付ける。起動や停止の時間は出力に含めない。ECS と Kubernetes は動かさず、決まりをまねる `Main.java` で確かめる
 - OpenAPI(`samples/openapi/`)、TypeScript(`samples/ts/`)、SPA(`samples/spa/`): `npm ci` で入る部品を使う。画面は `check.mjs` が Chrome で操作して確かめる。YAML の項目名に `no` や `yes` を使わない(真偽の値と読まれることがある)
