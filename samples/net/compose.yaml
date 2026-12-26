@@ -2,11 +2,13 @@
 #   pc (自分の PC) → web (Web サーバー、80 番) → app (AP サーバー、8080 番)
 #   pc → proxy (プロキシ、3128 番) → web
 # dns_search: 会社の PC では、名前の後ろに社内のドメインを足して探す設定がある。それを引き継がないようにする
+# dns: 練習環境にない名前は、外の DNS ではなく proxy の dns.sh に聞く。外とのつながり具合で、答えが変わらないようにする
 name: net-lab
 services:
   pc:
     image: alpine:3.24
     dns_search: ["."]
+    dns: [172.28.10.40]
     command: sleep infinity
     init: true
     volumes: ["./lab:/lab:ro"]
@@ -14,6 +16,7 @@ services:
   web:
     image: alpine:3.24
     dns_search: ["."]
+    dns: [172.28.10.40]
     command: sh /lab/serve.sh 80 web.sh
     init: true
     cap_add: [NET_ADMIN]   # 通信を捨てる FW の代わりをさせるため
@@ -22,6 +25,7 @@ services:
   app:
     image: alpine:3.24
     dns_search: ["."]
+    dns: [172.28.10.40]
     command: sh /lab/serve.sh 8080 app.sh
     init: true
     volumes: ["./lab:/lab:ro"]
@@ -29,7 +33,8 @@ services:
   proxy:
     image: alpine:3.24
     dns_search: ["."]
-    command: sh /lab/serve.sh 3128 proxy.sh
+    dns: [172.28.10.40]
+    command: sh -c "while :; do nc -lu -p 53 -e sh /lab/dns.sh; done & exec sh /lab/serve.sh 3128 proxy.sh"
     init: true
     volumes: ["./lab:/lab:ro"]
     networks: { office: { ipv4_address: 172.28.10.40 } }
