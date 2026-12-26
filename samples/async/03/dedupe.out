@@ -1,0 +1,27 @@
+ message_id 
+------------
+ m1
+(1 row)
+
+ message_id 
+------------
+(0 rows)
+
+ quantity 
+----------
+       90
+(1 row)
+
+ quantity | version 
+----------+---------
+       70 |       3
+(1 row)
+
+ quantity | version 
+----------+---------
+(0 rows)
+
+ quantity | version 
+----------+---------
+       70 |       3
+(1 row)
