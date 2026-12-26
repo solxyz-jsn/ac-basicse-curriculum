@@ -13,7 +13,7 @@ scripts=(0[134]/*.sh)
 for script in "${scripts[@]}"; do
   (cd "$(dirname "$script")" && bash "$(basename "$script")" > "$tmp/${script//\//-}" 2>&1) &
 done
-bash exercise/test.sh > "$tmp/before" 2>&1 &
+bash exercise/check.sh > "$tmp/before" 2>&1 &
 wait
 for script in "${scripts[@]}"; do echo "-- $script"; compare "${script%.sh}.out" "$tmp/${script//\//-}"; done
 echo "-- 02"
@@ -23,5 +23,5 @@ compare 02/app.out "$tmp/app"
 if command -v cfn-lint > /dev/null; then cfn-lint -r ap-northeast-1 -t 02/queue.yaml || fail=1; fi
 echo "-- exercise"
 compare exercise/before.out "$tmp/before"
-bash exercise/test.sh answer || fail=1
+bash exercise/check.sh answer || fail=1
 exit $fail

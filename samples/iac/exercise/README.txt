@@ -8,9 +8,9 @@ main.tf は、前任者が書いたものです。次の 4 つを直してくだ
   4. プロバイダーの版を固定すること
 
 確かめ方
-  bash test.sh        まず動かして、何が不合格かを見る
+  bash check.sh        まず動かして、何が不合格かを見る
   直したら、もう一度動かす。4 つとも○になれば終わり
 
-変数の名前は ap_servers、env、db_password にしてください(test.sh が使います)。
-test.sh は、テスト用の値を TF_VAR_env などの環境変数で渡します。
+変数の名前は ap_servers、env、db_password にしてください(check.sh が使います)。
+check.sh は、テスト用の値を TF_VAR_env などの環境変数で渡します。
 答えの例は answer/main.tf にあります。

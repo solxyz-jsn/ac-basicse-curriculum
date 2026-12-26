@@ -19,3 +19,5 @@ samples/spa/dist/
 samples/spa/exercise/dist/
 .DS_Store
 samples/iac/work/
+samples/perf-test/01/work/
+samples/perf-test/01/gatling/target/

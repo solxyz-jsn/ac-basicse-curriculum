@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# main.tf が、4 つの条件を満たすかを調べる。使い方: bash test.sh [answer]
+# main.tf が、4 つの条件を満たすかを調べる。使い方: bash check.sh [answer]
 cd "$(dirname "$0")/$1" || exit 1
 . "$(git rev-parse --show-toplevel)/samples/iac/lib.sh"
 fail=0
