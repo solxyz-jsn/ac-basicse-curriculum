@@ -1,0 +1,35 @@
+                                  QUERY PLAN                                   
+-------------------------------------------------------------------------------
+ Limit (actual rows=10.00 loops=1)
+   Buffers: shared hit=467 read=139
+   ->  Index Scan Backward using by_date on orders (actual rows=10.00 loops=1)
+         Filter: (customer_id = 100)
+         Rows Removed by Filter: 49770
+         Index Searches: 1
+         Buffers: shared hit=467 read=139
+
+                                   QUERY PLAN                                   
+--------------------------------------------------------------------------------
+ Limit (actual rows=10.00 loops=1)
+   Buffers: shared hit=40 read=2
+   ->  Sort (actual rows=10.00 loops=1)
+         Sort Key: ordered_at DESC
+         Sort Method: top-N heapsort  Memory: 26kB
+         Buffers: shared hit=40 read=2
+         ->  Bitmap Heap Scan on orders (actual rows=40.00 loops=1)
+               Recheck Cond: (customer_id = 100)
+               Heap Blocks: exact=40
+               Buffers: shared hit=40 read=2
+               ->  Bitmap Index Scan on by_customer (actual rows=40.00 loops=1)
+                     Index Cond: (customer_id = 100)
+                     Index Searches: 1
+                     Buffers: shared read=2
+
+                                       QUERY PLAN                                       
+----------------------------------------------------------------------------------------
+ Limit (actual rows=10.00 loops=1)
+   Buffers: shared hit=10 read=3
+   ->  Index Scan Backward using by_customer_date on orders (actual rows=10.00 loops=1)
+         Index Cond: (customer_id = 100)
+         Index Searches: 1
+         Buffers: shared hit=10 read=3

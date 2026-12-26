@@ -1,0 +1,17 @@
+                              QUERY PLAN                               
+-----------------------------------------------------------------------
+ Index Scan using only_waiting on orders (actual rows=1000.00 loops=1)
+   Index Searches: 1
+   Buffers: shared hit=1000 read=4
+
+                     QUERY PLAN                     
+----------------------------------------------------
+ Seq Scan on orders (actual rows=199000.00 loops=1)
+   Filter: (status = '出荷済'::text)
+   Rows Removed by Filter: 1000
+   Buffers: shared hit=1870
+
+     索引     | ブロック数 
+--------------+------------
+ all_status   |        175
+ only_waiting |          5

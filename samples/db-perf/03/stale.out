@@ -1,0 +1,27 @@
+                                                       QUERY PLAN                                                       
+------------------------------------------------------------------------------------------------------------------------
+ Nested Loop  (cost=0.70..12.82 rows=1 width=22) (actual rows=50000.00 loops=1)
+   Buffers: shared hit=150510
+   ->  Index Scan using orders_status on orders o  (cost=0.42..4.52 rows=1 width=13) (actual rows=50000.00 loops=1)
+         Index Cond: (status = '取込済'::text)
+         Index Searches: 1
+         Buffers: shared hit=510
+   ->  Index Scan using customers_pkey on customers c  (cost=0.28..8.30 rows=1 width=17) (actual rows=1.00 loops=50000)
+         Index Cond: (id = o.customer_id)
+         Index Searches: 50000
+         Buffers: shared hit=150000
+
+                                                        QUERY PLAN                                                         
+---------------------------------------------------------------------------------------------------------------------------
+ Hash Join  (cost=148.92..1976.88 rows=50000 width=22) (actual rows=50000.00 loops=1)
+   Hash Cond: (o.customer_id = c.id)
+   Buffers: shared hit=546
+   ->  Index Scan using orders_status on orders o  (cost=0.42..1697.01 rows=50000 width=13) (actual rows=50000.00 loops=1)
+         Index Cond: (status = '取込済'::text)
+         Index Searches: 1
+         Buffers: shared hit=510
+   ->  Hash  (cost=86.00..86.00 rows=5000 width=17) (actual rows=5000.00 loops=1)
+         Buckets: 8192  Batches: 1  Memory Usage: 318kB
+         Buffers: shared hit=36
+         ->  Seq Scan on customers c  (cost=0.00..86.00 rows=5000 width=17) (actual rows=5000.00 loops=1)
+               Buffers: shared hit=36

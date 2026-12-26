@@ -1,0 +1,10 @@
+ 記録を消した 
+--------------
+ t
+
+ 回数 | 1 回のブロック | 合計のブロック |                              SQL                               
+------+----------------+----------------+----------------------------------------------------------------
+ 1000 |              4 |           4000 | SELECT count(*) FROM order_lines WHERE order_id = $1
+    2 |           1870 |           3740 | SELECT sum(amount) FROM orders WHERE to_char(ordered_at, $1) =
+ 1000 |              3 |           3000 | SELECT name FROM customers WHERE id = $1
+    1 |             42 |             42 | SELECT order_no FROM orders WHERE customer_id = $1

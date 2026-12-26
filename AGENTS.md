@@ -121,6 +121,9 @@ import MockSwap from './figures/MockSwap.vue'
 - ほかのサーバーへ送る手順(`samples/integration/02/`): `samples/linux` の練習用サーバーを受け取る側として使う
 - 手元で動かせない製品(Oracle、MySQL、SQL Server など): 動かしたとは書かない。公式の説明書へのリンクを付け、似た動きを別の製品で作ったものには「まねる」と書く
 - 設計書の例(`samples/basic-design/`): 設計書は `.txt`、点検できる表は `.csv` にし、表を点検する `Main.java` を同じフォルダに置く
+- 並行処理(`samples/concurrency/`): 不具合を起こすサンプルは、`CountDownLatch` や待ちで処理が必ず重なるようにし、毎回同じ結果にする。毎回変わる件数や時間は、標準エラー出力に分ける
+- JVM(`samples/jvm/`): わざと落とす、固まらせるプログラムは `Main.java` にせず、`test.sh` が終了コードやダンプを確かめる。落とすものには `-Xmx` と `-XX:+ExitOnOutOfMemoryError` を付ける(付けないと、落ちずに固まることがある)
+- SQL の性能(`samples/db-perf/`): `run.sh` が `setup.sql` のデータを毎回作り直して `.sql` を動かす。比べるのは、時間ではなく読んだブロックの数。`UPDATE=1 bash test.sh` で `.out` を書き直せる
 - 1 ファイルのプログラム(`samples/<roadmapId>/<レッスン番号>/Main.java`): `java Main.java` の出力を同じフォルダの `expected.txt` に置く
 - SQL(`samples/sql/lessons/<レッスン番号>/*.sql`): psql の出力を同じ名前の `.out` に置く。本文では `<<< ....out{txt}` で結果も取り込む。`samples/sql` の Maven のテストが、PostgreSQL のコンテナで全ファイルを実行して `.out` と比べる。データを変える SQL は `ROLLBACK` で終える
 - Java は Java 21 以降の構文で書く。出力をコメントに書くときは、実際に動かした結果を写す
