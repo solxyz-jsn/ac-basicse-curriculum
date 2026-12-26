@@ -29,6 +29,8 @@ start_web() {
   local image=nginx:1.30-alpine-slim conf=/etc/nginx/conf.d/default.conf html=/usr/share/nginx/html
   [ "$1" = apache ] && image=httpd:2.4-alpine conf=/usr/local/apache2/conf/httpd.conf html=/usr/local/apache2/htdocs
   docker rm -f ap-lab-web > /dev/null 2>&1
+  # はじめての取得の経過が、結果に混ざらないようにする
+  docker image inspect "$image" > /dev/null 2>&1 || docker pull -q "$image" > /dev/null || exit 1
   docker run -d --name ap-lab-web --add-host host.docker.internal:host-gateway -p 127.0.0.1:18088:80 \
     -v "$(cd "$(dirname "$2")" && pwd)/$(basename "$2"):$conf:ro" -v "$ROOT/html:$html:ro" "$image" > /dev/null || exit 1
   for _ in $(seq 50); do curl -s -o /dev/null "$URL/" && return; sleep 0.2; done

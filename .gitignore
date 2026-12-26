@@ -2,7 +2,7 @@ node_modules/
 docs/.vitepress/cache/
 docs/.vitepress/dist/
 samples/**/target/
-samples/**/orders.csv
+samples/java-basic/02/orders.csv
 samples/**/.gradle/
 samples/build/01/build/
 samples/build/04/work/
