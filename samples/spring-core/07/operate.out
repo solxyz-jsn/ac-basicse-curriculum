@@ -1,0 +1,17 @@
+# 2 件登録してから、件数を見る
+$ curl -i http://localhost:8080/actuator/metrics/orders.registered
+HTTP/1.1 200 
+Content-Disposition: inline;filename=f.txt
+Content-Type: application/vnd.spring-boot.actuator.v3+json
+{"availableTags":[],"measurements":[{"statistic":"COUNT","value":2.0}],"name":"orders.registered"}
+
+# 止めずに、ログを詳しくする
+$ curl -i -H 'Content-Type: application/json' -d '{"configuredLevel": "DEBUG"}' http://localhost:8080/actuator/loggers/com.example.orders
+HTTP/1.1 204 
+
+    [アプリ] DEBUG 受注を登録しました
+# 見せると決めていないもの
+$ curl -i http://localhost:8080/actuator/env
+HTTP/1.1 404 
+Content-Type: application/json
+{"timestamp":"…","status":404,"error":"Not Found","path":"/actuator/env"}

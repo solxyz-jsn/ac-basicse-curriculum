@@ -1,0 +1,15 @@
+画面 G010
+  jp.example.order.OrderListLogic
+    SELORD01  SELECT T_ORDER、M_CUSTOMER
+    SELSEC01  SELECT M_SECTION
+画面 G020
+  jp.example.order.OrderEntryLogic
+    INSORD01  INSERT T_ORDER
+    UPDSTK01  UPDATE T_STOCK
+    jp.example.order.UrgentMailLogic
+      SELUSR01  SELECT M_USER
+画面 G030
+  jp.example.stock.StockListLogic
+    SELSTK01  SELECT T_STOCK
+文字では追えなかった所 [jp.example.order.UrgentMailLogic の変数 id]
+どこからも見つからなかった SQL [DELORD01, INSLOG01]

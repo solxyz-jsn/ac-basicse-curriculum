@@ -1,0 +1,14 @@
+ text_type | char_type 
+-----------+-----------
+ f         | t
+(1 row)
+
+ without_trim 
+--------------
+            1
+(1 row)
+
+ with_trim 
+-----------
+         2
+(1 row)

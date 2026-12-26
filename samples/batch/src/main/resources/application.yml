@@ -1,0 +1,21 @@
+# 接続先は samples/db-lab の練習用の DB
+spring:
+  main:
+    banner-mode: "off"
+    web-application-type: none
+  datasource:
+    url: jdbc:postgresql://localhost:15432/lab
+    username: app
+    password: app
+  batch:
+    job:
+      enabled: false          # 起動は JobRunner が受け持つ(終了コードを決めるため)
+    jdbc:
+      initialize-schema: always
+logging:
+  pattern:
+    console: "%-5level %m%n%ex{0}"
+  level:
+    root: "off"
+    com.example: info
+    com.example.batch.BatchApplication: warn

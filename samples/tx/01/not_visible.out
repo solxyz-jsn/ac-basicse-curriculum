@@ -1,0 +1,22 @@
+# 確定していない変更は、ほかの人には見えない
+A: BEGIN;
+     BEGIN
+A: UPDATE stock SET quantity = 7;
+     UPDATE 1
+A: SELECT quantity FROM stock;
+      quantity 
+     ----------
+             7
+     (1 row)
+B: SELECT quantity FROM stock;
+      quantity 
+     ----------
+            10
+     (1 row)
+A: COMMIT;
+     COMMIT
+B: SELECT quantity FROM stock;
+      quantity 
+     ----------
+             7
+     (1 row)

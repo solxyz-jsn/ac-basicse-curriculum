@@ -1,0 +1,11 @@
+# 今の最大値 + 1 で採番する。2 人が、同時に登録する
+準備: CREATE TABLE orders (order_no INTEGER PRIMARY KEY, customer TEXT NOT NULL);
+準備: INSERT INTO orders VALUES (1, '青葉商事'), (2, '若松工業');
+A: BEGIN;
+B: BEGIN;
+A: SELECT max(order_no) + 1 AS next FROM orders;
+B: SELECT max(order_no) + 1 AS next FROM orders;
+A: INSERT INTO orders VALUES (3, 'A の受注');
+B: INSERT INTO orders VALUES (3, 'B の受注');
+A: COMMIT;
+B: ROLLBACK;

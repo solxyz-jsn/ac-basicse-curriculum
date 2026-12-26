@@ -1,0 +1,29 @@
+[sato@ap01 ~]$ uptime
+ 13:28:37 up  2:52,  0 user,  load average: 0.27, 0.29, 0.27
+
+[sato@ap01 ~]$ ps -ef | grep "[o]rder"
+app         61     1  0 13:28 ?        00:00:00 bash /opt/order/bin/order.sh
+
+[sato@ap01 ~]$ top -b -n 1 | head -12
+top - 13:28:38 up  2:52,  0 user,  load average: 0.27, 0.29, 0.27
+Tasks:  17 total,   1 running,  16 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :  11949.4 total,   9580.1 free,   1090.0 used,   1526.2 buff/cache     
+MiB Swap:   1024.0 total,   1024.0 free,      0.0 used.  10859.4 avail Mem 
+
+  PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+    1 root      20   0   20012  11244   8940 S   0.0   0.1   0:00.09 systemd
+   21 root      20   0   24580   8624   7600 S   0.0   0.1   0:00.04 systemd-j+
+   29 root      20   0   15936   5636   4740 S   0.0   0.0   0:00.01 systemd-u+
+   35 root      20   0   16772   6536   5640 S   0.0   0.1   0:00.00 systemd-u+
+   36 root      20   0   16768   6524   5628 S   0.0   0.1   0:00.00 systemd-u+
+
+[sato@ap01 ~]$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:            11Gi       1.1Gi       9.4Gi        28Mi       1.5Gi        10Gi
+Swap:          1.0Gi          0B       1.0Gi
+
+[sato@ap01 ~]$ df -h /var/log/order
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs            16M  440K   16M   3% /var/log/order
+

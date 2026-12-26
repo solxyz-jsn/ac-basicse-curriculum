@@ -1,0 +1,28 @@
+# 当直は、必ず 1 人以上。2 人が同時に「もう 1 人いるから」と外れる
+A: BEGIN ISOLATION LEVEL REPEATABLE READ;
+     BEGIN
+B: BEGIN ISOLATION LEVEL REPEATABLE READ;
+     BEGIN
+A: SELECT count(*) FROM duty WHERE on_duty;
+      count 
+     -------
+          2
+     (1 row)
+B: SELECT count(*) FROM duty WHERE on_duty;
+      count 
+     -------
+          2
+     (1 row)
+A: UPDATE duty SET on_duty = false WHERE name = '佐藤';
+     UPDATE 1
+B: UPDATE duty SET on_duty = false WHERE name = '鈴木';
+     UPDATE 1
+A: COMMIT;
+     COMMIT
+B: COMMIT;
+     COMMIT
+A: SELECT count(*) FROM duty WHERE on_duty;
+      count 
+     -------
+          0
+     (1 row)

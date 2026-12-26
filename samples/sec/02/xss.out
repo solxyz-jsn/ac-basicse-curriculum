@@ -1,0 +1,9 @@
+$ curl -i -G --data-urlencode 'q=<script>alert(1)</script>' http://localhost:8080/bad/hello
+HTTP/1.1 200 
+Content-Type: text/html;charset=UTF-8
+<p>「<script>alert(1)</script>」の検索結果</p>
+
+$ curl -i -G --data-urlencode 'q=<script>alert(1)</script>' http://localhost:8080/good/hello
+HTTP/1.1 200 
+Content-Type: text/html;charset=UTF-8
+<p>「&lt;script&gt;alert(1)&lt;/script&gt;」の検索結果</p>

@@ -1,0 +1,37 @@
+# Web サーバーが自分で返す / AP サーバーに頼む
+$ curl -i http://localhost:18088/
+200
+<!doctype html><title>受注システム</title><p>Web サーバーが、自分で返したページ</p>
+$ curl -i http://localhost:18088/order/list
+200
+ap1: 注文の一覧
+
+# AP サーバーに届いたもの
+$ curl -i http://localhost:18088/order/headers
+200
+Host: localhost:18088
+X-Forwarded-Proto: https
+X-Forwarded-For: あり
+つないできた相手: Web サーバー
+$ curl -i http://localhost:18088/order/done
+302 → https://localhost:18088/order/list
+
+# AP サーバーが遅い(2 秒まで待つ設定で、3 秒かかる)
+$ curl -i http://localhost:18088/order/slow
+504
+504 Gateway Time-out
+    [web の error_log] upstream timed out (110: Operation timed out) while reading response header from upstream, server: , request: "GET /order/slow HTTP/1.1", upstream: "http://(ap1 の IP):18091/order/slow", host: "localhost:18088"
+
+# 大きなファイルを送る(1 MB まで)
+$ curl -i --data-binary @big -H Expect: http://localhost:18088/order/list
+413
+413 Request Entity Too Large
+
+# AP サーバーが止まっている
+$ curl -i http://localhost:18088/order/list
+502
+502 Bad Gateway
+    [web の error_log] connect() failed (111: Connection refused) while connecting to upstream, server: , request: "GET /order/list HTTP/1.1", upstream: "http://(ap1 の IP):18091/order/list", host: "localhost:18088"
+$ curl -i http://localhost:18088/
+200
+<!doctype html><title>受注システム</title><p>Web サーバーが、自分で返したページ</p>

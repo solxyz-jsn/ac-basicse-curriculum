@@ -1,0 +1,2 @@
+MAIL to=taro@example.com : 末尾 1234 のカードで再決済してください
+[hanako@example.com : 払込番号 9876-5432 でお支払いください]

@@ -1,0 +1,13 @@
+spring:
+  config:
+    import: file:../common.yml
+# #region jpa
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate              # 表は作らせず、合っているかだけを確かめる
+logging:
+  level:
+    org.hibernate.SQL: debug          # 発行した SQL
+    org.hibernate.orm.jdbc.bind: trace  # ? に入れた値
+# #endregion jpa

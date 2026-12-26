@@ -1,0 +1,25 @@
+# ログインすると、番号の入った Cookie が届く
+$ curl -s -D - -o /dev/null -d user=aoba http://localhost:8080/login
+HTTP/1.1 200 
+Set-Cookie: JSESSIONID=ID-1; Path=/; HttpOnly; SameSite=Lax
+Content-Type: text/plain;charset=UTF-8
+Content-Length: 25
+# Cookie を付けずに送る
+$ curl -s http://localhost:8080/me
+ログインしていません
+# Cookie を保存して(-c)、次から付けて送る(-b)
+$ curl -s -c aoba.txt -d user=aoba http://localhost:8080/login
+ログインしました
+$ curl -s -c wakamatsu.txt -d user=wakamatsu http://localhost:8080/login
+ログインしました
+$ curl -s -b aoba.txt http://localhost:8080/me
+aoba さん
+$ curl -s -b wakamatsu.txt http://localhost:8080/me
+wakamatsu さん
+# ログアウトすると、同じ Cookie を送っても入れない
+$ curl -s -b aoba.txt -X POST http://localhost:8080/logout
+ログアウトしました
+$ curl -s -b aoba.txt http://localhost:8080/me
+ログインしていません
+$ curl -s -b wakamatsu.txt http://localhost:8080/me
+wakamatsu さん

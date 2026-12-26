@@ -1,0 +1,10 @@
+    [アプリ] new HelloServlet
+    [アプリ] 起動しました
+$ curl -s http://localhost:8080/hello
+こんにちは、ゲストさん
+    [アプリ] init
+    [アプリ] doGet /hello
+$ curl -s 'http://localhost:8080/hello?name=%E9%9D%92%E8%91%89'
+こんにちは、青葉さん
+    [アプリ] doGet /hello
+    [アプリ] destroy

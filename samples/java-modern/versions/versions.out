@@ -1,0 +1,11 @@
+ラムダ、Stream、Optional: Java 8 から
+List.of: Java 9 から
+var: Java 10 から
+switch 式: Java 14 から
+テキストブロック: Java 15 から
+record: Java 16 から
+instanceof のパターン: Java 16 から
+Stream.toList(): Java 16 から
+sealed: Java 17 から
+switch のパターンマッチ: Java 21 から
+仮想スレッド: Java 21 から

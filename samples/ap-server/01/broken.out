@@ -1,0 +1,14 @@
+# 頼む先だけを書いた設定(plain.conf)
+$ curl -i http://localhost:18088/order/headers
+200
+Host: host.docker.internal:18091
+X-Forwarded-Proto: なし
+X-Forwarded-For: なし
+つないできた相手: Web サーバー
+$ curl -i http://localhost:18088/order/done
+302 → http://localhost/order/list
+
+# proxy_pass の最後に / を付けた設定(slash.conf)
+$ curl -i http://localhost:18088/order/list
+404
+ap1: /list はありません

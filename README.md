@@ -1,0 +1,44 @@
+# SIer Java カリキュラム
+
+SIer Javaフルスタック ロードマップの各項目(55 カリキュラム)の学習コンテンツを、静的サイトとしてビルドするリポジトリです。社内 eラーニングサイトから iframe で埋め込んで表示します。
+
+## はじめかた
+
+```bash
+npm install
+npm run dev        # http://localhost:5173 でプレビュー
+npm run check      # カリキュラムの機械検査
+npm run build      # docs/.vitepress/dist に静的サイトを出力
+bash scripts/test-samples.sh   # samples/ のコードをすべて動かす(JDK 21、Maven、Docker が必要)
+```
+
+埋め込み表示の確認は `npm run dev` のあと `http://localhost:5173/embed-test.html` を開きます。iframe 内で開いたときの見た目と、親サイトに届く postMessage を確認できます。
+
+## 構成
+
+```
+data/roadmap.json        ロードマップ(カリキュラムの一覧と、種の元データ)。正本
+docs/<roadmapId>/        カリキュラム 1 つ = ディレクトリ 1 つ
+  index.md               概要(位置づけ・到達目標・前提・レッスン一覧・総合演習・教材)
+  01.md, 02.md ...       レッスン
+  figures/               レッスンの図(Vue 部品)
+samples/<roadmapId>/     レッスンが取り込む、動くサンプルコード
+docs/.vitepress/         サイト設定とテーマ(埋め込みモード、確認問題、完了通知、図・比較・やってみるの部品)
+scripts/seed.mjs         roadmap.json から種を生成(既存ファイルは上書きしない)
+scripts/new-lesson.mjs   レッスンを 1 つ追加
+scripts/check.mjs        検査。CI で実行する
+scripts/test-samples.sh  samples/ の実行。CI で実行する
+```
+
+## よく使うコマンド
+
+```bash
+npm run new:lesson -- java-basic "文字列と StringBuilder"   # レッスン追加
+npm run seed -- java-basic                                # 種を再生成(既存は残る)
+```
+
+## 公開
+
+公開先は決めている途中です(DESIGN.md「公開と閲覧制限」)。CI(`.github/workflows/check.yml`)は検査・ビルド・サンプル実行だけを行い、ビルド成果物を artifact `site` として残します。置き場所のパスはリポジトリの変数 `SITE_BASE`(例 `/curriculum/`)、埋め込み先のオリジンは `PARENT_ORIGIN` で指定します。
+
+執筆のルールは [AGENTS.md](./AGENTS.md)、構成の判断理由と埋め込みの仕様は [DESIGN.md](./DESIGN.md) を参照してください。

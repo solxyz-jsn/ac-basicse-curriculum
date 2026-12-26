@@ -1,0 +1,11 @@
+spring:
+  main:
+    banner-mode: "off"
+server:
+  servlet:
+    session:
+      timeout: 30m          # 30 分、何もしなければ切れる
+      cookie:
+        http-only: true     # JavaScript から読めない
+        same-site: lax      # ほかのサイトからの POST には付けない
+        # secure: true      # 本番では必ず付ける。HTTPS のときだけ送る

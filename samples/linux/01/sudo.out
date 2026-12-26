@@ -1,0 +1,8 @@
+# 書き込みをするのは sudo の外側にいる sato のシェルなので、失敗する
+[sato@ap01 ~]$ sudo echo "# memo" >> /opt/order/conf/order.conf
+bash: line 1: /opt/order/conf/order.conf: Permission denied
+
+# tee を root で動かせば、書き込める
+[sato@ap01 ~]$ echo "# memo" | sudo tee -a /opt/order/conf/order.conf
+# memo
+

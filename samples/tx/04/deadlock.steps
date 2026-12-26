@@ -1,0 +1,12 @@
+# 2 人が、逆の順で同じ 2 行を更新する
+準備: CREATE TABLE stock (code TEXT PRIMARY KEY, quantity INTEGER NOT NULL);
+準備: INSERT INTO stock VALUES ('P001', 10), ('P002', 10);
+A: BEGIN;
+B: BEGIN;
+A: UPDATE stock SET quantity = quantity - 1 WHERE code = 'P001';
+B: UPDATE stock SET quantity = quantity - 1 WHERE code = 'P002';
+A: UPDATE stock SET quantity = quantity - 1 WHERE code = 'P002';
+B: UPDATE stock SET quantity = quantity - 1 WHERE code = 'P001';
+A: COMMIT;
+B: ROLLBACK;
+A: SELECT * FROM stock ORDER BY code;

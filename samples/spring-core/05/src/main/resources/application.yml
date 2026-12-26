@@ -1,0 +1,7 @@
+spring:
+  main:
+    banner-mode: "off"
+  web:
+    # エラーの文を、いつも日本語にする。指定しなければ、相手の Accept-Language で変わる
+    locale: ja
+    locale-resolver: fixed

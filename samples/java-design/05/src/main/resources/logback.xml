@@ -1,0 +1,16 @@
+<configuration>
+  <!-- 毎回同じ出力にするため、日時を外してある。本番では、はじめに %d{yyyy-MM-dd HH:mm:ss.SSS} を付ける -->
+  <appender name="OUT" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>%-5level [%X{rid:--}] %logger{0} - %msg%n%ex{short}</pattern>
+    </encoder>
+  </appender>
+
+  <!-- 自分たちのコード。LEVEL という環境変数で、作り直さずに変えられる -->
+  <logger name="com.example" level="${LEVEL:-INFO}"/>
+
+  <!-- 使っている部品は、警告から上だけ -->
+  <root level="WARN">
+    <appender-ref ref="OUT"/>
+  </root>
+</configuration>

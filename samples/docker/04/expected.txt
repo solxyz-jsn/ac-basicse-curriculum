@@ -1,0 +1,12 @@
+はじめ(3 つ)
+  送り先 [order-1, order-2, order-3]  作り直した回数 0
+1 つ消えた。次の見回りの後
+  送り先 [order-1, order-3, order-4]  作り直した回数 0
+1 つが固まった(live が失敗)。次の見回りの後
+  送り先 [order-1, order-3, order-4]  作り直した回数 1
+DB が止まり、全部の ready が失敗
+  送り先 []  作り直した回数 1
+DB が戻った
+  送り先 [order-1, order-3, order-4]  作り直した回数 1
+DB が止まり、live で DB を見ていたので全部失敗
+  送り先 [order-1, order-3, order-4]  作り直した回数 4

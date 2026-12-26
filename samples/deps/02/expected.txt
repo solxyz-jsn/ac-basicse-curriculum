@@ -1,0 +1,8 @@
+# まとめなければ、PR は 6 個
+  lib-json   2.15.2  → 2.15.4  patch  まとめる: 週に 1 つの PR
+  lib-csv    1.9.0   → 1.10.0  minor  まとめる: 週に 1 つの PR
+  lib-log    2.3.1   → 2.3.2   patch  すぐ: 1 つだけの PR
+  lib-date   3.1.0   → 3.1.1   patch  待つ: 出てから 1 日
+  framework  3.5.9   → 4.0.1   major  計画: 移行の手順を調べる
+  lib-pdf    3.0.4   → 3.0.5   patch  まとめる: 週に 1 つの PR
+# 分けた後、今週見る PR は 2 個

@@ -1,0 +1,21 @@
+# 1 どれか 1 つの形
+$ npx tsc
+型の誤りなし
+$ node state.ts
+読み込み中…
+該当する受注はありません
+失敗しました: 通信できません
+
+# 2 ばらばらの印
+$ npx tsc
+flags.ts(6,13): error TS18048: 's.orders' is possibly 'undefined'.
+
+# 3 値の種類を足して、分岐を直し忘れた
+$ npx tsc
+status.ts(10,13): error TS2322: Type '"HOLD"' is not assignable to type 'never'.
+
+# 4 調べて絞る
+$ npx tsc
+型の誤りなし
+$ node narrow.ts
+未出荷 2026/12/01 12500

@@ -1,0 +1,8 @@
+$ curl -i http://localhost:8080/scriptlet
+HTTP/1.1 200 
+Content-Type: text/html;charset=UTF-8
+<ul>
+<li>A001: 12800 円</li>
+<li>A002: 900 円</li>
+</ul>
+<p>合計 13700 円</p>

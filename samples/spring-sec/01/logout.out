@@ -1,0 +1,11 @@
+# ログアウトする
+$ curl -i -b cookies -c cookies -d _csrf=TOKEN-1 http://localhost:8080/logout
+HTTP/1.1 302 
+Location: /login?logout
+
+
+# ログアウトの前のクッキーを、取っておいた人が使う
+$ curl -i -b cookies -c cookies http://localhost:8080/orders
+HTTP/1.1 302 
+Set-Cookie: JSESSIONID=ID-1; Path=/; HttpOnly; SameSite=Lax
+Location: /login

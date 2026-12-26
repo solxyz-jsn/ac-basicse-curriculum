@@ -1,0 +1,10 @@
+$ curl -s -c aoba.txt -d user=aoba http://localhost:8080/login
+ログインしました
+# 1 つ目のタブで青葉、2 つ目のタブで若松を検索する
+$ curl -s -b aoba.txt 'http://localhost:8080/search?customer=aoba'
+一覧: aoba の受注
+$ curl -s -b aoba.txt 'http://localhost:8080/search?customer=wakamatsu'
+一覧: wakamatsu の受注
+# 1 つ目のタブに戻って「CSV 出力」を押す
+$ curl -s -b aoba.txt 'http://localhost:8080/search?output=csv'
+CSV: wakamatsu の受注

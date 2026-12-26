@@ -1,0 +1,22 @@
+[sato@ap01 ~]$ df -h /var/log/order
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs            16M   11M  5.6M  66% /var/log/order
+
+[sato@ap01 ~]$ sudo rm /var/log/order/trace.log
+
+# 消したのに、空きが増えない
+[sato@ap01 ~]$ df -h /var/log/order
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs            16M   11M  5.6M  66% /var/log/order
+
+[sato@ap01 ~]$ sudo du -sh /var/log/order
+440K	/var/log/order
+
+# 消えたファイルを、まだ開いているプロセスを探す
+[sato@ap01 ~]$ sudo find /proc/[0-9]*/fd -lname "*trace.log (deleted)" 2>/dev/null
+/proc/123/fd/3
+
+[sato@ap01 ~]$ df -h /var/log/order
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs            16M  440K   16M   3% /var/log/order
+

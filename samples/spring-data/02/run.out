@@ -1,0 +1,53 @@
+# 同じトランザクションで、2 回読む
+    select o1_0.order_no,o1_0.customer_code,o1_0.order_date,o1_0.status,o1_0.version from orders o1_0 where o1_0.order_no=?
+    binding parameter (1:VARCHAR) <- [A001]
+同じオブジェクトか: true
+# 変えるだけで、保存される
+    select o1_0.order_no,o1_0.customer_code,o1_0.order_date,o1_0.status,o1_0.version from orders o1_0 where o1_0.order_no=?
+    binding parameter (1:VARCHAR) <- [A001]
+メソッドの終わり
+    update orders set customer_code=?,order_date=?,status=?,version=? where order_no=? and version=?
+    binding parameter (1:VARCHAR) <- [C01]
+    binding parameter (2:DATE) <- [2026-12-01]
+    binding parameter (3:VARCHAR) <- [SHIPPED]
+    binding parameter (4:INTEGER) <- [2]
+    binding parameter (5:VARCHAR) <- [A001]
+    binding parameter (6:INTEGER) <- [1]
+# トランザクションがないと、変えても保存されない
+    select o1_0.order_no,o1_0.customer_code,o1_0.order_date,o1_0.status,o1_0.version from orders o1_0 where o1_0.order_no=?
+    binding parameter (1:VARCHAR) <- [A003]
+メソッドの終わり: A003 2026-12-03 SHIPPED 版 1
+    select o1_0.order_no,o1_0.customer_code,o1_0.order_date,o1_0.status,o1_0.version from orders o1_0 where o1_0.order_no=?
+    binding parameter (1:VARCHAR) <- [A003]
+DB の値: A003 2026-12-03 RECEIVED 版 1
+# 名前から作られる SQL
+    select o1_0.order_no,o1_0.customer_code,o1_0.order_date,o1_0.status,o1_0.version from orders o1_0 where o1_0.status=? and o1_0.order_date>=? order by o1_0.order_no
+    binding parameter (1:VARCHAR) <- [RECEIVED]
+    binding parameter (2:DATE) <- [2026-12-02]
+A003 2026-12-03 RECEIVED 版 1
+# 自分で書いた JPQL
+    select o1_0.order_no,o1_0.customer_code,o1_0.order_date,o1_0.status,o1_0.version from orders o1_0 join customers c1_0 on c1_0.code=o1_0.customer_code where c1_0.name like ? escape '' order by o1_0.order_no
+    binding parameter (1:VARCHAR) <- [青葉%]
+A001 2026-12-01 SHIPPED 版 2
+A003 2026-12-03 RECEIVED 版 1
+# トランザクションの外で、得意先の名前を読む
+    select o1_0.order_no,o1_0.customer_code,o1_0.order_date,o1_0.status,o1_0.version from orders o1_0 where o1_0.order_no=?
+    binding parameter (1:VARCHAR) <- [A003]
+LazyInitializationException: Could not initialize proxy [com.example.orders.Customer#C01] - no session
+# 2 人が同じ版を読み、順に保存する
+    select o1_0.order_no,o1_0.customer_code,o1_0.order_date,o1_0.status,o1_0.version from orders o1_0 where o1_0.order_no=?
+    binding parameter (1:VARCHAR) <- [A003]
+    select o1_0.order_no,o1_0.customer_code,o1_0.order_date,o1_0.status,o1_0.version from orders o1_0 where o1_0.order_no=?
+    binding parameter (1:VARCHAR) <- [A003]
+    select o1_0.order_no,o1_0.customer_code,o1_0.order_date,o1_0.status,o1_0.version from orders o1_0 where o1_0.order_no=?
+    binding parameter (1:VARCHAR) <- [A003]
+    update orders set customer_code=?,order_date=?,status=?,version=? where order_no=? and version=?
+    binding parameter (1:VARCHAR) <- [C01]
+    binding parameter (2:DATE) <- [2026-12-03]
+    binding parameter (3:VARCHAR) <- [SHIPPED]
+    binding parameter (4:INTEGER) <- [2]
+    binding parameter (5:VARCHAR) <- [A003]
+    binding parameter (6:INTEGER) <- [1]
+    select o1_0.order_no,o1_0.customer_code,o1_0.order_date,o1_0.status,o1_0.version from orders o1_0 where o1_0.order_no=?
+    binding parameter (1:VARCHAR) <- [A003]
+ObjectOptimisticLockingFailureException

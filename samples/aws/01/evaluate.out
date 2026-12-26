@@ -1,0 +1,19 @@
+# 開発者(developer)
+  s3:GetObject example-order-dev/2026/12/order.csv
+    ○ 許可(ReadWriteOrders)
+  s3:DeleteObject example-order-dev/2026/12/order.csv
+    ○ 許可(ReadWriteOrders)
+  s3:DeleteObject example-order-dev/invoice/0001.pdf
+    × 拒否(KeepInvoices で、はっきり禁止)
+  s3:GetObject example-order-prod/2026/12/order.csv
+    × 拒否(どこにも許可がない)
+  s3:ListBucket example-order-dev
+    ○ 許可(ListOrders)
+# 一覧の許可を、/* に付けた(wrong-list)
+  s3:ListBucket example-order-dev
+    × 拒否(どこにも許可がない)
+# 管理者の許可も足した(developer + admin)
+  s3:GetObject example-order-prod/2026/12/order.csv
+    ○ 許可(Everything)
+  s3:DeleteObject example-order-dev/invoice/0001.pdf
+    × 拒否(KeepInvoices で、はっきり禁止)

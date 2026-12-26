@@ -1,0 +1,11 @@
+ table_name 
+------------
+ orderitem
+(1 row)
+
+ERROR:  relation "orders" does not exist
+LINE 1: SELECT * FROM Orders;
+                      ^
+ id 
+----
+(0 rows)

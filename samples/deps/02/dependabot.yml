@@ -1,0 +1,17 @@
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: weekly
+      day: tuesday                 # 取り込む余裕のある曜日
+      timezone: Asia/Tokyo
+    open-pull-requests-limit: 5    # 同時に開く PR の数(書かなくても 5)
+    cooldown:
+      default-days: 7              # 出たばかりの版は、7 日待つ(脆弱性の更新は待たない)
+    groups:
+      small:                       # 小さい更新は、1 つの PR にまとめる
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: "org.springframework.boot:*"
+        update-types: ["version-update:semver-major"]   # 大きい更新は、計画を立てて行う

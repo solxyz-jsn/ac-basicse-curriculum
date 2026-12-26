@@ -1,0 +1,14 @@
+# 1. 古いソースを、Tomcat 11 でコンパイルする
+old/HelloServlet.java:2: error: package javax.servlet.http does not exist
+import javax.servlet.http.HttpServlet;
+                         ^
+# 2. 昔コンパイルした class を、そのまま Tomcat 11 に載せる
+NoClassDefFoundError: javax/servlet/http/HttpServlet
+# 3. 古い API の jar も一緒に入れてみる
+ClassCastException: class HelloServlet cannot be cast to class jakarta.servlet.Servlet
+# 4. import を書き換えて、コンパイルし直す
+2: import jakarta.servlet.http.HttpServlet;
+3: import jakarta.servlet.http.HttpServletRequest;
+4: import jakarta.servlet.http.HttpServletResponse;
+$ curl -s http://localhost:8080/hello
+hello

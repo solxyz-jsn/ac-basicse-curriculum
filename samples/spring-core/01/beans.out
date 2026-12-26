@@ -1,0 +1,10 @@
+$ java -jar target/app.jar
+自分のパッケージの Bean:
+  ordersApplication
+  demo
+  memoryStockRepository
+  orderImporter
+  orderService
+  clock
+importer が持つ OrderService は同じもの: true
+P001 を 99 個: 在庫が足りません

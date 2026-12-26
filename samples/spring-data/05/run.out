@@ -1,0 +1,9 @@
+# 1 件ずつ
+変えた件数 10000、Hibernate が出した SQL 10001 回
+# SQL 1 つ
+変えた件数 10000、Hibernate が出した SQL 0 回
+# JPA で読んだ後に、まとめて変える
+まとめて変えた件数: 10000
+手元のオブジェクト: SHIPPED
+もう一度 findById: SHIPPED
+DB の値:           CLOSED

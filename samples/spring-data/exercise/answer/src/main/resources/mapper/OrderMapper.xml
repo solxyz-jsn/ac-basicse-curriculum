@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.orders.OrderMapper">
+
+  <!-- 明細の件数は、つないで数える。件数が増えても、SQL は 1 回 -->
+  <select id="search" resultType="OrderRow">
+    SELECT o.order_no, c.name AS customer_name, o.status, count(l.line_no) AS line_count
+    FROM orders o
+    JOIN customers c ON c.code = o.customer_code
+    LEFT JOIN order_lines l ON l.order_no = o.order_no
+    <where>
+      <if test="customerName != null and customerName != ''">
+        <!-- LIKE ではなく strpos を使うと、% と _ の特別な意味を気にしなくてよい -->
+        AND strpos(c.name, #{customerName}) > 0
+      </if>
+      <if test="statuses != null and !statuses.isEmpty()">
+        AND o.status IN
+        <foreach collection="statuses" item="s" open="(" separator=", " close=")">#{s}</foreach>
+      </if>
+      <if test="from != null">
+        AND o.order_date >= #{from}
+      </if>
+      <if test="to != null">
+        AND o.order_date &lt;= #{to}
+      </if>
+    </where>
+    GROUP BY o.order_no, c.name, o.status, o.order_date
+    ORDER BY o.order_date DESC, o.order_no DESC
+  </select>
+
+  <update id="ship">
+    UPDATE orders SET status = 'SHIPPED', version = version + 1
+    WHERE order_no = #{orderNo} AND version = #{version} AND status = 'RECEIVED'
+  </update>
+</mapper>

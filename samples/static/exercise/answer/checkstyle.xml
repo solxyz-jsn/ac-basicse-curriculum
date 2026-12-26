@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+  "https://checkstyle.org/dtds/configuration_1_3.dtd">
+<module name="Checker">
+  <property name="severity" value="warning"/>
+  <module name="LineLength"><property name="max" value="120"/></module>
+  <module name="TreeWalker">
+    <module name="AvoidStarImport"/>
+    <module name="NeedBraces"/>
+    <module name="ConstantName"/>
+    <module name="ParameterNumber"><property name="max" value="5"/></module>
+    <module name="EqualsHashCode"/>
+    <module name="RegexpSinglelineJava">
+      <property name="format" value="\.printStackTrace\("/>
+      <property name="message" value="logger を使う(規約 6)"/>
+      <property name="ignoreComments" value="true"/>
+    </module>
+  </module>
+</module>

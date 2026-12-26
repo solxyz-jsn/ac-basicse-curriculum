@@ -1,0 +1,10 @@
+ customers | with_email 
+-----------+------------
+         4 |          3
+(1 row)
+
+ april_amount | april_amount_or_zero 
+--------------+----------------------
+              |                    0
+(1 row)
+

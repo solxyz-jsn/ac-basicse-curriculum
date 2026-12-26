@@ -1,0 +1,19 @@
+[sato@ap01 ~]$ ls -l hello.sh
+-rw-r--r-- 1 sato sato 41 Dec 19 13:28 hello.sh
+
+[sato@ap01 ~]$ ./hello.sh
+bash: line 1: ./hello.sh: Permission denied
+
+[sato@ap01 ~]$ chmod u+x hello.sh
+
+[sato@ap01 ~]$ ls -l hello.sh
+-rwxr--r-- 1 sato sato 41 Dec 19 13:28 hello.sh
+
+[sato@ap01 ~]$ ./hello.sh
+こんにちは
+
+[sato@ap01 ~]$ chmod 640 hello.sh
+
+[sato@ap01 ~]$ ls -l hello.sh
+-rw-r----- 1 sato sato 41 Dec 19 13:28 hello.sh
+

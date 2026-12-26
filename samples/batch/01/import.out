@@ -1,0 +1,17 @@
+$ job job=import date=2026-12-08 file=orders-1208.csv
+INFO  [checkFile] 8 件
+INFO  [loadOrders] 3 件を書いた [A001, A002, A003]
+INFO  [loadOrders] 3 件を書いた [A004, A005, A006]
+INFO  [loadOrders] 2 件を書いた [A007, A008]
+INFO  ジョブの終わり: COMPLETED
+終了コード 0
+
+$ sql SELECT count(*), sum(amount) FROM orders
+ count |  sum  
+-------+-------
+     8 | 58020
+(1 row)
+
+$ job job=import date=2026-12-08 file=orders-1208.csv
+ERROR 同じ引数のジョブは、もう正常に終わっている
+終了コード 8

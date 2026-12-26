@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.2.0 https://maven.apache.org/xsd/settings-1.2.0.xsd">
+  <proxies>
+    <proxy>
+      <id>office</id>
+      <active>true</active>
+      <protocol>http</protocol>
+      <host>proxy.example.com</host>
+      <port>8080</port>
+      <!-- 値はファイルに書かず、環境変数から読む -->
+      <username>${env.PROXY_USER}</username>
+      <password>${env.PROXY_PASSWORD}</password>
+      <!-- 社内のホストへはプロキシを通さない。区切りは | -->
+      <nonProxyHosts>localhost|*.example.local</nonProxyHosts>
+    </proxy>
+  </proxies>
+</settings>

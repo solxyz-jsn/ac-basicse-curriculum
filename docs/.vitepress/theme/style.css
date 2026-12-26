@@ -1,0 +1,58 @@
+/* 埋め込みモード:親サイト側にナビがあるので、VitePress の枠を外して本文だけにする */
+html.embedded .VPNav,
+html.embedded .VPLocalNav,
+html.embedded .VPSidebar,
+html.embedded .VPFooter,
+html.embedded .VPSkipLink { display: none !important }
+html.embedded .VPContent { padding-top: 0 !important }
+html.embedded .VPContent.has-sidebar { padding-left: 0 !important }
+html.embedded .VPDoc { padding: 24px 16px 48px !important }
+html.embedded .VPDoc .container { max-width: 900px !important }
+html.embedded .VPDoc .aside { display: none !important }
+html.embedded .VPDoc .content { max-width: 100% !important; padding: 0 !important }
+html.embedded .VPDoc .content-container { max-width: 100% !important }
+
+/* ---- 図の書式 --------------------------------------------------------------
+   図(docs/<id>/figures/*.vue)の SVG はこのクラスで色と文字をそろえる。
+   色は意味で使う: 中立 = 構造、good = 正しい・テスト、bad = 誤り・本番の危険、accent = 注目点。
+   ダークモードは VitePress の変数が切り替えるので、個別の指定は不要。 */
+:root {
+  --fx-neutral-bg: var(--vp-c-bg-soft);
+  --fx-neutral-line: var(--vp-c-text-3);
+  --fx-good-bg: var(--vp-c-green-soft);
+  --fx-good-line: var(--vp-c-green-2);
+  --fx-good-text: var(--vp-c-green-1);
+  --fx-bad-bg: var(--vp-c-red-soft);
+  --fx-bad-line: var(--vp-c-red-2);
+  --fx-bad-text: var(--vp-c-red-1);
+  --fx-accent: var(--vp-c-brand-1);
+  --fx-accent-bg: var(--vp-c-brand-soft);
+}
+.fx text { dominant-baseline: central; fill: var(--vp-c-text-1); font-size: 13px }
+.fx .t-strong { font-size: 14px; font-weight: 600 }
+.fx .t-sub { font-size: 12px; fill: var(--vp-c-text-2) }
+.fx .t-mono { font-family: var(--vp-font-family-mono); font-size: 12px }
+.fx .t-mid { text-anchor: middle }
+.fx .t-end { text-anchor: end }
+.fx .box { fill: var(--fx-neutral-bg); stroke: var(--fx-neutral-line); stroke-width: 1 }
+.fx .box.good { fill: var(--fx-good-bg); stroke: var(--fx-good-line) }
+.fx .box.bad { fill: var(--fx-bad-bg); stroke: var(--fx-bad-line) }
+.fx .box.accent { fill: var(--fx-accent-bg); stroke: var(--fx-accent) }
+.fx .line { fill: none; stroke: var(--vp-c-text-2); stroke-width: 1.2 }
+.fx .line.dash { stroke-dasharray: 4 4 }
+.fx .line.good { stroke: var(--fx-good-line) }
+.fx .line.bad { stroke: var(--fx-bad-line) }
+.fx .line.accent { stroke: var(--fx-accent); stroke-width: 2 }
+.fx .t-good { fill: var(--fx-good-text) }
+.fx .t-bad { fill: var(--fx-bad-text) }
+.fx .t-accent { fill: var(--fx-accent) }
+.fx .arrowhead { fill: none; stroke: context-stroke; stroke-width: 1.5 }
+/* 図の操作部品(切り替えボタン) */
+.fx-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 12px; font-size: 14px; color: var(--vp-c-text-2) }
+.fx-seg { display: inline-flex; border: 1px solid var(--vp-c-divider); border-radius: 8px; overflow: hidden }
+.fx-seg button { padding: 4px 14px; font-size: 14px; color: var(--vp-c-text-2) }
+.fx-seg button + button { border-left: 1px solid var(--vp-c-divider) }
+.fx-seg button[aria-checked="true"], .fx-seg button[aria-pressed="true"] { background: var(--fx-accent-bg); color: var(--fx-accent); font-weight: 600 }
+.fx-note { margin: 10px 0 0; font-size: 14px; line-height: 1.7 }
+/* 線の上に重なる文字は、背景色の縁取りで線から浮かせる */
+.fx .halo { paint-order: stroke; stroke: var(--vp-c-bg); stroke-width: 5px; stroke-linejoin: round }

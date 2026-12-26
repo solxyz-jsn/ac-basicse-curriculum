@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>受注一覧</title>
+</head>
+<body>
+  <h1>受注一覧</h1>
+  <p th:text="|${orders.size()} 件|">0 件</p>
+  <ul>
+    <li th:each="order : ${orders}" th:text="|${order.id()} ${order.customer()} ${order.quantity()} 個|">1 青葉商事 3 個</li>
+  </ul>
+</body>
+</html>

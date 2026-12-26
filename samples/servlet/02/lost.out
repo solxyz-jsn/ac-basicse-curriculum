@@ -1,0 +1,7 @@
+$ curl -s -c aoba.txt -d user=aoba http://localhost:8080/login
+ログインしました
+$ curl -s -b aoba.txt http://localhost:8080/me
+aoba さん
+# アプリを起動し直した後に、同じ Cookie を送る
+$ curl -s -b aoba.txt http://localhost:8080/me
+ログインしていません

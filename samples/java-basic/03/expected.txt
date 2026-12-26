@@ -1,0 +1,4 @@
+{A001=3, A010=2, B002=5}
+0
+[A010]
+OrderLine[productCode=B002, quantity=1] / 全 4 件

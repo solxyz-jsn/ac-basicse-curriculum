@@ -1,0 +1,10 @@
+# 鍵がなくても、中は読める
+eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9 → {"alg":"RS256","typ":"JWT"}
+eyJpc3MiOiJodHRwczovL2xvZ2luLmV4YW1w… → {"iss":"https://login.example.com","sub":"sato","aud":"orders-api","exp":1765500600}
+# 確かめる
+正しいもの          受け付ける: sato
+名前を書き換えた    断る: 署名が合わない
+攻撃者の鍵で作った  断る: 署名が合わない
+方式を none にした  断る: 方式が RS256 ではない
+別のシステム宛て    断る: ほかのシステム宛て
+期限が過ぎた        断る: 期限切れ

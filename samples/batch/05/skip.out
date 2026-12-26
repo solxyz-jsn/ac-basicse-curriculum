@@ -1,0 +1,14 @@
+$ job job=importSkip date=2026-12-08 file=../02/orders-bad.csv
+INFO  [checkFile] 8 件
+INFO  [loadOrders] 3 件を書いた [A001, A002, A003]
+WARN  飛ばした: 6 行目 A005 金額が 0 以下
+INFO  [loadOrders] 2 件を書いた [A004, A006]
+INFO  [loadOrders] 2 件を書いた [A007, A008]
+INFO  ジョブの終わり: COMPLETED
+終了コード 4
+
+$ sql SELECT count(*), sum(amount) FROM orders
+ count |  sum  
+-------+-------
+     7 | 56520
+(1 row)

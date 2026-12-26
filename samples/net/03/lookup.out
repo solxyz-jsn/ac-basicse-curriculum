@@ -1,0 +1,20 @@
+pc$ nslookup -type=a web
+Server:		127.0.0.11
+Address:	127.0.0.11:53
+
+Non-authoritative answer:
+Name:	web
+Address: 172.28.10.20
+
+
+# 名前を打ち間違えたとき
+pc$ nslookup -type=a wbe
+Server:		127.0.0.11
+Address:	127.0.0.11:53
+
+** server can't find wbe: NXDOMAIN
+
+
+pc$ wget -T 2 -O- http://wbe/
+wget: bad address 'wbe'
+

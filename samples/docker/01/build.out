@@ -1,0 +1,19 @@
+# 1 段で作った箱(Dockerfile.one、.dockerignore なし)
+  コンパイラー(javac)が入っている: はい
+  ソース(App.java)が入っている: はい
+  手元の .env が入っている: はい
+  動かす利用者: root
+# 2 段で作った箱(Dockerfile)
+  コンパイラー(javac)が入っている: いいえ
+  ソース(App.java)が入っている: いいえ
+  手元の .env が入っている: いいえ
+  動かす利用者: app
+大きさ: 2 段のほうが小さい
+
+# ソースを 1 行だけ直して、作り直す
+  前のものを使う: COPY lib/ lib/
+  作り直す:       COPY App.java .
+  作り直す:       RUN javac -encoding UTF-8 -d classes App.java
+  前のものを使う: RUN adduser -D -u 10001 app
+  前のものを使う: COPY --from=build /src/lib/ lib/
+  作り直す:       COPY --from=build /src/classes/ classes/

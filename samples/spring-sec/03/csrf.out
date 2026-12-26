@@ -1,0 +1,14 @@
+# 罠のページから送られた形。クッキーは付いているが、トークンがない
+$ curl -i -b cookies -c cookies -d mail=evil@example.com http://localhost:8080/mail
+HTTP/1.1 403 
+{"timestamp":"…","status":403,"error":"Forbidden","path":"/mail"}
+
+# 自分のサイトの画面から送る。トークンがある
+$ curl -i -b cookies -c cookies -d mail=sato2@example.com -d _csrf=TOKEN-1 http://localhost:8080/mail
+HTTP/1.1 200 
+sato の連絡先を sato2@example.com に変えました
+
+# GET で変える作りだと、トークンを確かめられない
+$ curl -i -b cookies -c cookies 'http://localhost:8080/mail/change?mail=evil@example.com'
+HTTP/1.1 200 
+sato の連絡先を evil@example.com に変えました

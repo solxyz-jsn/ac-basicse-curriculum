@@ -1,0 +1,9 @@
+# ない受注なのに、200 が返る
+$ curl -i 'http://localhost:8080/bad/getOrder?id=99'
+HTTP/1.1 200 
+Content-Type: application/json
+{"result":"NG","message":"受注が見つかりません"}
+
+# 番号だけを見て動くプログラムは、成功だと思う
+成功しました
+失敗しました

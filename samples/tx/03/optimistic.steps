@@ -1,0 +1,9 @@
+# 楽観ロック。読んだときの版(version)と同じなら、更新する
+準備: CREATE TABLE customer (code TEXT PRIMARY KEY, tel TEXT, memo TEXT, version INTEGER NOT NULL);
+準備: INSERT INTO customer VALUES ('C01', '03-0000-0001', '', 1);
+A: SELECT * FROM customer;
+B: SELECT * FROM customer;
+A: UPDATE customer SET tel = '03-0000-9999', memo = '', version = version + 1 WHERE code = 'C01' AND version = 1;
+B: UPDATE customer SET tel = '03-0000-0001', memo = '請求は月末', version = version + 1 WHERE code = 'C01' AND version = 1;
+# 0 件だったので、B の画面に「ほかの人が変更しました」と出す
+B: SELECT * FROM customer;

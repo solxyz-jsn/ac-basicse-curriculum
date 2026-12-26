@@ -1,0 +1,20 @@
+# 送る手順のファイル(send.batch)
+put orders-20261208.csv in/orders-20261208.csv.tmp
+rename in/orders-20261208.csv.tmp in/orders-20261208.csv
+
+# 送る
+$ sftp -b send.batch ap01
+sftp> put orders-20261208.csv in/orders-20261208.csv.tmp
+sftp> rename in/orders-20261208.csv.tmp in/orders-20261208.csv
+終了コード 0
+
+[受け取る側]$ ls in; cat in/orders-20261208.csv
+orders-20261208.csv
+A001,1000
+A002,2000
+
+# 置く先のフォルダがない
+$ sftp -b bad.batch ap01
+sftp> put orders-20261208.csv nowhere/orders-20261208.csv.tmp
+dest open "/home/sato/nowhere/orders-20261208.csv.tmp": No such file or directory
+終了コード 1

@@ -1,0 +1,20 @@
+# 確認画面
+$ curl -i -d customer=aoba -d quantity=3 http://localhost:8080/orders/confirm
+HTTP/1.1 200 
+  <h1>この内容で登録しますか</h1>
+      <dt>得意先</dt><dd>aoba</dd>
+      <dt>数量</dt><dd>3</dd>
+    <input type="hidden" id="customer" name="customer" value="aoba">
+    <input type="hidden" id="quantity" name="quantity" value="3">
+# 登録する。完了画面への移動が返る
+$ curl -i -d customer=aoba -d quantity=3 http://localhost:8080/orders
+HTTP/1.1 302 
+Location: /orders/complete
+
+# 移動先を開く
+  <h1>登録しました</h1>
+  <p>受注番号は <strong>A001</strong> です</p>
+# 再読み込みする
+  <h1>登録しました</h1>
+# 登録されたもの
+[aoba 3 個]

@@ -1,0 +1,6 @@
+ customer_code |   name   |       email        
+---------------+----------+--------------------
+ C003          | 南風工業 | minami@example.com
+ C004          | 桜電機   | sakura@example.com
+(2 rows)
+

@@ -1,0 +1,21 @@
+# 会社の認証サーバーの代わり。練習用で、Entra ID や Keycloak の役をする
+server:
+  port: 9000
+spring:
+  main:
+    banner-mode: "off"
+  security:
+    user:
+      name: sato
+      password: sato-pass
+    oauth2:
+      authorizationserver:
+        client:
+          portal:
+            registration:
+              client-id: portal
+              client-secret: "{noop}portal-secret"
+              client-authentication-methods: [client_secret_basic]
+              authorization-grant-types: [authorization_code]
+              redirect-uris: ["http://127.0.0.1:${APP_PORT:8080}/login/oauth2/code/company"]
+              scopes: [openid, profile]

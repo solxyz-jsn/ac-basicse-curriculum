@@ -1,0 +1,45 @@
+# 自分のものではない受注
+$ curl -i -H 'X-User: sato' http://localhost:8080/bad/orders/A002
+HTTP/1.1 200 
+Content-Type: application/json
+{"order_no":"A002","owner":"tanaka","customer":"みなと工業","amount":3500}
+
+$ curl -i -H 'X-User: sato' http://localhost:8080/good/orders/A002
+HTTP/1.1 404 
+Content-Type: application/json
+{"message":"受注がありません"}
+
+$ curl -i -H 'X-User: sato' http://localhost:8080/good/orders/A001
+HTTP/1.1 200 
+Content-Type: application/json
+{"order_no":"A001","owner":"sato","customer":"青葉商事","amount":12000}
+
+# 公開していないファイル
+$ curl -i 'http://localhost:8080/bad/reports?name=202612.txt'
+HTTP/1.1 200 
+Content-Type: text/plain;charset=UTF-8
+12 月の売上 16,300 円
+
+$ curl -i 'http://localhost:8080/bad/reports?name=../db-password.txt'
+HTTP/1.1 200 
+Content-Type: text/plain;charset=UTF-8
+公開していないファイルの中身
+
+$ curl -i 'http://localhost:8080/good/reports?name=../db-password.txt'
+HTTP/1.1 400 
+Content-Type: text/plain;charset=UTF-8
+ファイル名が正しくありません
+
+# 上限を確かめるシステムが止まっている
+$ curl -i 'http://localhost:8080/bad/approve?amount=9999999'
+HTTP/1.1 200 
+Content-Type: text/plain;charset=UTF-8
+承認しました
+
+$ curl -i 'http://localhost:8080/good/approve?amount=9999999'
+HTTP/1.1 503 
+Content-Type: text/plain;charset=UTF-8
+今は承認できません。問い合わせ番号 1a2b3c4d
+
+    [アプリ] WARN 上限を確かめられない
+    [アプリ] ERROR [1a2b3c4d] 上限を確かめられないので、承認しない

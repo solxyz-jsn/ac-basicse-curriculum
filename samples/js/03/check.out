@@ -1,0 +1,9 @@
+昔ながらの読み込み方で format(12000): 12000
+モジュールで 1999 円の税込: 2,198 円
+外から RATE_PERCENT や withTax が見えるか: undefined / undefined
+== 動いた順番
+何も付けない: 見出しがない
+type=module: 見出しがある
+defer: 見出しがある
+onclick="save()" を押す → エラー: ReferenceError: save is not defined
+ファイルを直接開いたとき(file://): (計算されない)

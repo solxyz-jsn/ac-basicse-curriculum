@@ -1,0 +1,13 @@
+$ job job=import date=2026-12-08 file=../02/orders-bad.csv
+INFO  [checkFile] 8 件
+INFO  [loadOrders] 3 件を書いた [A001, A002, A003]
+ERROR [loadOrders] 6 行目 A005 金額が 0 以下
+INFO  ジョブの終わり: FAILED
+終了コード 8
+
+$ psql -f history.sql
+ step_name  |  status   | read | write | commit | rollback 
+------------+-----------+------+-------+--------+----------
+ checkFile  | COMPLETED |    0 |     0 |      1 |        0
+ loadOrders | FAILED    |    6 |     3 |      1 |        1
+(2 rows)

@@ -1,0 +1,30 @@
+# Excel の仕様書を、そのまま写したもの。ツールは読めるが、呼ぶ人は、聞かないと使えない
+openapi: 3.0.3
+info: { title: 受注 API, version: 1.0.0 }
+paths:
+  /orders:
+    get:
+      summary: 受注検索
+      responses:
+        "200":
+          description: 正常
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Order" } }
+    post:
+      operationId: createOrder
+      summary: 受注登録
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NewOrder" }
+      responses:
+        "200": { description: 正常 }
+components:
+  schemas:
+    Order:
+      type: object
+      properties:
+        no: { type: string }
+        orderedOn: { type: string, description: 受注日 }
+        amount: { type: integer, description: 金額 }

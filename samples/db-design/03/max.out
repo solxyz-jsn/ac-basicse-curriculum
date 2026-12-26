@@ -1,0 +1,26 @@
+# 今の最大値 + 1 で採番する。2 人が、同時に登録する
+A: BEGIN;
+     BEGIN
+B: BEGIN;
+     BEGIN
+A: SELECT max(order_no) + 1 AS next FROM orders;
+      next 
+     ------
+         3
+     (1 row)
+B: SELECT max(order_no) + 1 AS next FROM orders;
+      next 
+     ------
+         3
+     (1 row)
+A: INSERT INTO orders VALUES (3, 'A の受注');
+     INSERT 0 1
+B: INSERT INTO orders VALUES (3, 'B の受注');
+     (相手が終わるのを待っている)
+A: COMMIT;
+     COMMIT
+B の待ちが終わった
+     ERROR:  duplicate key value violates unique constraint "orders_pkey"
+     DETAIL:  Key (order_no)=(3) already exists.
+B: ROLLBACK;
+     ROLLBACK

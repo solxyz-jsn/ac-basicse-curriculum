@@ -1,0 +1,32 @@
+services:
+  # #region db
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: order
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?.env に DB_PASSWORD を書いてください}
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro   # はじめの 1 回だけ動く
+      - data:/var/lib/postgresql                             # 箱を捨てても残す場所
+    healthcheck:                                             # 使える状態かを、中から聞く
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U app -d order"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+  # #endregion db
+  # #region app
+  app:
+    build: ../app
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/order                # 「db」という名前で届く
+      DB_USER: app
+      DB_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy                           # 起動ではなく、使えるまで待つ
+    ports:
+      - "127.0.0.1:18090:8080"                               # 自分の PC からだけ見える
+  # #endregion app
+volumes:
+  data:

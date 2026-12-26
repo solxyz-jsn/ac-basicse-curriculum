@@ -1,0 +1,14 @@
+$ curl -i http://localhost:18088/order/headers
+200
+Host: localhost:18088
+X-Forwarded-Proto: https
+X-Forwarded-For: あり
+つないできた相手: Web サーバー
+$ curl -i http://localhost:18088/order/done
+302 → https://localhost:18088/order/list
+$ curl -i http://localhost:18088/order/slow
+502
+502 Proxy Error
+$ curl -i http://localhost:18088/order/list
+503
+503 Service Unavailable

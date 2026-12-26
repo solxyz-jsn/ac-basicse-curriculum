@@ -1,0 +1,47 @@
+# 1 件読む
+    ==>  Preparing: SELECT order_no, customer_code, order_date, status FROM orders WHERE order_no = ?
+    ==> Parameters: A001(String)
+    <==      Total: 1
+A001 C01 2026-12-01 RECEIVED
+# ない番号
+    ==>  Preparing: SELECT order_no, customer_code, order_date, status FROM orders WHERE order_no = ?
+    ==> Parameters: A999(String)
+    <==      Total: 0
+null
+# 受付中のときだけ、出荷済にする
+    ==>  Preparing: UPDATE orders SET status = ? WHERE order_no = ? AND status = ?
+    ==> Parameters: SHIPPED(String), A002(String), RECEIVED(String)
+    <==    Updates: 0
+更新 0 件
+# 条件なし
+    ==>  Preparing: SELECT order_no, customer_code, order_date, status FROM orders ORDER BY order_no
+    ==> Parameters: 
+    <==      Total: 4
+A001 C01 2026-12-01 RECEIVED
+A002 C02 2026-12-02 SHIPPED
+A003 C01 2026-12-03 RECEIVED
+A004 C03 2026-12-04 CANCELED
+# 日付だけ
+    ==>  Preparing: SELECT order_no, customer_code, order_date, status FROM orders WHERE order_date >= ? ORDER BY order_no
+    ==> Parameters: 2026-12-03(LocalDate)
+    <==      Total: 2
+A003 C01 2026-12-03 RECEIVED
+A004 C03 2026-12-04 CANCELED
+# 得意先と、状態 2 つ
+    ==>  Preparing: SELECT order_no, customer_code, order_date, status FROM orders WHERE customer_code = ? AND status IN (?, ?) ORDER BY order_no
+    ==> Parameters: C01(String), RECEIVED(String), SHIPPED(String)
+    <==      Total: 2
+A001 C01 2026-12-01 RECEIVED
+A003 C01 2026-12-03 RECEIVED
+# ${ } に、' OR '1'='1 を渡す
+    ==>  Preparing: SELECT order_no, customer_code, order_date, status FROM orders WHERE status = '' OR '1'='1' ORDER BY order_no
+    ==> Parameters: 
+    <==      Total: 4
+A001 C01 2026-12-01 RECEIVED
+A002 C02 2026-12-02 SHIPPED
+A003 C01 2026-12-03 RECEIVED
+A004 C03 2026-12-04 CANCELED
+# #{ } なら、ただの値として扱われる
+    ==>  Preparing: SELECT order_no, customer_code, order_date, status FROM orders WHERE customer_code = ? ORDER BY order_no
+    ==> Parameters: ' OR '1'='1(String)
+    <==      Total: 0

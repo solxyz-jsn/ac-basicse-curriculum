@@ -1,0 +1,16 @@
+$ curl -i http://localhost:8080/actuator/health
+HTTP/1.1 200 
+Content-Type: application/vnd.spring-boot.actuator.v3+json
+{"components":{"livenessState":{"status":"UP"},"ping":{"status":"UP"},"readinessState":{"status":"UP"},"warehouse":{"status":"UP"}},"groups":["liveness","readiness"],"status":"UP"}
+
+# 倉庫との接続が切れた
+$ curl -i http://localhost:8080/actuator/health
+HTTP/1.1 503 
+Content-Type: application/vnd.spring-boot.actuator.v3+json
+{"components":{"livenessState":{"status":"UP"},"ping":{"status":"UP"},"readinessState":{"status":"UP"},"warehouse":{"details":{"reason":"倉庫システムに接続できません"},"status":"DOWN"}},"groups":["liveness","readiness"],"status":"DOWN"}
+
+# 止まったのではなく、つながる相手が落ちている
+$ curl -i http://localhost:8080/actuator/health/liveness
+HTTP/1.1 200 
+Content-Type: application/vnd.spring-boot.actuator.v3+json
+{"status":"UP"}

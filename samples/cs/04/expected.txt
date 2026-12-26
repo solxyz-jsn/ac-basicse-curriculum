@@ -1,0 +1,14 @@
+== ファイルの中身
+EF BB BF 63 6F 64 65 2C 71 74 79 0D 0A 50 30 30 31 2C 31 30 0D 0A
+[BOM]code,qty[CR][LF]P001,10[CR][LF]
+== \n だけで区切る
+1 行目: [BOM]code,qty[CR]
+数量: 10[CR]
+数値にする: For input string: "10[CR]"
+1 列目の名前は code か: false
+== 改行と BOM を考えて読む
+1 行目: code,qty
+数量: 10
+1 列目の名前は code か: true
+== BOM のバイト(UTF-8)
+EF BB BF

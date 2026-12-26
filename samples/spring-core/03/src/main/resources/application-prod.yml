@@ -1,0 +1,4 @@
+# 本番で変えるものだけを書く。秘密の値や、サーバーごとに違う値は、環境変数から受け取る
+orders:
+  warehouse-url: ${WAREHOUSE_URL}
+  timeout: 10s

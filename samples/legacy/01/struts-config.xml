@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<struts-config>
+  <!-- 画面から届く値を入れる箱 -->
+  <form-beans>
+    <form-bean name="orderForm" type="OrderForm"/>
+  </form-beans>
+  <!-- どのアドレスで、どの Action を動かし、結果でどの画面へ行くか -->
+  <action-mappings>
+    <action path="/orderInput" forward="/WEB-INF/jsp/orderInput.jsp"/>
+    <action path="/orderSave" type="OrderSaveAction" name="orderForm" scope="request"
+            validate="true" input="/WEB-INF/jsp/orderInput.jsp">
+      <forward name="success" path="/orderList.do" redirect="true"/>
+      <forward name="stockShort" path="/WEB-INF/jsp/stockShort.jsp"/>
+    </action>
+  </action-mappings>
+</struts-config>

@@ -1,0 +1,22 @@
+$ git log --oneline --graph --all
+* 387e787 README を追加
+| * a894f28 対象地域の決め方を追記
+| * feddcdb 離島の加算の仕様を追加
+|/  
+* 3465207 送料の計算を追加
+
+$ git merge feature/remote-fee
+Merge made by the 'ort' strategy.
+ remote-fee.md | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 remote-fee.md
+
+$ git log --oneline --graph
+*   ae39150 Merge branch 'feature/remote-fee'
+|\  
+| * a894f28 対象地域の決め方を追記
+| * feddcdb 離島の加算の仕様を追加
+* | 387e787 README を追加
+|/  
+* 3465207 送料の計算を追加
+

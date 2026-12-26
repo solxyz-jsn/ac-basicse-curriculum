@@ -1,0 +1,27 @@
+DD-21 得意先を管理する                                 版: 1.0
+
+1. データ
+   code         必須。C と数字 3 桁(C001 など)。登録した後は変えられない
+   name         必須。1〜20 文字
+   creditLimit  必須。0 以上。上限は設定 customers.max-credit-limit(既定 1000000、本番 5000000)
+   ※ DB はまだない。メモリーに持つ
+
+2. API(/api/customers)
+   GET    /api/customers?name=  名前の部分一致。コードの順。指定がなければ全件
+   GET    /api/customers/{code} 1 件
+   POST   /api/customers        登録。201 と Location: /api/customers/{code}
+   PUT    /api/customers/{code} name と creditLimit を変える
+   DELETE /api/customers/{code} 204
+
+3. エラー(application/problem+json。code に番号を入れる)
+   400 E100 入力の誤り。errors に「項目: 理由」の一覧
+   404 E101 得意先が見つかりません
+   409 E102 同じコードの得意先がすでにあります
+   400 E103 与信の上限を超えています(設定の上限より大きいとき)
+   500 E999 システムエラーが発生しました(中身は返さず、ログに残す)
+
+4. 画面
+   GET /customers  得意先の一覧。「n 件」と、コードと名前。0 件なら「得意先はありません」
+
+5. 運用
+   /actuator/health だけを見せる

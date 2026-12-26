@@ -1,0 +1,27 @@
+SELECT id, amount
+FROM ordersWHERE customer_id = ?
+
+SELECT id, amount
+FROM orders
+WHERE customer_id = ?
+
+[閉じる """ を、別の行で文字とそろえる]
+FROM·orders⏎
+··WHERE·id·=·?⏎
+
+[閉じる """ を、文字より 4 つ左に置く]
+····FROM·orders⏎
+······WHERE·id·=·?⏎
+
+[閉じる """ を、最後の行に続ける]
+FROM·orders⏎
+··WHERE·id·=·?
+{
+  "orderId": "A001",
+  "amount": 12000
+}
+[行末の記号]
+受注を登録できませんでした。時間をおいて、もう一度お試しください。⏎
+項目A···⏎
+項目B⏎
+

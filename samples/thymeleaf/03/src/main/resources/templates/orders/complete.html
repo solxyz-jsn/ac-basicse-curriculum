@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>受注登録(完了)</title>
+</head>
+<body>
+  <h1>登録しました</h1>
+  <p th:if="${no}">受注番号は <strong th:text="${no}">A001</strong> です</p>
+  <a th:href="@{/orders/new}">続けて登録する</a>
+</body>
+</html>

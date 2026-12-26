@@ -1,0 +1,19 @@
+$ node list.mjs target/bom.json
+checker-qual 3.55.1  [MIT]
+    連れてこられた: order → postgresql → checker-qual
+jackson-annotations 2.15.4  [Apache-2.0]
+    連れてこられた: order → jackson-databind → jackson-annotations
+jackson-core 2.15.4  [Apache-2.0]
+    連れてこられた: order → jackson-databind → jackson-core
+jackson-databind 2.15.4  [Apache-2.0]
+    自分で書いた: order → jackson-databind
+postgresql 42.7.15  [BSD-2-Clause]
+    自分で書いた: order → postgresql
+
+$ node list.mjs target/bom.json log4j
+「log4j」を探す: 0 件
+
+$ node list.mjs target/bom.json jackson-core
+「jackson-core」を探す: 1 件
+jackson-core 2.15.4  [Apache-2.0]
+    連れてこられた: order → jackson-databind → jackson-core

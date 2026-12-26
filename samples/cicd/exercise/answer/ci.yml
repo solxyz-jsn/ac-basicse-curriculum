@@ -1,0 +1,30 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: maven }
+      - run: mvn -B verify
+      - run: mvn -B spotbugs:check
+      - uses: actions/upload-artifact@v4
+        with: { name: app, path: target/app.jar }
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production        # 承認する人を、GitHub の設定で決めておく
+    steps:
+      - uses: actions/checkout@v4   # deploy.sh を使うため
+      - uses: actions/download-artifact@v4
+        with: { name: app, path: target }
+      - run: ./deploy.sh production
+        env:
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}

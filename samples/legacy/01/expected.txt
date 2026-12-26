@@ -1,0 +1,16 @@
+● /orderInput.do {}
+    画面を出すだけ: /WEB-INF/jsp/orderInput.jsp
+● /orderSave.do {customer=青葉商事, quantity=10}
+    Form に値を入れる: orderForm
+    Action を動かす: OrderSaveAction → "success"
+    別のアドレスへ移す: /orderList.do
+● /orderSave.do {customer=青葉商事, quantity=十}
+    Form に値を入れる: orderForm
+    検査で戻る: /WEB-INF/jsp/orderInput.jsp(数量は数字で入れてください)
+● /orderSave.do {customer=青葉商事, quantity=500}
+    Form に値を入れる: orderForm
+    Action を動かす: OrderSaveAction → "stockShort"
+    画面を出す: /WEB-INF/jsp/stockShort.jsp
+● 2 人が同時に使った(フィールドに持つ Action)
+    A さん: 若松工業 の受注を保存した
+    B さん: 若松工業 の受注を保存した

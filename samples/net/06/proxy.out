@@ -1,0 +1,24 @@
+# プロキシを通す
+pc$ http_proxy=http://proxy:3128 wget -q -S -O- http://web/
+  HTTP/1.1 200 OK
+  Content-Type: text/plain; charset=UTF-8
+  Via: 1.1 proxy
+  Content-Length: 19
+  Connection: close
+  
+トップページ
+
+# 許可されていない宛先
+pc$ http_proxy=http://proxy:3128 wget -q -S -O- http://app:8080/orders
+  HTTP/1.1 403 Forbidden
+wget: server returned error: HTTP/1.1 403 Forbidden
+
+# 同じ宛先へ、プロキシを通さずに接続する
+pc$ http_proxy=http://proxy:3128 wget -Y off -q -S -O- http://app:8080/orders
+  HTTP/1.1 200 OK
+  Content-Type: text/plain; charset=UTF-8
+  Content-Length: 20
+  Connection: close
+  
+受注一覧: 3 件
+

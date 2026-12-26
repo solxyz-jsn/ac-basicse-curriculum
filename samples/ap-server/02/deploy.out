@@ -1,0 +1,21 @@
+# webapps に、order.war と、同じものを ROOT.war という名前で置く
+$ curl http://localhost:18095/order/list
+200 注文の一覧(アプリの入口は「/order」)
+$ curl http://localhost:18095/list
+200 注文の一覧(アプリの入口は「」)
+$ ls webapps
+ROOT
+ROOT.war
+order
+order.war
+
+# 起動のときに失敗するアプリを置く。Tomcat は動いている
+$ curl http://localhost:18095/order/list
+404 
+$ grep SEVERE logs/catalina.out
+SEVERE: Error configuring application listener of class [OrderListner]
+SEVERE: Skipped installing application listeners due to previous error(s)
+SEVERE: One or more listeners failed to start. Full details will be found in the appropriate container log file
+SEVERE: Context [/order] startup failed due to previous errors
+$ grep 'Caused by\|ClassNotFound' logs/catalina.out
+java.lang.ClassNotFoundException: OrderListner

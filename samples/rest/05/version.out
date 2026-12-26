@@ -1,0 +1,6 @@
+HTTP/1.1 200 
+Sunset: Thu, 30 Sep 2027 15:00:00 GMT
+{"code":"C01","name":"青葉商事","tel":"03-0000-0001"}
+
+HTTP/1.1 200 
+{"code":"C01","name":"青葉商事","contacts":[{"type":"tel","value":"03-0000-0001"}]}

@@ -1,0 +1,42 @@
+# 本番(main)から hotfix を作って直す
+$ git switch -c hotfix/1.0.1 main
+Switched to a new branch 'hotfix/1.0.1'
+
+$ git commit -am "5000 円ちょうどで送料がかかる不具合を修正"
+[hotfix/1.0.1 2803950] 5000 円ちょうどで送料がかかる不具合を修正
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git switch main
+Switched to branch 'main'
+
+$ git merge --no-ff --no-edit hotfix/1.0.1
+Merge made by the 'ort' strategy.
+ ShippingFee.java | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+# 本番にあって develop にない変更を調べる
+$ git log --oneline --no-merges develop..main
+2803950 5000 円ちょうどで送料がかかる不具合を修正
+
+# develop にも取り込む
+$ git switch develop
+Switched to branch 'develop'
+
+$ git merge --no-edit main
+Merge made by the 'ort' strategy.
+ ShippingFee.java | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git log --oneline --no-merges develop..main
+
+$ git log --oneline --graph
+*   65f70a9 Merge branch 'main' into develop
+|\  
+| *   0f4bd87 Merge branch 'hotfix/1.0.1'
+| |\  
+| | * 2803950 5000 円ちょうどで送料がかかる不具合を修正
+| |/  
+* / 7343174 会員ランクの割引を追加(開発中)
+|/  
+* 7627117 送料の計算を追加
+

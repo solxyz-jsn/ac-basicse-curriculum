@@ -1,0 +1,18 @@
+1. 社名を直すのは 1 行。どの受注から見ても、新しい名前になる
+ order_no |         name         
+----------+----------------------
+ A001     | 青葉ホールディングス
+ A002     | 若松工業
+ A003     | 青葉ホールディングス
+(3 rows)
+
+2. ノートを値上げしても、受け付けた金額は変わらない
+ order_no |  name  | 受注時 | 今  
+----------+--------+--------+-----
+ A001     | ノート |    200 | 250
+ A002     | ノート |    200 | 250
+(2 rows)
+
+3. 登録していない得意先の受注は、DB が断る
+ERROR:  insert or update on table "orders" violates foreign key constraint "orders_customer_code_fkey"
+DETAIL:  Key (customer_code)=(C99) is not present in table "customer".

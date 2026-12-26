@@ -1,0 +1,18 @@
+# 控えを取る
+[sato@ap01 ~]$ sudo cp -p /opt/order/conf/order.conf /opt/order/conf/order.conf.20261219
+
+# vi で INTERVAL を 5 から 10 に変えて保存した後、控えと比べる
+[sato@ap01 ~]$ sudo diff /opt/order/conf/order.conf.20261219 /opt/order/conf/order.conf
+5c5
+< INTERVAL=5
+---
+> INTERVAL=10
+
+[sato@ap01 ~]$ ls -l /opt/order/conf
+total 8
+-rw-r----- 1 root app 103 Dec 19 13:29 order.conf
+-rw-r----- 1 root app 102 Dec 19 13:27 order.conf.20261219
+
+# 元に戻す
+[sato@ap01 ~]$ sudo cp -p /opt/order/conf/order.conf.20261219 /opt/order/conf/order.conf
+

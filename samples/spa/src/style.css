@@ -1,0 +1,5 @@
+body { font-family: sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #aaa; padding: 6px 10px; text-align: left; }
+label { display: block; margin: 8px 0; }
+.error { color: #b00020; }

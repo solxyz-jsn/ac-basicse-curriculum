@@ -1,0 +1,10 @@
+[Unit]
+Description=Order application
+After=network.target
+
+[Service]
+User=app
+ExecStart=/opt/order/bin/order.sh
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.orders.OrderMapper">
+
+  <!-- #region basic -->
+  <select id="findByNo" resultType="Order">
+    SELECT order_no, customer_code, order_date, status
+    FROM orders
+    WHERE order_no = #{orderNo}
+  </select>
+
+  <update id="updateStatus">
+    UPDATE orders SET status = #{to}
+    WHERE order_no = #{orderNo} AND status = #{from}
+  </update>
+  <!-- #endregion basic -->
+
+  <!-- #region dynamic -->
+  <select id="search" resultType="Order">
+    SELECT order_no, customer_code, order_date, status
+    FROM orders
+    <where>
+      <if test="customerCode != null and customerCode != ''">
+        AND customer_code = #{customerCode}
+      </if>
+      <if test="from != null">
+        AND order_date >= #{from}
+      </if>
+      <if test="statuses != null and !statuses.isEmpty()">
+        AND status IN
+        <foreach collection="statuses" item="s" open="(" separator=", " close=")">#{s}</foreach>
+      </if>
+    </where>
+    ORDER BY order_no
+  </select>
+  <!-- #endregion dynamic -->
+
+  <!-- #region unsafe -->
+  <!-- 悪い例: ${ } は、値をそのまま SQL の文字にする -->
+  <select id="findByStatusUnsafe" resultType="Order">
+    SELECT order_no, customer_code, order_date, status
+    FROM orders
+    WHERE status = '${status}'
+    ORDER BY order_no
+  </select>
+  <!-- #endregion unsafe -->
+</mapper>

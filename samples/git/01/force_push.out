@@ -1,0 +1,21 @@
+# Suzuki が同じブランチに push した後の、共有リポジトリ
+$ git --git-dir=../origin.git log --oneline -3 feature/remote-fee
+68807a1 沖縄県を対象に追加
+a894f28 対象地域の決め方を追記
+feddcdb 離島の加算の仕様を追加
+
+# それを知らずに rebase した
+$ git push --force-with-lease origin feature/remote-fee
+To ../origin.git
+ ! [rejected]        feature/remote-fee -> feature/remote-fee (stale info)
+error: failed to push some refs to '../origin.git'
+
+$ git push --force origin feature/remote-fee
+To ../origin.git
+ + 68807a1...94298df feature/remote-fee -> feature/remote-fee (forced update)
+
+$ git --git-dir=../origin.git log --oneline -3 feature/remote-fee
+94298df 対象地域の決め方を追記
+32d8350 離島の加算の仕様を追加
+387e787 README を追加
+

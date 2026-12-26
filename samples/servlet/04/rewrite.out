@@ -1,0 +1,9 @@
+# 書き換えるものと、そのまま残すもの
+4: import jakarta.annotation.PostConstruct;
+5: そのまま import javax.naming.InitialContext;
+6: import jakarta.servlet.ServletException;
+7: import jakarta.servlet.http.HttpServlet;
+8: import jakarta.servlet.http.HttpServletRequest;
+9: import jakarta.servlet.http.HttpServletResponse;
+10: そのまま import javax.sql.DataSource;
+24: Object error = request.getAttribute("jakarta.servlet.error.exception");

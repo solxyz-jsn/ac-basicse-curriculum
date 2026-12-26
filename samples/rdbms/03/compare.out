@@ -1,0 +1,10 @@
+     a      |     b      | postgres | like_mysql 
+------------+------------+----------+------------
+ abc        | ABC        | f        | t
+ ハハ       | パパ       | f        | t
+ びよういん | ビヨウイン | f        | t
+ 佐藤       | 斎藤       | f        | f
+(4 rows)
+
+ERROR:  duplicate key value violates unique constraint "member_login_id_key"
+DETAIL:  Key (login_id)=(sato) already exists.

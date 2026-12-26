@@ -1,0 +1,15 @@
+# アドレスから、呼び先を求める
+  /order → OrderAction.index()
+  /order/search → OrderAction.search()
+  /customer/edit → CustomerAction.edit()
+# 条件で変わる SQL
+  条件 なし
+    FROM orders ORDER BY order_no  []
+  条件 customer
+    FROM orders WHERE customer LIKE ? ORDER BY order_no  [若松%]
+  条件 minAmount
+    FROM orders WHERE amount >= ? ORDER BY order_no  [50000]
+  条件 customer、minAmount
+    FROM orders WHERE customer LIKE ? AND amount >= ? ORDER BY order_no  [若松%, 50000]
+# 印を無視して、そのまま動かしたとき(psql などに貼った場合)
+    SELECT order_no, customer, amount FROM orders WHERE customer LIKE '青葉%' AND amount >= 10000 ORDER BY order_no

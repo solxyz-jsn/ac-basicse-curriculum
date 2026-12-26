@@ -1,0 +1,2 @@
+put orders-20261208.csv in/orders-20261208.csv.tmp
+rename in/orders-20261208.csv.tmp in/orders-20261208.csv

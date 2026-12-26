@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>受注一覧 | 受注管理</title>
+  <style>.late { color: #b00020; } [hidden] { display: none; }</style>
+  <script src="jquery-3.7.1.min.js"></script>
+  <script src="old.js"></script>
+</head>
+<body>
+  <h1>受注一覧</h1>
+  <form id="search"><label for="customer">得意先</label> <input id="customer"> <button type="submit">検索</button></form>
+  <p id="message"></p>
+  <table>
+    <thead><tr><th>受注番号</th><th>得意先</th><th>受注日</th><th>操作</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</body>
+</html>

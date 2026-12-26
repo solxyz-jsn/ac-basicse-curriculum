@@ -1,0 +1,22 @@
+$ git commit -am "夜間配送の料金を追加"
+[main 3641c04] 夜間配送の料金を追加
+ 1 file changed, 1 insertion(+)
+
+$ git status -sb
+## main...origin/main [ahead 1]
+
+# 同僚の手元で最新を取り込む
+$ git -C ../suzuki pull
+Already up to date.
+
+# push してから、もう一度取り込む
+$ git push
+To ../origin.git
+   88a6f4e..3641c04  main -> main
+
+$ git -C ../suzuki pull -q
+
+$ git -C ../suzuki log --oneline
+3641c04 夜間配送の料金を追加
+88a6f4e SVN から移行
+

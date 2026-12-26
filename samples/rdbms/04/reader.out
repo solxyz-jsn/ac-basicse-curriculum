@@ -1,0 +1,20 @@
+# PostgreSQL: 書いている途中の行も、待たずに読める。前の値が見える
+A: BEGIN;
+     BEGIN
+A: UPDATE stock SET quantity = 7;
+     UPDATE 1
+B: SELECT quantity FROM stock;
+      quantity 
+     ----------
+            10
+     (1 row)
+# SQL Server のはじめの設定をまねる。読む人も鍵を取るので、A が終わるまで待つ
+B: SELECT quantity FROM stock FOR SHARE;
+     (相手が終わるのを待っている)
+A: COMMIT;
+     COMMIT
+B の待ちが終わった
+      quantity 
+     ----------
+             7
+     (1 row)

@@ -1,0 +1,21 @@
+name: ci
+on:
+  push:
+    branches: [main]
+env:
+  DB_PASSWORD: Himitsu-2026
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: some-user/setup-everything@main
+      - run: mvn -B test || true
+      - run: mvn -B spotbugs:check
+        continue-on-error: true
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: mvn -B package -DskipTests
+      - run: ./deploy.sh production

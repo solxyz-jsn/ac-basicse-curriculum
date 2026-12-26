@@ -1,0 +1,20 @@
+# 本番で、環境変数を渡し忘れた
+$ java -jar target/app.jar --spring.profiles.active=prod
+Description:
+Failed to bind properties under 'orders.warehouse-url' to java.net.URI:
+    Property: orders.warehouse-url
+    Value: "${WAREHOUSE_URL}"
+    Origin: class path resource [application-prod.yml] from app.jar - 3:18
+    Reason: failed to convert java.lang.String to @jakarta.validation.constraints.NotNull java.net.URI (caused by java.lang.IllegalArgumentException: Invalid URI syntax: Illegal character in path at index 1: ${WAREHOUSE_URL})
+Action:
+Update your application's configuration
+# ありえない値
+$ java -jar target/app.jar --orders.free-from=0
+Description:
+Binding to target com.example.orders.OrdersProperties failed:
+    Property: orders.freeFrom
+    Value: "0"
+    Origin: "orders.free-from" from property source "commandLineArgs"
+    Reason: 1 以上の値にしてください
+Action:
+Update your application's configuration

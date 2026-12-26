@@ -1,0 +1,23 @@
+# 正しい
+$ curl -i -H 'Content-Type: application/json' -d '{"customer": "青葉商事", "orderDate": "2026-12-08", "lines": [{"product": "P001", "quantity": 3}]}' http://localhost:8080/api/orders
+HTTP/1.1 201 
+Content-Type: application/json
+{"accepted":1}
+
+# いくつも間違っている
+$ curl -i -H 'Content-Type: application/json' -d '{"customer": " ", "orderDate": "2026-12-08", "deliveryDate": "2026-12-01", "lines": [{"product": "P001", "quantity": 0}, {"product": "", "quantity": 1000}]}' http://localhost:8080/api/orders
+HTTP/1.1 400 
+Content-Type: application/json
+["customer: 空白は許可されていません","deliveryAfterOrder: 納品日は、受注日より後にしてください","lines[0].quantity: 1 以上の値にしてください","lines[1].product: 空白は許可されていません","lines[1].quantity: 999 以下の値にしてください"]
+
+# @Valid を付け忘れた Controller に、同じものを送る
+$ curl -i -H 'Content-Type: application/json' -d '{"customer": " ", "orderDate": "2026-12-08", "deliveryDate": "2026-12-01", "lines": [{"product": "P001", "quantity": 0}, {"product": "", "quantity": 1000}]}' http://localhost:8080/api/orders-unchecked
+HTTP/1.1 201 
+Content-Type: application/json
+{"accepted":2}
+
+# 数字のところに文字を送る
+$ curl -i -H 'Content-Type: application/json' -d '{"customer": "青葉商事", "orderDate": "2026-12-08", "lines": [{"product": "P001", "quantity": "三"}]}' http://localhost:8080/api/orders
+HTTP/1.1 400 
+Content-Type: application/json
+{"timestamp":"…","status":400,"error":"Bad Request","path":"/api/orders"}

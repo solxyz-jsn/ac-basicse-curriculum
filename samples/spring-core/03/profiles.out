@@ -1,0 +1,28 @@
+$ java -jar target/app.jar
+プロファイル: 
+  送料         : 800 円(10000 円以上で無料)
+  倉庫の接続先 : http://localhost:9000
+  待つ時間     : 3 秒
+# 引数で上書きする
+$ java -jar target/app.jar --orders.fee=900
+プロファイル: 
+  送料         : 900 円(10000 円以上で無料)
+  倉庫の接続先 : http://localhost:9000
+  待つ時間     : 3 秒
+# 環境変数でも上書きできる。両方あれば、引数が勝つ
+$ ORDERS_FEE=700 java -jar target/app.jar
+プロファイル: 
+  送料         : 700 円(10000 円以上で無料)
+  倉庫の接続先 : http://localhost:9000
+  待つ時間     : 3 秒
+$ ORDERS_FEE=700 java -jar target/app.jar --orders.fee=900
+プロファイル: 
+  送料         : 900 円(10000 円以上で無料)
+  倉庫の接続先 : http://localhost:9000
+  待つ時間     : 3 秒
+# 本番用のプロファイルと、環境変数
+$ WAREHOUSE_URL=https://warehouse.example.com java -jar target/app.jar --spring.profiles.active=prod
+プロファイル: prod
+  送料         : 800 円(10000 円以上で無料)
+  倉庫の接続先 : https://warehouse.example.com
+  待つ時間     : 10 秒

@@ -1,0 +1,6 @@
+機能,customers,orders,order_lines,stock,invoices
+得意先登録,CRU,,,,
+受注登録,R,C,C,U,
+受注一覧,R,R,,,
+受注取消,,U,,,
+請求バッチ,R,R,R,,C

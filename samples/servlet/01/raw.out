@@ -1,0 +1,13 @@
+# 送ったもの(>)と、届いたもの(<)を、そのまま見る
+$ curl -v -d customer=aoba http://localhost:8080/orders
+> POST /orders HTTP/1.1
+> Host: localhost:8080
+> Accept: */*
+> Content-Length: 13
+> Content-Type: application/x-www-form-urlencoded
+> 
+< HTTP/1.1 302 
+< Location: /hello?name=order
+< Content-Type: text/plain;charset=UTF-8
+< Content-Length: 0
+< 

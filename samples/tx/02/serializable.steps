@@ -1,0 +1,12 @@
+# 同じことを SERIALIZABLE でする。1 人ずつ順番にしたのと同じ結果にならなければ、断られる
+準備: CREATE TABLE duty (name TEXT PRIMARY KEY, on_duty BOOLEAN NOT NULL);
+準備: INSERT INTO duty VALUES ('佐藤', true), ('鈴木', true);
+A: BEGIN ISOLATION LEVEL SERIALIZABLE;
+B: BEGIN ISOLATION LEVEL SERIALIZABLE;
+A: SELECT count(*) FROM duty WHERE on_duty;
+B: SELECT count(*) FROM duty WHERE on_duty;
+A: UPDATE duty SET on_duty = false WHERE name = '佐藤';
+B: UPDATE duty SET on_duty = false WHERE name = '鈴木';
+A: COMMIT;
+B: COMMIT;
+A: SELECT count(*) FROM duty WHERE on_duty;

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>受注検索 | 受注管理</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: sans-serif; }
+    nav { background: #f1f3f5; padding: 16px; }
+    main { padding: 16px; }
+    .conditions { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 16px; }
+    .conditions label { display: block; margin-bottom: 4px; }
+    .conditions input { width: 100%; height: 40px; font-size: 16px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 16px; }
+    th, td { border: 1px solid #adb5bd; padding: 8px; text-align: left; }
+
+    /* 幅の狭い画面: 表の 1 行を、1 枚のカードとして縦に並べる */
+    @media (max-width: 767px) {
+      thead { display: none; }
+      tr { display: block; border: 1px solid #adb5bd; margin-bottom: 8px; padding: 8px; }
+      td { display: flex; justify-content: space-between; border: 0; padding: 4px 0; }
+      td::before { content: attr(data-label); color: #495057; }
+    }
+
+    /* 幅の広い画面: メニューを左に置く */
+    @media (min-width: 1024px) {
+      .layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); min-height: 100vh; }
+    }
+
+    /* 印刷: 操作のための部品を消す */
+    @media print {
+      nav, .conditions { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <nav aria-label="メニュー"><a href="#">受注検索</a></nav>
+    <main>
+      <h1>受注検索</h1>
+      <form class="conditions">
+        <div><label for="no">受注番号</label><input id="no" name="no"></div>
+        <div><label for="customer">得意先コード</label><input id="customer" name="customer"></div>
+        <div><label for="staff">担当者</label><input id="staff" name="staff"></div>
+      </form>
+      <table>
+        <thead><tr><th>受注番号</th><th>得意先</th><th>受注日</th><th>金額</th></tr></thead>
+        <tbody>
+          <tr><td data-label="受注番号">A001</td><td data-label="得意先">青葉商事</td><td data-label="受注日">2026/12/18</td><td data-label="金額">12,000</td></tr>
+          <tr><td data-label="受注番号">A002</td><td data-label="得意先">若松工業</td><td data-label="受注日">2026/12/18</td><td data-label="金額">80,000</td></tr>
+        </tbody>
+      </table>
+    </main>
+  </div>
+</body>
+</html>

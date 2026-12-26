@@ -1,0 +1,21 @@
+# 画面で読んだ値をもとに、上書きする。2 人が同じ得意先を開いている
+A: SELECT * FROM customer;
+      code |     tel      | memo 
+     ------+--------------+------
+      C01  | 03-0000-0001 | 
+     (1 row)
+B: SELECT * FROM customer;
+      code |     tel      | memo 
+     ------+--------------+------
+      C01  | 03-0000-0001 | 
+     (1 row)
+# A は電話番号を、B はメモを直して、画面の全項目を保存した
+A: UPDATE customer SET tel = '03-0000-9999', memo = '' WHERE code = 'C01';
+     UPDATE 1
+B: UPDATE customer SET tel = '03-0000-0001', memo = '請求は月末' WHERE code = 'C01';
+     UPDATE 1
+A: SELECT * FROM customer;
+      code |     tel      |    memo    
+     ------+--------------+------------
+      C01  | 03-0000-0001 | 請求は月末
+     (1 row)

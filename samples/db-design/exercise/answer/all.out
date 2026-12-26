@@ -1,0 +1,19 @@
+貸し出し中のもの
+ lending_id |      備品      | 社員 |   due_on   
+------------+----------------+------+------------
+          3 | ノート PC 1号  | 鈴木 | 2026-12-10
+          2 | プロジェクター | 佐藤 | 2026-12-05
+(2 rows)
+
+貸し出し中の備品を、もう一度貸す
+ERROR:  duplicate key value violates unique constraint "lending_not_returned"
+DETAIL:  Key (equipment_no)=(B001) already exists.
+佐藤さんが異動した後の、貸出 1 の部署
+ lending_id | 貸した日の部署 | 今の部署 
+------------+----------------+----------
+          1 | 営業部         | 開発部
+(1 row)
+
+返却予定日が、貸出日より前
+ERROR:  new row for relation "lending" violates check constraint "lending_check"
+DETAIL:  Failing row contains (5, B010, E01, D1, 2026-12-08, 2026-12-07, null).

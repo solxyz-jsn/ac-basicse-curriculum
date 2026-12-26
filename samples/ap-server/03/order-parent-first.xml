@@ -1,0 +1,5 @@
+<!-- 部品を、サーバーの側から先に探す -->
+<Context docBase="${catalina.home}/../order.war">
+  <Environment name="office" value="大阪" type="java.lang.String"/>
+  <Loader delegate="true"/>
+</Context>

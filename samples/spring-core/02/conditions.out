@@ -1,0 +1,20 @@
+# そのまま起動する
+お知らせ: コンソールに出す(自動構成の既定)
+○ NoticeAutoConfiguration
+○ NoticeAutoConfiguration#consoleNoticeSender
+× TomcatReactiveWebServerAutoConfiguration
+○ TomcatServletWebServerAutoConfiguration
+○ DispatcherServletAutoConfiguration
+# 自分で NoticeSender の Bean を作る
+お知らせ: メールで送る(自分で作った Bean)
+○ NoticeAutoConfiguration
+× NoticeAutoConfiguration#consoleNoticeSender
+× TomcatReactiveWebServerAutoConfiguration
+○ TomcatServletWebServerAutoConfiguration
+○ DispatcherServletAutoConfiguration
+# 設定で止める
+お知らせ: (Bean がない)
+× NoticeAutoConfiguration
+× TomcatReactiveWebServerAutoConfiguration
+○ TomcatServletWebServerAutoConfiguration
+○ DispatcherServletAutoConfiguration

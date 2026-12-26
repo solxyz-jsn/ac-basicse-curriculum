@@ -1,0 +1,10 @@
+番号,決まり,確かめ方,道具と名前
+1,import は 1 つずつ書く,機械,Checkstyle AvoidStarImport
+2,if には { } を付ける,機械,Checkstyle NeedBraces
+3,例外を握りつぶさない,機械,PMD EmptyCatchBlock
+4,System.out.println を残さない,機械,Checkstyle RegexpSinglelineJava
+5,1 つのメソッドは 60 行まで,機械,Checkstyle MethodLength
+6,画面の層から DB の層を直接呼ばない,機械,Checkstyle IllegalImport
+7,名前が業務の言葉と合っている,人,
+8,仕様の境目がテストされている,人,
+9,字下げは 4 文字,書式,フォーマッタ

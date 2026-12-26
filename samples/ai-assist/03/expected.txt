@@ -1,0 +1,4 @@
+14:20:31 ERROR 受注登録に失敗 得意先=<得意先> tel=<電話> user=<メール>
+14:20:31 INFO  接続先 jdbc:postgresql://<IP>:5432/orders
+14:20:32 INFO  備考: <得意先>の佐藤部長(携帯 090 0000 0002)へ折り返し
+14:20:33 ERROR java.nio.charset.UnmappableCharacterException: Input length = 1

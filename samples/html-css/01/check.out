@@ -1,0 +1,25 @@
+== before.html
+読み上げソフトに伝わる部品:
+  textbox「」
+  Date「」
+  radio「」
+  radio「」
+  checkbox「」
+「得意先コード」の文字を押す → 入力欄に移る: false
+空のまま登録ボタンを押す → 送られた値: customer=&orderedOn=&kind=normal
+入力して Enter を押す → 送られた値: customer=C001&orderedOn=2026-12-18&kind=normal
+== index.html
+読み上げソフトに伝わる部品:
+  textbox「得意先コード(必須)」
+  Date「受注日(必須)」
+  group「受注区分」
+  radio「通常」
+  radio「見本」
+  checkbox「急ぎ」
+  button「登録」
+  button「行を追加」
+「得意先コード」の文字を押す → 入力欄に移る: true
+空のまま登録ボタンを押す → 送られた値: (送られていない)
+入力して Enter を押す → 送られた値: customer=C001&orderedOn=2026-12-18&kind=normal
+== send.html
+送られた値: normal=1&readonly=1&checked=1

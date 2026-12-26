@@ -1,0 +1,51 @@
+# 1. アプリの画面を開く。ログインしていない
+HTTP/1.1 302 
+→ http://127.0.0.1:8080/oauth2/authorization/company
+
+# 2. アプリが、認証サーバーへ送り出す
+HTTP/1.1 302 
+→ http://localhost:9000/oauth2/authorize
+    ?response_type=code
+    &client_id=portal
+    &scope=openid%20profile
+    &state=STATE-1
+    &redirect_uri=http://127.0.0.1:8080/login/oauth2/code/company
+    &nonce=NONCE-1
+    &code_challenge=CODE_CHALLENGE-1
+    &code_challenge_method=S256
+
+# 3. 認証サーバーも、だれか知らない。ログインの画面へ
+HTTP/1.1 302 
+→ http://localhost:9000/login
+
+# 4. 認証サーバーの画面で、ログインする
+HTTP/1.1 302 
+→ http://localhost:9000/oauth2/authorize
+    ?response_type=code
+    &client_id=portal
+    &scope=openid%20profile
+    &state=STATE-1
+    &redirect_uri=http://127.0.0.1:8080/login/oauth2/code/company
+    &nonce=NONCE-1
+    &code_challenge=CODE_CHALLENGE-1
+    &code_challenge_method=S256
+    &continue
+
+# 5. 認証サーバーが、引換券(code)を持たせて、アプリへ戻す
+HTTP/1.1 302 
+→ http://127.0.0.1:8080/login/oauth2/code/company
+    ?code=CODE-1
+    &state=STATE-1
+
+# 6. アプリが、引換券をトークンに換え、ログインが終わる
+HTTP/1.1 302 
+→ http://127.0.0.1:8080/me
+    ?continue
+
+# 7. アプリの画面が見られる
+{"sub":"sato","iss":"http://localhost:9000","aud":["portal"]}
+
+# 5 の URL を、別の人のブラウザーで開く
+HTTP/1.1 302 
+→ http://127.0.0.1:8080/login
+    ?error

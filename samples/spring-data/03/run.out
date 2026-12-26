@@ -1,0 +1,51 @@
+# Doma: 得意先だけ
+    [DOMA2220] ENTER  : CLASS=com.example.orders.OrderDaoImpl, METHOD=search
+    [DOMA2076] SQL LOG : PATH=[META-INF/com/example/orders/OrderDao/search.sql],
+SELECT order_no, customer_code, order_date, status
+FROM orders
+WHERE
+
+  customer_code = 'C01'
+
+
+ORDER BY order_no
+    [DOMA2221] EXIT   : CLASS=com.example.orders.OrderDaoImpl, METHOD=search
+Order[orderNo=A001, customerCode=C01, orderDate=2026-12-01, status=RECEIVED]
+Order[orderNo=A003, customerCode=C01, orderDate=2026-12-03, status=RECEIVED]
+# Doma: 日付だけ
+    [DOMA2220] ENTER  : CLASS=com.example.orders.OrderDaoImpl, METHOD=search
+    [DOMA2076] SQL LOG : PATH=[META-INF/com/example/orders/OrderDao/search.sql],
+SELECT order_no, customer_code, order_date, status
+FROM orders
+WHERE
+
+
+   order_date >= '2026-12-03'
+
+ORDER BY order_no
+    [DOMA2221] EXIT   : CLASS=com.example.orders.OrderDaoImpl, METHOD=search
+Order[orderNo=A003, customerCode=C01, orderDate=2026-12-03, status=RECEIVED]
+Order[orderNo=A004, customerCode=C03, orderDate=2026-12-04, status=CANCELED]
+# Doma: 条件なし
+    [DOMA2220] ENTER  : CLASS=com.example.orders.OrderDaoImpl, METHOD=search
+    [DOMA2076] SQL LOG : PATH=[META-INF/com/example/orders/OrderDao/search.sql],
+SELECT order_no, customer_code, order_date, status
+FROM orders
+ORDER BY order_no
+    [DOMA2221] EXIT   : CLASS=com.example.orders.OrderDaoImpl, METHOD=search
+Order[orderNo=A001, customerCode=C01, orderDate=2026-12-01, status=RECEIVED]
+Order[orderNo=A002, customerCode=C02, orderDate=2026-12-02, status=SHIPPED]
+Order[orderNo=A003, customerCode=C01, orderDate=2026-12-03, status=RECEIVED]
+Order[orderNo=A004, customerCode=C03, orderDate=2026-12-04, status=CANCELED]
+# JdbcClient: 集計
+    Executing prepared SQL query
+    Executing prepared SQL statement [SELECT c.name, count(DISTINCT o.order_no) AS orders, sum(l.quantity) AS quantity
+FROM orders o
+JOIN customers c ON c.code = o.customer_code
+JOIN order_lines l ON l.order_no = o.order_no
+WHERE o.order_date >= ? AND o.status <> 'CANCELED'
+GROUP BY c.name
+ORDER BY quantity DESC
+]
+Summary[name=青葉商事, orders=2, quantity=43]
+Summary[name=みなと工業, orders=1, quantity=3]

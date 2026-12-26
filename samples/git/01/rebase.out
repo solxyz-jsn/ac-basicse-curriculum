@@ -1,0 +1,28 @@
+$ git switch feature/remote-fee
+Switched to branch 'feature/remote-fee'
+
+$ git rebase main
+Successfully rebased and updated refs/heads/feature/remote-fee.
+
+$ git log --oneline --graph
+* 94298df 対象地域の決め方を追記
+* 32d8350 離島の加算の仕様を追加
+* 387e787 README を追加
+* 3465207 送料の計算を追加
+
+$ git switch main
+Switched to branch 'main'
+
+$ git merge feature/remote-fee
+Updating 387e787..94298df
+Fast-forward
+ remote-fee.md | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 remote-fee.md
+
+$ git log --oneline --graph
+* 94298df 対象地域の決め方を追記
+* 32d8350 離島の加算の仕様を追加
+* 387e787 README を追加
+* 3465207 送料の計算を追加
+

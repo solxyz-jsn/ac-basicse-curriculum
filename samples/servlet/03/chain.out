@@ -1,0 +1,24 @@
+    [アプリ] 起動しました
+# ログインせずに、受注一覧を開く
+$ curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" http://localhost:8080/orders
+302 http://localhost:8080/login
+    [アプリ] 記録 開始 /orders
+    [アプリ]   確認 ログイン済み=false
+    [アプリ] 記録 終了 /orders 302
+# ログイン画面は、確認の対象外
+$ curl -s http://localhost:8080/login
+ログイン画面
+    [アプリ] 記録 開始 /login
+    [アプリ]     LoginServlet
+    [アプリ] 記録 終了 /login 200
+# ログインしてから開く
+$ curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" -c aoba.txt -d user=aoba http://localhost:8080/login
+302 http://localhost:8080/orders
+    [アプリ] 記録 開始 /login
+    [アプリ] 記録 終了 /login 302
+$ curl -s -b aoba.txt http://localhost:8080/orders
+受注一覧
+    [アプリ] 記録 開始 /orders
+    [アプリ]   確認 ログイン済み=true
+    [アプリ]     OrdersServlet
+    [アプリ] 記録 終了 /orders 200

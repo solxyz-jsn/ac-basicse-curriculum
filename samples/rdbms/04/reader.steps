@@ -1,0 +1,9 @@
+# PostgreSQL: 書いている途中の行も、待たずに読める。前の値が見える
+準備: CREATE TABLE stock (product_code TEXT PRIMARY KEY, quantity INTEGER NOT NULL);
+準備: INSERT INTO stock VALUES ('P001', 10);
+A: BEGIN;
+A: UPDATE stock SET quantity = 7;
+B: SELECT quantity FROM stock;
+# SQL Server のはじめの設定をまねる。読む人も鍵を取るので、A が終わるまで待つ
+B: SELECT quantity FROM stock FOR SHARE;
+A: COMMIT;

@@ -1,0 +1,24 @@
+# 手で動かす
+[sato@ap01 ~]$ bash -lc ./show-env.sh
+利用者: sato
+場所:   /home/sato
+PATH:   /home/sato/.local/bin:/home/sato/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin
+LANG:   C.UTF-8
+
+# cron で動かす
+[sato@ap01 ~]$ crontab -l
+* * * * * ./show-env.sh > cron.txt 2>&1
+
+[sato@ap01 ~]$ cat cron.txt
+利用者: sato
+場所:   /home/sato
+PATH:   /usr/bin:/bin:/usr/sbin:/sbin
+LANG:   C.UTF-8
+
+# systemd で動かす
+[sato@ap01 ~]$ sudo systemd-run --quiet --wait --pipe --uid=sato /bin/bash /home/sato/show-env.sh
+利用者: sato
+場所:   /
+PATH:   /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+LANG:   C.UTF-8
+

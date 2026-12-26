@@ -1,0 +1,12 @@
+# PR を出した
+きっかけ: pull_request
+- test
+    ○ ビルドとテスト
+結果: 成功
+
+# 「5,000 円以上」を、まちがえて「5,000 円より大きい」にした PR
+きっかけ: pull_request
+- test
+    × ビルドとテスト(終了コード 1)
+        ShippingFeeTest.五千円から無料:13 expected: <0> but was: <600>
+結果: 失敗

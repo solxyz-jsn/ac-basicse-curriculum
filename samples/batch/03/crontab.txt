@@ -1,0 +1,2 @@
+# 分 時 日 月 曜日  コマンド
+0 22 * * 1-5  /opt/batch/bin/import.sh >> /var/log/batch/import.log 2>&1

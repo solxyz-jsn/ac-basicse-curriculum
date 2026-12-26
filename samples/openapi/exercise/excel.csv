@@ -1,0 +1,7 @@
+API名,URL,方式,項目,型,必須,備考
+在庫照会,/zaiko/list,GET,商品コード,文字,,
+在庫照会,/zaiko/list,GET,在庫数,数値,,
+在庫照会,/zaiko/list,GET,状態,文字,,コード表参照
+在庫照会,/zaiko/list,GET,更新日時,日時,,
+在庫照会,/zaiko/list,GET,備考,文字,,
+在庫照会(1件),/zaiko/detail,GET,同上,,,

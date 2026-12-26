@@ -1,0 +1,13 @@
+BEGIN
+ order_no | status | shipped_date 
+----------+--------+--------------
+ O004     | 受付   | 
+(1 row)
+
+UPDATE 1
+ order_no | status | shipped_date 
+----------+--------+--------------
+ O004     | 出荷済 | 2025-03-03
+(1 row)
+
+ROLLBACK

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>受注一覧 | 受注管理</title>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <h1>受注一覧</h1>
+  <form id="search">
+    <label for="customer">得意先</label> <input id="customer" name="customer">
+    <label for="from">受注日(から)</label> <input id="from" name="from" type="date">
+    <label for="to">受注日(まで)</label> <input id="to" name="to" type="date">
+    <button type="submit">検索</button>
+  </form>
+  <p id="error" role="alert"></p>
+  <p id="status" role="status"></p>
+  <table>
+    <thead><tr><th>受注番号</th><th>得意先</th><th>受注日</th><th>金額</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# 2 人が、逆の順で同じ 2 行を更新する
+A: BEGIN;
+     BEGIN
+B: BEGIN;
+     BEGIN
+A: UPDATE stock SET quantity = quantity - 1 WHERE code = 'P001';
+     UPDATE 1
+B: UPDATE stock SET quantity = quantity - 1 WHERE code = 'P002';
+     UPDATE 1
+A: UPDATE stock SET quantity = quantity - 1 WHERE code = 'P002';
+     (相手が終わるのを待っている)
+B: UPDATE stock SET quantity = quantity - 1 WHERE code = 'P001';
+     ERROR:  deadlock detected
+     DETAIL:  Process … waits for ShareLock on transaction …; blocked by process ….
+     Process … waits for ShareLock on transaction …; blocked by process ….
+     HINT:  See server log for query details.
+     CONTEXT:  while updating tuple (…) in relation "stock"
+A の待ちが終わった
+     UPDATE 1
+A: COMMIT;
+     COMMIT
+B: ROLLBACK;
+     ROLLBACK
+A: SELECT * FROM stock ORDER BY code;
+      code | quantity 
+     ------+----------
+      P001 |        9
+      P002 |        9
+     (2 rows)

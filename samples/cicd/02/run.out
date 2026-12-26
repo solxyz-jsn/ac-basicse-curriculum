@@ -1,0 +1,48 @@
+# 1 問題のない PR
+きっかけ: pull_request
+- build
+    ○ コンパイル
+    ○ テスト
+    ○ 静的解析
+    ○ 配るものを作る
+- deploy-staging: 飛ばした(main への push のときだけ)
+結果: 成功
+
+# 2 セミコロンを忘れた
+きっかけ: pull_request
+- build
+    × コンパイル(終了コード 1)
+        src/main/java/com/example/ShippingFee.java:[8,19] ';'がありません
+- deploy-staging: 飛ばした(build が成功していない)
+結果: 失敗
+
+# 3 計算をまちがえた
+きっかけ: pull_request
+- build
+    ○ コンパイル
+    × テスト(終了コード 1)
+        ShippingFeeTest.離島は五百円を足す:18 expected: <1100> but was: <650>
+- deploy-staging: 飛ばした(build が成功していない)
+結果: 失敗
+
+# 4 文字を == で比べた。テストは通る
+きっかけ: pull_request
+- build
+    ○ コンパイル
+    ○ テスト
+    × 静的解析(終了コード 1)
+        High: String パラメータを == や != を使用して比較しています。com.example.ShippingFee.calc(int, String) [com.example.ShippingFee] 該当箇所 ShippingFee.java:[line 7] ES_COMPARING_PARAMET
+- deploy-staging: 飛ばした(build が成功していない)
+結果: 失敗
+
+# 5 main に取り込まれた
+きっかけ: push
+- build
+    ○ コンパイル
+    ○ テスト
+    ○ 静的解析
+    ○ 配るものを作る
+- deploy-staging
+    ○ 同じものかを確かめる
+    ○ 検証の環境に置く
+結果: 成功

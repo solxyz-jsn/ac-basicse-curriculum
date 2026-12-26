@@ -1,0 +1,13 @@
+pc$ ip addr show eth0 | grep "inet "
+    inet 172.28.10.10/24 brd 172.28.10.255 scope global eth0
+
+pc$ ip route
+default via 172.28.10.1 dev eth0 
+172.28.10.0/24 dev eth0 scope link  src 172.28.10.10 
+
+pc$ ip route get 172.28.10.20 | head -1
+172.28.10.20 dev eth0  src 172.28.10.10 
+
+pc$ ip route get 192.0.2.1 | head -1
+192.0.2.1 via 172.28.10.1 dev eth0  src 172.28.10.10 
+

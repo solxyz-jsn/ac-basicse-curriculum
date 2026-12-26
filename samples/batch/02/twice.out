@@ -1,0 +1,33 @@
+# 足す形を、2 回
+$ job job=addBalance date=2026-12-08 run=1
+INFO  ジョブの終わり: COMPLETED
+終了コード 0
+
+$ job job=addBalance date=2026-12-08 run=2
+INFO  ジョブの終わり: COMPLETED
+終了コード 0
+
+$ sql SELECT * FROM balances ORDER BY customer
+ customer | amount 
+----------+--------
+ C01      |  48200
+ C02      |  67840
+(2 rows)
+
+# 作り直す形を、2 回
+$ job job=replaceDaily date=2026-12-08 run=1
+INFO  [replace] 消した 0 行、作った 2 行
+INFO  ジョブの終わり: COMPLETED
+終了コード 0
+
+$ job job=replaceDaily date=2026-12-08 run=2
+INFO  [replace] 消した 2 行、作った 2 行
+INFO  ジョブの終わり: COMPLETED
+終了コード 0
+
+$ sql SELECT customer, amount FROM daily_sales ORDER BY customer
+ customer | amount 
+----------+--------
+ C01      |  24100
+ C02      |  33920
+(2 rows)

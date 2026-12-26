@@ -1,0 +1,19 @@
+$ git merge feature/free-line
+Auto-merging ShippingFee.java
+CONFLICT (content): Merge conflict in ShippingFee.java
+Automatic merge failed; fix conflicts and then commit the result.
+
+$ git status --short
+UU ShippingFee.java
+
+$ cat ShippingFee.java
+public class ShippingFee {
+    static int of(int total) {
+<<<<<<< HEAD
+        return total >= 5000 ? 0 : 600;
+=======
+        return total >= 3000 ? 0 : 500;
+>>>>>>> feature/free-line
+    }
+}
+

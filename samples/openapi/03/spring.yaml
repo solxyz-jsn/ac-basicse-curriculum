@@ -1,0 +1,13 @@
+# Spring のサーバー側を作る設定
+generatorName: spring
+additionalProperties:
+  interfaceOnly: true              # 作るのは interface と入れ物だけ。中身は人が書く
+  skipDefaultInterface: true       # 実装を忘れたら、コンパイルで分かるようにする
+  useSpringBoot4: true
+  useTags: true
+  documentationProvider: none      # 説明用の注釈を付けない
+  annotationLibrary: none
+  openApiNullable: false
+  hideGenerationTimestamp: true    # 作った時刻を入れない。差分が毎回出るため
+  apiPackage: com.example.order.api
+  modelPackage: com.example.order.model

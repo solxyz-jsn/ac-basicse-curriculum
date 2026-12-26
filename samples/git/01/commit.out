@@ -1,0 +1,22 @@
+$ git status --short
+ M README.md
+?? memo.txt
+
+$ git add README.md
+
+$ git status --short
+M  README.md
+?? memo.txt
+
+$ git commit -m "README に送料無料の条件を追記"
+[main daa73be] README に送料無料の条件を追記
+ 1 file changed, 1 insertion(+)
+
+$ git status --short
+?? memo.txt
+
+$ git log --oneline -3
+daa73be README に送料無料の条件を追記
+387e787 README を追加
+3465207 送料の計算を追加
+

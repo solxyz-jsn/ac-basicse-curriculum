@@ -1,0 +1,21 @@
+記録も同じトランザクション
+  結果: IllegalStateException: 在庫が足りない
+  残った受注 0 件、残った記録 0 件
+記録は別のトランザクション
+  結果: IllegalStateException: 在庫が足りない
+  残った受注 0 件、残った記録 1 件
+検査例外
+  結果: IOException: ファイルが書けない
+  残った受注 1 件、残った記録 0 件
+検査例外 + rollbackFor
+  結果: IOException: ファイルが書けない
+  残った受注 0 件、残った記録 0 件
+同じクラスの中から呼ぶ
+  結果: IllegalStateException: 在庫が足りない
+  残った受注 1 件、残った記録 0 件
+外から直接呼ぶ
+  結果: IllegalStateException: 在庫が足りない
+  残った受注 0 件、残った記録 0 件
+中の失敗を捕まえる
+  結果: UnexpectedRollbackException: Transaction rolled back because it has been marked as rollback-only
+  残った受注 0 件、残った記録 0 件

@@ -1,0 +1,17 @@
+# 学習用に、わざと穴を開けたアプリ。自分の PC の中だけで動かす
+server:
+  address: 127.0.0.1
+spring:
+  main:
+    banner-mode: "off"
+  datasource:
+    url: jdbc:postgresql://localhost:15432/lab
+    username: app
+    password: app
+  sql:
+    init:
+      mode: always
+logging:
+  level:
+    root: warn
+    com.example: info

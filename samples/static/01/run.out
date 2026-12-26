@@ -1,0 +1,14 @@
+# 直す前
+  3 行目  Checkstyle  AvoidStarImport
+  8 行目  Checkstyle  MethodName
+ 10 行目  PMD         UnusedLocalVariable
+ 10 行目  SpotBugs    DLS_DEAD_LOCAL_STORE
+ 11 行目  Checkstyle  NeedBraces
+ 12 行目  SpotBugs    ES_COMPARING_PARAMETER_STRING_WITH_EQ
+ 21 行目  SpotBugs    RV_RETURN_VALUE_IGNORED
+ 23 行目  PMD         EmptyCatchBlock
+ 28 行目  PMD         UnusedPrivateMethod
+合わせて 9 件
+
+# 直した後
+合わせて 0 件

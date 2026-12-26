@@ -1,0 +1,54 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: ECS service (not deployed as part of this course)
+Parameters:
+  Image: { Type: String, Description: "ECR image with a fixed tag such as .../order:1.4.0" }
+  PrivateSubnetIds: { Type: "List<AWS::EC2::Subnet::Id>" }
+  AppSgId: { Type: "AWS::EC2::SecurityGroup::Id" }
+  TargetGroupArn: { Type: String }
+  DbSecretArn: { Type: String }
+  ExecutionRoleArn: { Type: String }
+  TaskRoleArn: { Type: String }
+Resources:
+  Cluster:
+    Type: AWS::ECS::Cluster
+  Logs:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties: { RetentionInDays: 30 }
+  # #region task
+  Task:                                            # 何を、どう動かすか(1 組の設計図)
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      RequiresCompatibilities: [FARGATE]
+      NetworkMode: awsvpc
+      Cpu: "512"
+      Memory: "1024"
+      ExecutionRoleArn: !Ref ExecutionRoleArn      # 始めるための役(箱を取り出す、秘密を読む)
+      TaskRoleArn: !Ref TaskRoleArn                # アプリが使う役(S3 など)
+      ContainerDefinitions:
+        - Name: app
+          Image: !Ref Image
+          PortMappings: [{ ContainerPort: 8080 }]
+          Secrets: [{ Name: DB_PASSWORD, ValueFrom: !Ref DbSecretArn }]
+          StopTimeout: 60                          # 終わる準備に使える秒数(はじめの値は 30)
+          LogConfiguration:
+            LogDriver: awslogs
+            Options: { awslogs-group: !Ref Logs, awslogs-region: !Ref "AWS::Region", awslogs-stream-prefix: app }
+  # #endregion task
+  # #region service
+  Service:                                         # それを、いつも何組動かしておくか
+    Type: AWS::ECS::Service
+    Properties:
+      Cluster: !Ref Cluster
+      TaskDefinition: !Ref Task
+      LaunchType: FARGATE
+      DesiredCount: 2
+      DeploymentConfiguration:
+        MinimumHealthyPercent: 100
+        MaximumPercent: 200
+        DeploymentCircuitBreaker: { Enable: true, Rollback: true }   # 始まらなければ、前に戻す
+      NetworkConfiguration:
+        AwsvpcConfiguration: { Subnets: !Ref PrivateSubnetIds, SecurityGroups: [!Ref AppSgId], AssignPublicIp: DISABLED }
+      LoadBalancers: [{ ContainerName: app, ContainerPort: 8080, TargetGroupArn: !Ref TargetGroupArn }]
+  # #endregion service

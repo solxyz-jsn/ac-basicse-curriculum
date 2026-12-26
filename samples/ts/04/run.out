@@ -1,0 +1,17 @@
+# "strict": false
+型の誤りなし
+
+# "strict": true
+sample.ts(8,10): error TS18048: 'o.shippedOn' is possibly 'undefined'.
+sample.ts(10,21): error TS7006: Parameter 'list' implicitly has an 'any' type.
+sample.ts(11,23): error TS7006: Parameter 'a' implicitly has an 'any' type.
+sample.ts(11,26): error TS7006: Parameter 'b' implicitly has an 'any' type.
+
+# strict に加えて、noUncheckedIndexedAccess、noUnusedLocals、noImplicitReturns
+sample.ts(5,10): error TS2532: Object is possibly 'undefined'.
+sample.ts(8,10): error TS18048: 'o.shippedOn' is possibly 'undefined'.
+sample.ts(10,21): error TS7006: Parameter 'list' implicitly has an 'any' type.
+sample.ts(11,23): error TS7006: Parameter 'a' implicitly has an 'any' type.
+sample.ts(11,26): error TS7006: Parameter 'b' implicitly has an 'any' type.
+sample.ts(13,17): error TS7030: Not all code paths return a value.
+sample.ts(14,9): error TS6133: 'old' is declared but its value is never read.

@@ -1,0 +1,9 @@
+ customer_code | name 
+---------------+------
+(0 rows)
+
+ customer_code |  name  
+---------------+--------
+ C004          | 桜電機
+(1 row)
+

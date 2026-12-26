@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 起動のときに読み込む部品(listener)の名前を間違えた -->
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee" version="6.1">
+  <listener>
+    <listener-class>OrderListner</listener-class>
+  </listener>
+  <servlet>
+    <servlet-name>order</servlet-name>
+    <servlet-class>OrderServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>order</servlet-name>
+    <url-pattern>/list</url-pattern>
+  </servlet-mapping>
+</web-app>

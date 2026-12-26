@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<ruleset name="order" xmlns="http://pmd.sourceforge.net/ruleset/2.0.0">
+  <description>受注システムの決まり</description>
+  <!-- #region rules -->
+  <rule ref="category/java/errorprone.xml/EmptyCatchBlock"/>           <!-- 例外を握りつぶさない -->
+  <rule ref="category/java/bestpractices.xml/UnusedPrivateMethod"/>    <!-- 使っていないメソッドを残さない -->
+  <rule ref="category/java/bestpractices.xml/UnusedLocalVariable"/>    <!-- 使っていない変数を残さない -->
+  <!-- #endregion rules -->
+</ruleset>

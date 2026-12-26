@@ -1,0 +1,2 @@
+d /var/log/order 0750 app app
+C /var/log/order/app-20261218.log 0640 app app - /usr/share/order/app-20261218.log

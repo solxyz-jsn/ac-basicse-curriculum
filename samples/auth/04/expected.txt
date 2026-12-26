@@ -1,0 +1,14 @@
+<Assertion xmlns="urn:oasis:names:tc:SAML:2.0:assertion" ID="_a1">
+  <Issuer>https://idp.customer.example</Issuer>
+  <Subject><NameID>sato@customer.example</NameID></Subject>
+  <Conditions NotOnOrAfter="2026-12-08T09:05:00Z">
+    <AudienceRestriction><Audience>https://orders.example.com</Audience></AudienceRestriction>
+  </Conditions>
+</Assertion>
+
+正しいもの        受け付ける: sato@customer.example
+もう一度送った    断る: 一度使ったもの
+名前を書き換えた  断る: 署名が合わない
+別のシステム宛て  断る: ほかのシステム宛て
+6 分前に作られた  断る: 期限切れ
+署名を外した      断る: 署名がない

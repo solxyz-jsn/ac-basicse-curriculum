@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>埋め込みテスト</title>
+<style>
+body{margin:0;font:14px/1.5 system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 320px;height:100vh}
+iframe{width:100%;border:0;border-right:1px solid #ddd;height:100%}
+aside{padding:12px;overflow:auto;background:#fafafa}
+input{width:100%;font-size:14px;padding:6px}
+pre{white-space:pre-wrap;font-size:12px;background:#fff;border:1px solid #ddd;padding:6px;margin:6px 0}
+@media(max-width:700px){body{grid-template-columns:1fr;grid-template-rows:60vh 40vh}}
+</style>
+</head>
+<body>
+<!-- eラーニングサイト側の動きを手元で確かめるためのページ。本番の親サイトではない。 -->
+<iframe id="f" title="カリキュラム"></iframe>
+<aside>
+<label>表示するパス <input id="p" value="java-basic/06"></label>
+<p><button id="go">開く</button> <button id="dark">ダークにする</button></p>
+<b>iframe から届いたメッセージ</b>
+<div id="log"></div>
+</aside>
+<script>
+const base = location.pathname.replace(/embed-test\.html$/, '')
+const f = document.getElementById('f'), log = document.getElementById('log')
+const open = () => { f.src = base + document.getElementById('p').value }
+document.getElementById('go').onclick = open
+document.getElementById('dark').onclick = () => f.contentWindow.postMessage({ target: 'sier-curriculum', type: 'theme', value: 'dark' }, '*')
+addEventListener('message', e => {
+  if (e.data?.source !== 'sier-curriculum') return
+  const pre = document.createElement('pre'); pre.textContent = JSON.stringify(e.data, null, 1); log.prepend(pre)
+})
+open()
+</script>
+</body>
+</html>

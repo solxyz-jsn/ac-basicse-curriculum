@@ -1,0 +1,16 @@
+spring:
+  main:
+    banner-mode: "off"
+  security:
+    oauth2:
+      client:
+        registration:
+          company:                          # 好きな名前。戻り先の URL の最後になる
+            client-id: portal
+            client-secret: ${CLIENT_SECRET:portal-secret}   # 本番では、環境変数などで渡す
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope: [openid, profile]
+        provider:
+          company:
+            issuer-uri: ${ISSUER:http://localhost:9000}     # 認証サーバーの場所。残りの URL は、ここから調べる

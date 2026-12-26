@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.2.0 https://maven.apache.org/xsd/settings-1.2.0.xsd">
+  <mirrors>
+    <mirror>
+      <id>internal</id>
+      <!-- すべての取得元(*)を、社内リポジトリに置き換える -->
+      <mirrorOf>*</mirrorOf>
+      <!-- 練習用に、自分の PC で動かすサーバーを社内リポジトリの代わりにする -->
+      <url>http://localhost:18081/</url>
+    </mirror>
+  </mirrors>
+</settings>

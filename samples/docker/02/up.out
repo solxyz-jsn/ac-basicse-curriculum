@@ -1,0 +1,23 @@
+# 1 DB が使えるまで待たずに、アプリを始める
+アプリの記録: DB につながらないので終わる
+アプリの状態: exited(終了コード 1)
+
+# 2 使えるまで待つ
+$ docker compose up -d
+$ curl http://localhost:18090/
+商品 3 件
+
+# 3 データを足して、箱を捨てて、作り直す
+$ docker compose down
+$ docker compose up -d
+$ curl http://localhost:18090/
+商品 4 件
+
+# 4 データの置き場所(ボリューム)も捨てる
+$ docker compose down -v
+$ docker compose up -d
+$ curl http://localhost:18090/
+商品 3 件
+
+# 5 パスワードを書き忘れた
+required variable DB_PASSWORD is missing a value: .env に DB_PASSWORD を書いてください

@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('得意先登録(完了)', ~{::main})}">
+<body>
+<main>
+  <h1>登録しました</h1>
+  <p th:if="${code}">コードは <strong th:text="${code}">C001</strong> です</p>
+  <a th:href="@{/customers/new}">続けて登録する</a>
+</main>
+</body>
+</html>

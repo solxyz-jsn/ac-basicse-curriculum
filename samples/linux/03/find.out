@@ -1,0 +1,27 @@
+[sato@ap01 order]$ wc -l app-20261218.log
+4462 app-20261218.log
+
+[sato@ap01 order]$ grep -c ERROR app-20261218.log
+31
+
+# 分ごとに数える
+[sato@ap01 order]$ grep ERROR app-20261218.log | cut -c1-16 | sort | uniq -c
+      1 2026-12-18 09:15
+      2 2026-12-18 14:32
+      3 2026-12-18 14:33
+      3 2026-12-18 14:34
+      5 2026-12-18 14:35
+      4 2026-12-18 14:36
+      3 2026-12-18 14:37
+      3 2026-12-18 14:38
+      2 2026-12-18 14:39
+      4 2026-12-18 14:40
+      1 2026-12-18 14:41
+
+# 最初の 1 件と、その後ろの 3 行
+[sato@ap01 order]$ grep -m1 -A3 "登録できません" app-20261218.log
+2026-12-18 14:32:14.893 ERROR [req-01589] OrderService - 受注を登録できませんでした
+java.sql.SQLTransientConnectionException: order-pool - Connection is not available, request timed out after 30000ms
+	at com.example.order.OrderRepository.insert(OrderRepository.java:41)
+	at com.example.order.OrderService.register(OrderService.java:58)
+

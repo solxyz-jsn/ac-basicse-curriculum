@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>受注登録 | 受注管理</title>
+  <style>
+    body { font-family: sans-serif; margin: 24px; }
+    .field { margin-bottom: 16px; }
+    label, legend { display: block; margin-bottom: 4px; }
+    fieldset label { display: inline; margin-right: 16px; }
+  </style>
+</head>
+<body>
+  <header>受注管理</header>
+  <main>
+    <h1>受注登録</h1>
+    <form>
+      <div class="field">
+        <label for="customer">得意先コード(必須)</label>
+        <input id="customer" name="customer" required pattern="C[0-9]{3}" title="C と数字 3 桁">
+      </div>
+      <div class="field">
+        <label for="orderedOn">受注日(必須)</label>
+        <input id="orderedOn" name="orderedOn" type="date" required>
+      </div>
+      <fieldset class="field">
+        <legend>受注区分</legend>
+        <label><input type="radio" name="kind" value="normal" checked> 通常</label>
+        <label><input type="radio" name="kind" value="sample"> 見本</label>
+      </fieldset>
+      <div class="field">
+        <label><input type="checkbox" name="urgent" value="1"> 急ぎ</label>
+      </div>
+      <button type="submit">登録</button>
+      <button type="button">行を追加</button>
+    </form>
+  </main>
+</body>
+</html>

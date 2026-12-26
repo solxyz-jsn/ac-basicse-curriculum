@@ -1,0 +1,5 @@
+$ curl -i -G --data-urlencode 'name=<script>alert(1)</script>' http://localhost:8080/escape
+HTTP/1.1 200 
+Content-Type: text/html;charset=UTF-8
+<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>
+<p><script>alert(1)</script></p>

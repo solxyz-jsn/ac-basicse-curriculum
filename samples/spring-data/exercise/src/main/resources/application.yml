@@ -1,0 +1,15 @@
+spring:
+  main:
+    banner-mode: "off"
+  datasource:
+    url: jdbc:postgresql://localhost:15432/lab
+    username: app
+    password: app
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.example.orders
+  configuration:
+    map-underscore-to-camel-case: true
+logging:
+  level:
+    com.example.orders.OrderMapper: debug

@@ -1,0 +1,37 @@
+# 動いている途中で、プロセスを落とす(電源が切れたのと同じ)
+INFO  [checkFile] 8 件
+INFO  [loadOrders] 3 件を書いた [A001, A002, A003]
+
+$ sql SELECT count(*) FROM orders
+ count 
+-------
+     3
+(1 row)
+
+$ sql SELECT job_execution_id AS id, status, exit_code, end_time FROM batch_job_execution ORDER BY 1
+ id | status  | exit_code | end_time 
+----+---------+-----------+----------
+  1 | STARTED | UNKNOWN   | 
+(1 row)
+
+# そのまま動かし直す
+$ job job=import date=2026-12-08 file=../01/orders-1208.csv slow=1000
+ERROR 同じ引数のジョブが、動いていることになっている
+終了コード 8
+
+# 動いていないことを確かめてから、記録を直し、動かし直す
+$ job job=recover name=import
+INFO  実行 1 を FAILED に直した
+終了コード 0
+
+$ job job=import date=2026-12-08 file=../01/orders-1208.csv slow=1000
+INFO  [loadOrders] 3 件を書いた [A004, A005, A006]
+INFO  [loadOrders] 2 件を書いた [A007, A008]
+INFO  ジョブの終わり: COMPLETED
+終了コード 0
+
+$ sql SELECT count(*) FROM orders
+ count 
+-------
+     8
+(1 row)

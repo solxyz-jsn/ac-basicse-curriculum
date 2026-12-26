@@ -1,0 +1,31 @@
+pc$ wget -q -S -O- http://web/orders
+  HTTP/1.1 200 OK
+  Content-Type: text/plain; charset=UTF-8
+  Content-Length: 20
+  Connection: close
+  
+受注一覧: 3 件
+
+pc$ wget -q -S -O- http://web/old
+  HTTP/1.1 301 Moved Permanently
+  Content-Type: text/plain; charset=UTF-8
+  Location: http://web/
+  HTTP/1.1 200 OK
+  Content-Type: text/plain; charset=UTF-8
+  Content-Length: 19
+  Connection: close
+  
+トップページ
+
+pc$ wget -q -S -O- http://web/nothing
+  HTTP/1.1 404 Not Found
+wget: server returned error: HTTP/1.1 404 Not Found
+
+# AP サーバーが止まっているとき
+pc$ wget -q -S -O- http://web/orders
+  HTTP/1.1 502 Bad Gateway
+wget: server returned error: HTTP/1.1 502 Bad Gateway
+
+pc$ wget -q -O- http://web/
+トップページ
+

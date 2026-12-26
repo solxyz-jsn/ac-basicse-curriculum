@@ -1,0 +1,19 @@
+# そのままの名前で送る。半分まで届いた所で、受け取る側が見に来た
+[受け取る側]$ printf "A001,1000\nA002,2000\n" > in/orders.csv
+
+[受け取る側]$ bash ~/receive.sh orders.csv
+2 件を取り込んだ
+
+[受け取る側]$ printf "A003,3000\nA004,4000\n" >> in/orders.csv; wc -l < in/orders.csv
+4
+
+# 仮の名前で送り、全部届いてから、名前を変える
+[受け取る側]$ rm in/orders.csv; printf "A001,1000\nA002,2000\n" > in/orders.csv.tmp
+
+[受け取る側]$ bash ~/receive.sh orders.csv
+まだ届いていない
+
+[受け取る側]$ printf "A003,3000\nA004,4000\n" >> in/orders.csv.tmp; mv in/orders.csv.tmp in/orders.csv
+
+[受け取る側]$ bash ~/receive.sh orders.csv
+4 件を取り込んだ

@@ -1,0 +1,21 @@
+$ job job=payments date=2026-12-08 file=payments-1208.csv
+INFO  [loadPayments] 2 件のうち 2 件が新しい
+WARN  飛ばした: 4 行目 P003 得意先 C99 がない
+INFO  [loadPayments] 1 件のうち 1 件が新しい
+INFO  [loadPayments] 2 件のうち 2 件が新しい
+INFO  ジョブの終わり: COMPLETED
+終了コード 4
+
+$ job job=payments date=2026-12-08 file=payments-1208.csv run=2
+INFO  [loadPayments] 2 件のうち 0 件が新しい
+WARN  飛ばした: 4 行目 P003 得意先 C99 がない
+INFO  [loadPayments] 1 件のうち 0 件が新しい
+INFO  [loadPayments] 2 件のうち 0 件が新しい
+INFO  ジョブの終わり: COMPLETED
+終了コード 4
+
+$ sql SELECT count(*), sum(amount) FROM payments
+ count |  sum  
+-------+-------
+     5 | 40720
+(1 row)

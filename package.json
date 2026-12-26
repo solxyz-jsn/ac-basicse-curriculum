@@ -1,0 +1,21 @@
+{
+  "name": "sier-curriculum",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs",
+    "seed": "node scripts/seed.mjs",
+    "new:lesson": "node scripts/new-lesson.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "gray-matter": "4.0.3",
+    "js-yaml": "^3.15.3",
+    "typescript": "7.1.2",
+    "vitepress": "1.6.3",
+    "vue": "3.5.13",
+    "vue-router": "4.6.5"
+  }
+}

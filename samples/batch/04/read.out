@@ -1,0 +1,14 @@
+# 何も指定しない
+$ job job=read fetch=0 autocommit=false
+ERROR メモリが足りない: Java heap space
+終了コード 8
+
+# 1000 件ずつ
+$ job job=read fetch=1000 autocommit=false
+INFO  600000 件を読んだ
+終了コード 0
+
+# 1000 件ずつのつもりで、自動コミットのまま
+$ job job=read fetch=1000 autocommit=true
+ERROR メモリが足りない: Java heap space
+終了コード 8

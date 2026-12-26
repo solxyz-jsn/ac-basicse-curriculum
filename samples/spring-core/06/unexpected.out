@@ -1,0 +1,8 @@
+# 予想していない失敗
+$ curl -i -H 'Content-Type: application/json' -d '{"reason": "db"}' http://localhost:8080/api/orders/1/cancel
+HTTP/1.1 500 
+Content-Type: application/problem+json
+{"detail":"システムエラーが発生しました","status":500,"title":"Internal Server Error","code":"E999","inquiry":"7b0c…(毎回変わる)"}
+
+    [アプリ] ERROR 問い合わせ番号 7b0c…(毎回変わる)
+    [アプリ] java.lang.IllegalStateException: connection refused: jdbc:postgresql://10.0.0.12:5432/orders

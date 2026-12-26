@@ -1,0 +1,6 @@
+# 上書き:DB が「起動した」だけで、アプリを始める
+services:
+  app:
+    depends_on: !override
+      db:
+        condition: service_started

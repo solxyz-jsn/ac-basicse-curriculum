@@ -1,0 +1,18 @@
+# 同じ要求の行を集める
+[sato@ap01 order]$ grep req-01589 app-20261218.log
+2026-12-18 14:31:44.261 INFO  [req-01589] OrderController - 受注登録を受け付けました
+2026-12-18 14:32:14.893 ERROR [req-01589] OrderService - 受注を登録できませんでした
+
+# 14:27 から 14:33 までを取り出し、ふだんから出ている行を除く
+[sato@ap01 order]$ awk '$2 >= "14:27" && $2 < "14:33"' app-20261218.log | grep -v -e OrderController -e 登録しました
+2026-12-18 14:27:30.004 INFO  [batch-1] MonthlyReport - 月次集計を開始しました
+2026-12-18 14:29:12.310 WARN  [pool] ConnectionPool - 接続の空きが少なくなっています idle=2
+2026-12-18 14:31:05.128 WARN  [pool] ConnectionPool - 接続の空きがありません idle=0
+2026-12-18 14:32:14.893 ERROR [req-01589] OrderService - 受注を登録できませんでした
+2026-12-18 14:32:50.544 ERROR [req-01592] OrderService - 受注を登録できませんでした
+
+# 集計がいつ終わったか
+[sato@ap01 order]$ grep MonthlyReport app-20261218.log
+2026-12-18 14:27:30.004 INFO  [batch-1] MonthlyReport - 月次集計を開始しました
+2026-12-18 14:40:55.871 INFO  [batch-1] MonthlyReport - 月次集計を終了しました
+

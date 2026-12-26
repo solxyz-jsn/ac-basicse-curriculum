@@ -1,0 +1,24 @@
+# 悲観ロック。読むときに鍵をかけ、ほかの人を待たせる
+A: BEGIN;
+     BEGIN
+A: SELECT quantity FROM stock WHERE code = 'P001' FOR UPDATE;
+      quantity 
+     ----------
+             1
+     (1 row)
+B: BEGIN;
+     BEGIN
+B: SELECT quantity FROM stock WHERE code = 'P001' FOR UPDATE;
+     (相手が終わるのを待っている)
+A: UPDATE stock SET quantity = quantity - 1 WHERE code = 'P001';
+     UPDATE 1
+A: COMMIT;
+     COMMIT
+B の待ちが終わった
+      quantity 
+     ----------
+             0
+     (1 row)
+# B が読んだのは、A が減らした後の 0。在庫なしと分かる
+B: ROLLBACK;
+     ROLLBACK

@@ -1,0 +1,16 @@
+$ node lint.mjs ../api/excel.yaml
+× GET /orders: operationId がない(作られるメソッドの名前が決まらない)
+× GET /orders: 失敗の返事が 1 つも書かれていない
+× GET /orders: 一覧なのに、条件も件数の上限もない
+× POST /orders: 失敗の返事が 1 つも書かれていない
+× POST /orders: 200 の中身が書かれていない
+× Order: 必ずある項目(required)が書かれていない
+× Order.no: 説明がない
+× Order.no: 文字の長さや形が決まっていない
+× Order.orderedOn: 文字の長さや形が決まっていない
+× Order.amount: 数の範囲が決まっていない
+× #/components/schemas/NewOrder: 指した先がない
+11 件
+
+$ node lint.mjs ../api/order.yaml
+○ 書き漏れなし

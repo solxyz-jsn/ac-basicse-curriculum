@@ -1,0 +1,38 @@
+# 1 Java の interface と入れ物を作る
+  com/example/order/api/ApiUtil.java
+  com/example/order/api/OrderApi.java
+  com/example/order/model/NewOrder.java
+  com/example/order/model/Order.java
+  com/example/order/model/Problem.java
+  com/example/order/model/Status.java
+  com/example/order/OrderController.java
+  org/openapitools/configuration/EnumConverterConfiguration.java
+
+# 2 作られた interface の、メソッドの部分(OrderApi.java)
+    @RequestMapping(
+        method = RequestMethod.POST,
+        value = OrderApi.PATH_CREATE_ORDER,
+        produces = { "application/json", "application/problem+json" },
+        consumes = { "application/json" }
+    )
+    ResponseEntity<Order> createOrder(
+         @Valid @RequestBody NewOrder newOrder
+    );
+
+# 3 人が書いた OrderController とつなぐ
+コンパイルできた
+
+# 4 仕様書で、検索に必須の条件 from を足して、作り直す
+OrderController.java 14 行目: com.example.order.OrderControllerはabstractでなく、com.example.order.api.OrderApi内のabstractメソッドsearchOrders(…)をオーバーライドしません
+OrderController.java 15 行目: メソッドはスーパータイプのメソッドをオーバーライドまたは実装しません
+
+# 5 画面の側(TypeScript)と、人が読む文書(HTML)も、同じ仕様書から
+export interface Order {
+    orderNo: string;
+    customer: string;
+    orderedOn: Date;
+    amount: number;
+    status: Status;
+    shippedOn?: Date | undefined;
+}
+  work/html/index.html

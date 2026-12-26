@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.example.order</groupId>
+  <artifactId>order-parent</artifactId>
+  <version>1.0.0</version>
+  <!-- 親は jar を作らず、子をまとめるだけなので pom -->
+  <packaging>pom</packaging>
+
+  <!-- 一緒にビルドする子。書いた順ではなく、依存の順にビルドされる -->
+  <modules>
+    <module>order-batch</module>
+    <module>order-core</module>
+  </modules>
+
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <!-- 版の一覧。ここに書いただけでは依存に加わらない。子が使うときの版が決まる -->
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>com.example.order</groupId>
+        <artifactId>order-core</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.junit.jupiter</groupId>
+        <artifactId>junit-jupiter</artifactId>
+        <version>6.1.3</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <build>
+    <!-- プラグインの版も親で決める -->
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>3.7.0</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>

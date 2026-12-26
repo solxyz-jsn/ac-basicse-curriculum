@@ -1,0 +1,11 @@
+C01 null で判定: sato@example.com / Optional: sato@example.com
+C02 null で判定: (宛先なし) / Optional: (宛先なし)
+C03 null で判定: (宛先なし) / Optional: (宛先なし)
+C99 null で判定: (宛先なし) / Optional: (宛先なし)
+-- orElse は、値があっても引数を先に計算する
+(代表アドレスを DB から取得)
+sato@example.com
+-- orElseGet は、値がないときだけ計算する
+sato@example.com
+-- 必ずあるはずの値がないときは、理由を付けて例外にする
+得意先がありません: C99

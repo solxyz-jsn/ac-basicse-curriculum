@@ -1,0 +1,13 @@
+$ node types.mjs ../../openapi/api/order.yaml > order-types.ts
+$ npx tsc
+型の誤りなし
+$ node main.ts
+A001 青葉商事 12,000 円 未出荷
+trust → Cannot read properties of undefined (reading 'toLocaleString')
+parseOrder → 受注の形ではない返事: {"title":"受注が見つかりません","status":404,"code":"ORDER_NOT_FOUND"}
+
+# 仕様書が次の版に変わり、型を作り直した
+$ node types.mjs ../../openapi/02/next.yaml > order-types.ts
+$ npx tsc
+screen.ts(5,21): error TS2339: Property 'shippedOn' does not exist on type 'Order'.
+screen.ts(5,35): error TS2339: Property 'shippedOn' does not exist on type 'Order'.

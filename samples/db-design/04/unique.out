@@ -1,0 +1,11 @@
+1. 退会した人が、同じメールアドレスで入り直せない
+ERROR:  duplicate key value violates unique constraint "member_email_key"
+DETAIL:  Key (email)=(sato@example.com) already exists.
+2. 消していない行だけを、一意にする
+ERROR:  duplicate key value violates unique constraint "member_email_active"
+DETAIL:  Key (email)=(sato@example.com) already exists.
+ member_id |      email       | deleted 
+-----------+------------------+---------
+         1 | sato@example.com | t
+         3 | sato@example.com | f
+(2 rows)

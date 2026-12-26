@@ -1,0 +1,22 @@
+1. 正しい売上
+ sum  
+------
+ 1300
+(1 row)
+
+2. 条件を書き忘れた帳票。エラーにはならない
+ sum  
+------
+ 1800
+(1 row)
+
+3. 得意先を消した。受注は残っているのに、DB は何も言わない
+ order_no |   name   | deleted 
+----------+----------+---------
+ A001     | 青葉商事 | t
+ A003     | 若松工業 | f
+(2 rows)
+
+4. 本当に消そうとすると、DB が止める
+ERROR:  update or delete on table "customer" violates foreign key constraint "orders_customer_code_fkey" on table "orders"
+DETAIL:  Key (customer_code)=(C01) is still referenced from table "orders".

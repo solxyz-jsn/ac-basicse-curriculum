@@ -1,0 +1,47 @@
+# JPA: 一覧を読み、得意先の名前を出す
+    select o1_0.order_no,o1_0.customer_code,o1_0.status from orders o1_0 order by o1_0.order_no
+    select c1_0.code,c1_0.name from customers c1_0 where c1_0.code=?
+A001 青葉商事
+    select c1_0.code,c1_0.name from customers c1_0 where c1_0.code=?
+A002 みなと工業
+A003 青葉商事
+    select c1_0.code,c1_0.name from customers c1_0 where c1_0.code=?
+A004 ひかり物産
+# JPA: JOIN FETCH
+    select o1_0.order_no,c1_0.code,c1_0.name,o1_0.status from orders o1_0 join customers c1_0 on c1_0.code=o1_0.customer_code order by o1_0.order_no
+A001 青葉商事
+A002 みなと工業
+A003 青葉商事
+A004 ひかり物産
+# MyBatis: 明細を、別の SELECT で読む
+    ==>  Preparing: SELECT order_no FROM orders ORDER BY order_no
+    ==> Parameters: 
+    ====>  Preparing: SELECT product FROM order_lines WHERE order_no = ? ORDER BY line_no
+    ====> Parameters: A001(String)
+    <====      Total: 2
+    ====>  Preparing: SELECT product FROM order_lines WHERE order_no = ? ORDER BY line_no
+    ====> Parameters: A002(String)
+    <====      Total: 1
+    ====>  Preparing: SELECT product FROM order_lines WHERE order_no = ? ORDER BY line_no
+    ====> Parameters: A003(String)
+    <====      Total: 2
+    ====>  Preparing: SELECT product FROM order_lines WHERE order_no = ? ORDER BY line_no
+    ====> Parameters: A004(String)
+    <====      Total: 1
+    <==      Total: 4
+A001 [ノート, ペン]
+A002 [ノート]
+A003 [ペン, 消しゴム]
+A004 [ノート]
+# MyBatis: つないで読む
+    ==>  Preparing: SELECT o.order_no, l.product FROM orders o LEFT JOIN order_lines l ON l.order_no = o.order_no ORDER BY o.order_no, l.line_no
+    ==> Parameters: 
+    <==      Total: 6
+A001 [ノート, ペン]
+A002 [ノート]
+A003 [ペン, 消しゴム]
+A004 [ノート]
+# JPA: 明細をつないで、2 件だけ読む
+    select o1_0.order_no,o1_0.customer_code,p1_0.order_no,p1_0.line_no,p1_0.product,o1_0.status from (select o1_0.order_no,o1_0.customer_code,o1_0.status from orders o1_0 order by o1_0.order_no offset ? rows fetch first ? rows only) o1_0(order_no,customer_code,status) left join order_lines p1_0 on o1_0.order_no=p1_0.order_no order by o1_0.order_no
+A001 [ノート, ペン]
+A002 [ノート]

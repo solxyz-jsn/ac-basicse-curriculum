@@ -1,0 +1,12 @@
+# Linux の練習用サーバー。systemd を動かすために privileged を付けている(練習用だけの設定)
+name: linux-lab
+services:
+  ap01:
+    build: ./server
+    image: sier-linux-lab
+    hostname: ap01
+    privileged: true
+    environment: { TZ: Asia/Tokyo }
+    ports: ["127.0.0.1:2222:22"]
+    tmpfs:
+      - /var/log/order:size=16m,mode=0750   # ログ専用の、小さなディスクの代わり

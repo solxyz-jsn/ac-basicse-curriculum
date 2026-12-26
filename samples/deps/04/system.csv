@@ -1,0 +1,6 @@
+製品,版,場所
+Java(Amazon Corretto),21,AP サーバー 2 台
+Spring Boot,3.5,受注の画面
+Tomcat,9.0,帳票の画面(古い WAR)
+PostgreSQL,14,DB サーバー
+AlmaLinux,9,全部のサーバー

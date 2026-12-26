@@ -1,0 +1,8 @@
+# 番号の表を使う。飛ばしてはいけない請求書の番号
+準備: CREATE TABLE invoice_counter (year INTEGER PRIMARY KEY, last_no INTEGER NOT NULL);
+準備: INSERT INTO invoice_counter VALUES (2026, 41);
+A: BEGIN;
+A: UPDATE invoice_counter SET last_no = last_no + 1 WHERE year = 2026 RETURNING last_no;
+B: UPDATE invoice_counter SET last_no = last_no + 1 WHERE year = 2026 RETURNING last_no;
+# A が請求書の作成に失敗し、取り消した
+A: ROLLBACK;

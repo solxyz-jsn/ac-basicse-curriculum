@@ -1,0 +1,15 @@
+$ git merge --no-edit rename
+Merge made by the 'ort' strategy.
+ ShippingFee.java | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git status --short
+
+$ javac -J-Duser.language=en -d ../out Order.java ShippingFee.java
+Order.java:5: error: cannot find symbol
+        return total + ShippingFee.of(total);
+                                  ^
+  symbol:   method of(int)
+  location: class ShippingFee
+1 error
+

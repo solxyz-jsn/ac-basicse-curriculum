@@ -1,0 +1,10 @@
+# 待たない読み方
+準備: CREATE TABLE job (id INTEGER PRIMARY KEY, name TEXT NOT NULL);
+準備: INSERT INTO job VALUES (1, '請求書'), (2, '納品書');
+A: BEGIN;
+A: SELECT * FROM job ORDER BY id LIMIT 1 FOR UPDATE;
+# NOWAIT: 鍵がかかっていれば、すぐにあきらめる
+B: SELECT * FROM job WHERE id = 1 FOR UPDATE NOWAIT;
+# SKIP LOCKED: 鍵のかかった行を飛ばし、次の行を取る
+B: SELECT * FROM job ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED;
+A: COMMIT;

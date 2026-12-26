@@ -1,0 +1,34 @@
+# ネットワークの練習環境。pc から web を呼ぶと、web が app に処理を頼んで画面を返す
+#   pc (自分の PC) → web (Web サーバー、80 番) → app (AP サーバー、8080 番)
+#   pc → proxy (プロキシ、3128 番) → web
+name: net-lab
+services:
+  pc:
+    image: alpine:3.24
+    command: sleep infinity
+    init: true
+    volumes: ["./lab:/lab:ro"]
+    networks: { office: { ipv4_address: 172.28.10.10 } }
+  web:
+    image: alpine:3.24
+    command: sh /lab/serve.sh 80 web.sh
+    init: true
+    cap_add: [NET_ADMIN]   # 通信を捨てる FW の代わりをさせるため
+    volumes: ["./lab:/lab:ro"]
+    networks: { office: { ipv4_address: 172.28.10.20 } }
+  app:
+    image: alpine:3.24
+    command: sh /lab/serve.sh 8080 app.sh
+    init: true
+    volumes: ["./lab:/lab:ro"]
+    networks: { office: { ipv4_address: 172.28.10.30 } }
+  proxy:
+    image: alpine:3.24
+    command: sh /lab/serve.sh 3128 proxy.sh
+    init: true
+    volumes: ["./lab:/lab:ro"]
+    networks: { office: { ipv4_address: 172.28.10.40 } }
+networks:
+  office:
+    ipam:
+      config: [{ subnet: 172.28.10.0/24 }]

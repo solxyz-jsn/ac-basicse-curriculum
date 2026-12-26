@@ -1,0 +1,4 @@
+正しい証明書: 200
+期限切れ: PKIX path validation failed: java.security.cert.CertPathValidatorException: validity check failed
+名前の違い: No subject alternative DNS name matching localhost found.
+知らない認証局: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target

@@ -1,0 +1,11 @@
+1. 日付を決めれば、単価が 1 つに決まる
+   受注日   | unit_price 
+------------+------------
+ 2026-09-30 |        200
+ 2026-10-01 |        220
+ 2027-04-01 |        250
+(3 rows)
+
+2. 期間が重なる登録は、DB が断る
+ERROR:  conflicting key value violates exclusion constraint "product_price_pkey"
+DETAIL:  Key (product_code, period)=(P001, [2026-12-01,2027-01-01)) conflicts with existing key (product_code, period)=(P001, [2026-10-01,2027-04-01)).

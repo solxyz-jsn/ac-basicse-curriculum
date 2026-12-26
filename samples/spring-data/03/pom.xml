@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.example</groupId>
+    <artifactId>spring-data-samples</artifactId>
+    <version>1.0.0</version>
+  </parent>
+  <artifactId>spring-data-03</artifactId>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.seasar.doma.boot</groupId>
+      <artifactId>doma-spring-boot-starter</artifactId>
+      <version>3.0.0</version>
+    </dependency>
+    <!-- 実行するときの Doma を、コンパイルのときの版とそろえる -->
+    <dependency>
+      <groupId>org.seasar.doma</groupId>
+      <artifactId>doma-core</artifactId>
+      <version>3.16.1</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <configuration>
+          <!-- コンパイルのときに、DAO と SQL を突き合わせて、実装を作る -->
+          <annotationProcessorPaths>
+            <path>
+              <groupId>org.seasar.doma</groupId>
+              <artifactId>doma-processor</artifactId>
+              <version>3.16.1</version>
+            </path>
+          </annotationProcessorPaths>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

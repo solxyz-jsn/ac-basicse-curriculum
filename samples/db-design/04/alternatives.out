@@ -1,0 +1,19 @@
+1. 受注は「取り消す」。いつ、なぜが残る
+ERROR:  new row for relation "orders" violates check constraint "orders_check"
+DETAIL:  Failing row contains (A002, 500, 2026-12-08 10:15:00, null).
+ order_no | amount |     canceled_at     |  reason  
+----------+--------+---------------------+----------
+ A001     |   1000 |                     | 
+ A002     |    500 | 2026-12-08 10:15:00 | 二重登録
+(2 rows)
+
+2. 打ち間違えた明細は、本当に消す。必要なら、別の表に写してから
+ line_no | product 
+---------+---------
+       1 | ノート
+(1 row)
+
+ line_no | product |     deleted_at      
+---------+---------+---------------------
+       2 | ノーと  | 2026-12-08 10:20:00
+(1 row)

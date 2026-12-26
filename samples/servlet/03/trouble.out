@@ -1,0 +1,15 @@
+    [アプリ] 起動しました
+# chain.doFilter を呼び忘れたフィルタがあると
+$ curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" http://localhost:8080/forgot
+200 
+    [アプリ] 記録 開始 /forgot
+    [アプリ]   chain.doFilter を呼び忘れた
+    [アプリ] 記録 終了 /forgot 200
+# Servlet が例外を投げたとき、記録のフィルタから見える番号
+$ curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" http://localhost:8080/broken
+500 
+    [アプリ] 記録 開始 /broken
+    [アプリ] 記録 終了 /broken 200
+    [アプリ] java.lang.IllegalStateException: 在庫テーブルを読めません
+    [アプリ] 	at App$BrokenServlet.doGet(App.java:89)
+    [アプリ] 	at App$AccessLogFilter.doFilter(App.java:29)

@@ -1,0 +1,7 @@
+ count 
+-------
+     2
+(1 row)
+
+ERROR:  duplicate key value violates unique constraint "member_ss_mail_key"
+DETAIL:  Key (mail)=(null) already exists.

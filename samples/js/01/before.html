@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>受注明細 | 受注管理</title>
+  <script src="before.js" defer></script>
+</head>
+<body>
+  <h1>受注明細</h1>
+  <form id="form" novalidate>
+    <label for="product">商品名</label> <input id="product">
+    <label for="price">単価</label> <input id="price" inputmode="numeric">
+    <label for="quantity">数量</label> <input id="quantity" inputmode="numeric">
+    <button type="submit">追加</button>
+    <p id="error" role="alert"></p>
+  </form>
+  <table>
+    <thead><tr><th>商品名</th><th>金額</th><th>操作</th></tr></thead>
+    <tbody id="rows">
+      <tr><td>ボルト</td><td class="amount">500</td><td><button type="button" class="delete">削除</button></td></tr>
+    </tbody>
+  </table>
+  <p>合計 <output id="total">500</output> 円</p>
+</body>
+</html>

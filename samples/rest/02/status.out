@@ -1,0 +1,35 @@
+# 登録できた
+$ curl -i -H 'Content-Type: application/json' -d '{"customerCode": "C01", "quantity": 2}' http://localhost:8080/orders
+HTTP/1.1 201 
+Location: /orders/4
+Content-Type: application/json
+{"id":4,"customerCode":"C01","quantity":2,"status":"RECEIVED"}
+
+# 受け付けた。まだ終わっていない
+$ curl -i -X POST http://localhost:8080/exports
+HTTP/1.1 202 
+Location: /exports/1
+
+# 0 件
+$ curl -i 'http://localhost:8080/orders?status=CANCELED'
+HTTP/1.1 200 
+Content-Type: application/json
+[]
+
+# 入力の誤り
+$ curl -i -H 'Content-Type: application/json' -d '{"customerCode": "C01", "quantity": 0}' http://localhost:8080/orders
+HTTP/1.1 400 
+Content-Type: application/problem+json
+{"detail":"入力に誤りがあります","status":400,"title":"Bad Request","type":"https://api.example.com/problems/invalid-request","code":"INVALID_REQUEST","errors":[{"field":"quantity","message":"1 以上の値にしてください"}]}
+
+# ない受注
+$ curl -i http://localhost:8080/orders/99
+HTTP/1.1 404 
+Content-Type: application/problem+json
+{"detail":"受注が見つかりません","status":404,"title":"Not Found","type":"https://api.example.com/problems/order-not-found","code":"ORDER_NOT_FOUND"}
+
+# 今の状態では、できない
+$ curl -i -X POST http://localhost:8080/orders/2/cancellation
+HTTP/1.1 409 
+Content-Type: application/problem+json
+{"detail":"出荷済のため、取り消せません","status":409,"title":"Conflict","type":"https://api.example.com/problems/already-shipped","code":"ALREADY_SHIPPED"}

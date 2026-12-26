@@ -1,0 +1,43 @@
+$ curl -i http://localhost:8080/orders
+HTTP/1.1 200 
+Content-Type: text/html;charset=UTF-8
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>受注一覧 - 受注管理</title>
+</head>
+<body>
+  <nav>
+    <a href="/orders" aria-current="page">受注</a>
+    <a href="/customers">得意先</a>
+  </nav>
+  <main>
+  <h1>受注一覧</h1>
+  <p>3 件</p>
+</main>
+  <footer>お問い合わせ: 内線 1234</footer>
+</body>
+</html>
+
+$ curl -i http://localhost:8080/customers
+HTTP/1.1 200 
+Content-Type: text/html;charset=UTF-8
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>得意先一覧 - 受注管理</title>
+</head>
+<body>
+  <nav>
+    <a href="/orders">受注</a>
+    <a href="/customers" aria-current="page">得意先</a>
+  </nav>
+  <main>
+  <h1>得意先一覧</h1>
+  <p>12 件</p>
+</main>
+  <footer>お問い合わせ: 内線 1234</footer>
+</body>
+</html>

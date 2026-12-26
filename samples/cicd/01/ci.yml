@@ -1,0 +1,21 @@
+name: ci
+on:
+  pull_request:            # PR を出したとき、直したとき
+  push:
+    branches: [main]       # main に取り込まれたとき
+
+permissions:
+  contents: read           # この設定にできることを、読むだけに絞る
+
+jobs:
+  test:
+    runs-on: ubuntu-latest           # 毎回、まっさらな機械が用意される
+    steps:
+      - uses: actions/checkout@v4    # リポジトリの中身を持ってくる
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - name: ビルドとテスト
+        run: mvn -B verify

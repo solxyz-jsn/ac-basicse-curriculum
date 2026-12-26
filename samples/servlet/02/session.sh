@@ -1,0 +1,15 @@
+. ../lib.sh
+start_app
+note "ログインすると、番号の入った Cookie が届く"
+run "$HEAD" -d user=aoba "$URL/login"
+note "Cookie を付けずに送る"
+run curl -s "$URL/me"
+note "Cookie を保存して(-c)、次から付けて送る(-b)"
+run curl -s -c aoba.txt -d user=aoba "$URL/login"
+run curl -s -c wakamatsu.txt -d user=wakamatsu "$URL/login"
+run curl -s -b aoba.txt "$URL/me"
+run curl -s -b wakamatsu.txt "$URL/me"
+note "ログアウトすると、同じ Cookie を送っても入れない"
+run curl -s -b aoba.txt -X POST "$URL/logout"
+run curl -s -b aoba.txt "$URL/me"
+run curl -s -b wakamatsu.txt "$URL/me"

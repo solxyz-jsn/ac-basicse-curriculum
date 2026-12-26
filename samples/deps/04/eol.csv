@@ -1,0 +1,11 @@
+製品,版,無償の期限,出典
+Java(Amazon Corretto),21,2030-10-31,https://endoflife.date/amazon-corretto
+Java(Amazon Corretto),25,2032-10-31,https://endoflife.date/amazon-corretto
+Spring Boot,3.5,2026-06-30,https://endoflife.date/spring-boot
+Spring Boot,4.0,2026-12-31,https://endoflife.date/spring-boot
+Spring Boot,4.2,2027-12-31,https://endoflife.date/spring-boot
+Tomcat,9.0,2027-03-31,https://endoflife.date/tomcat
+PostgreSQL,14,2026-11-12,https://endoflife.date/postgresql
+PostgreSQL,18,2030-11-14,https://endoflife.date/postgresql
+AlmaLinux,8,2029-05-31,https://endoflife.date/almalinux
+AlmaLinux,9,2032-05-31,https://endoflife.date/almalinux

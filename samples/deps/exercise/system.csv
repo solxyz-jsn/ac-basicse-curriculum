@@ -1,0 +1,6 @@
+製品,版,場所
+Spring Boot,3.5,在庫の画面
+Java(Amazon Corretto),21,在庫の画面
+Tomcat,9.0,棚卸しの画面
+PostgreSQL,14,DB サーバー
+AlmaLinux,8,全部のサーバー

@@ -1,0 +1,65 @@
+openapi: 3.0.3
+info:
+  title: 在庫 API
+  version: 1.0.0
+  description: 商品ごとの在庫の数。日時は、時差の付いた形で返す
+paths:
+  /stocks:
+    get:
+      operationId: searchStocks
+      summary: 在庫の一覧
+      parameters:
+        - { name: warehouse, in: query, description: 倉庫の番号。省略すると全部の合計, schema: { type: string, pattern: "^W[0-9]{2}$" } }
+        - { name: limit, in: query, description: 返す件数の上限, schema: { type: integer, minimum: 1, maximum: 100, default: 100 } }
+        - { name: after, in: query, description: この商品コードより後ろを返す。前の一覧の最後の code を入れる, schema: { type: string, pattern: "^P[0-9]{5}$" } }
+      responses:
+        "200":
+          description: 商品コードの順。0 件のときは空の配列
+          content:
+            application/json:
+              schema: { type: array, maxItems: 100, items: { $ref: "#/components/schemas/Stock" } }
+              example:
+                - { code: P00001, quantity: 120, status: ON_SALE, updatedAt: "2026-12-01T09:05:00+09:00" }
+                - { code: P00002, quantity: -3, status: DISCONTINUED, updatedAt: "2026-12-02T18:00:00+09:00" }
+        "400":
+          description: 倉庫の番号や件数の誤り
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+              example: { title: 倉庫の番号が正しくありません, status: 400, code: INVALID_WAREHOUSE }
+  /stocks/{code}:
+    get:
+      operationId: getStock
+      summary: 在庫を 1 件
+      parameters:
+        - { name: code, in: path, required: true, description: 商品コード, schema: { type: string, pattern: "^P[0-9]{5}$" } }
+      responses:
+        "200":
+          description: 在庫
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Stock" }
+              example: { code: P00001, quantity: 120, status: ON_SALE, updatedAt: "2026-12-01T09:05:00+09:00" }
+        "404":
+          description: その商品がない
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+              example: { title: 商品が見つかりません, status: 404, code: STOCK_NOT_FOUND }
+components:
+  schemas:
+    Stock:
+      type: object
+      required: [code, quantity, status, updatedAt]
+      properties:
+        code: { type: string, pattern: "^P[0-9]{5}$", description: 商品コード }
+        quantity: { type: integer, minimum: -9999, maximum: 999999, description: 在庫の数。棚卸しの差で、マイナスになることがある }
+        status: { type: string, enum: [ON_SALE, DISCONTINUED], description: 販売中、販売終了 }
+        updatedAt: { type: string, format: date-time, description: 最後に数が変わった日時 }
+    Problem:
+      type: object
+      required: [title, status, code]
+      properties:
+        title: { type: string, maxLength: 200, description: 人が読む説明 }
+        status: { type: integer, minimum: 400, maximum: 599, description: HTTP のステータス }
+        code: { type: string, maxLength: 50, description: プログラムが見分ける印 }

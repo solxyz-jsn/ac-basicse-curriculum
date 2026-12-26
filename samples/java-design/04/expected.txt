@@ -1,0 +1,19 @@
+# 握りつぶす
+P001: 在庫 10 個
+P002: 在庫 0 個
+P003: 在庫 0 個
+P009: 在庫 0 個
+# 境目で捕まえる
+P001: 在庫 10 個
+P002: 在庫切れ
+    [ログ] Main$StockException: 在庫を調べられない: 商品 P003
+    [ログ] Caused by: java.lang.NumberFormatException: For input string: "1O"
+P003: 今は調べられません。時間をおいてお試しください
+    [ログ] Main$StockException: 在庫を調べられない: 商品 P009
+    [ログ] Caused by: java.io.IOException: ディスクを読めません
+P009: 今は調べられません。時間をおいてお試しください
+P999: その商品はありません
+# finally で return する
+返ってきた値: -1
+# try-with-resources
+本当の原因 / おまけ: 閉じるのに失敗

@@ -1,0 +1,11 @@
+$ job job=write commit=1 batch=false
+INFO  20000 件を書いた
+終了コード 0
+
+$ job job=write commit=1000 batch=false
+INFO  20000 件を書いた
+終了コード 0
+
+$ job job=write commit=1000 batch=true
+INFO  20000 件を書いた
+終了コード 0

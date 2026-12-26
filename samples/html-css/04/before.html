@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>受注詳細 | 受注管理</title>
+  <style>
+    * { outline: none; }
+    body { font-family: sans-serif; margin: 24px; color: #212529; background: #ffffff; }
+    .note { color: #999999; }
+    .bad { border-color: #ff0000; }
+    .button { display: inline-block; padding: 2px 8px; border: 1px solid #767676; background: #efefef; cursor: pointer; }
+    .modal { display: none; position: fixed; inset: 80px; background: #ffffff; border: 1px solid #212529; padding: 24px; }
+  </style>
+</head>
+<body>
+  <div><a href="#search">受注検索</a> <a href="#ship">出荷</a></div>
+  <div>受注詳細 A001</div>
+  <div>数量(必須)</div>
+  <input id="quantity">
+  <p class="note">1 以上の整数</p>
+  <div class="button" id="save">保存</div>
+  <div class="button" id="cancel">受注を取り消す</div>
+  <div id="result"></div>
+  <div class="modal" id="confirm">受注 A001 を取り消しますか
+    <div class="button" id="no">戻る</div>
+    <div class="button" id="yes">取り消す</div>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id)
+    $('save').onclick = () => $('quantity').classList.toggle('bad', !/^[1-9][0-9]*$/.test($('quantity').value))
+    $('cancel').onclick = () => { $('confirm').style.display = 'block' }
+    $('no').onclick = () => { $('confirm').style.display = 'none' }
+    $('yes').onclick = () => { $('confirm').style.display = 'none'; $('result').textContent = '取り消しました' }
+  </script>
+</body>
+</html>

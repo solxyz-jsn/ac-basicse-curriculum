@@ -1,0 +1,4 @@
+終了コード 1
+OrderController.java:[3,1] (extension) Layer: 画面の層から DB を直接使わない(決まり 6)
+OrderController.java:[7] (extension) NoSystemOut: ログは logger で出す(決まり 4)
+OrderController.java:[8,9] (blocks) NeedBraces: 'if' 文では '{}' を使用しなければなりません。

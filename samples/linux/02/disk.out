@@ -1,0 +1,17 @@
+[sato@ap01 ~]$ df -h /var/log/order
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs            16M   16M     0 100% /var/log/order
+
+[sato@ap01 ~]$ sudo du -sh /var/log/order/* | sort -hr
+16M	/var/log/order/debug-20261219.log
+436K	/var/log/order/app-20261218.log
+4.0K	/var/log/order/app.log
+
+[sato@ap01 ~]$ systemctl is-active order
+failed
+
+[sato@ap01 ~]$ sudo journalctl -u order --no-pager -n 3
+Dec 19 13:30:34 ap01 order.sh[61]: /opt/order/bin/order.sh: line 6: echo: write error: No space left on device
+Dec 19 13:30:34 ap01 systemd[1]: order.service: Main process exited, code=exited, status=1/FAILURE
+Dec 19 13:30:34 ap01 systemd[1]: order.service: Failed with result 'exit-code'.
+

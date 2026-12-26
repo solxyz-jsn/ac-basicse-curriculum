@@ -1,0 +1,12 @@
+{
+  // 全レッスンの共通の設定
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,                       // 見逃しやすい間違いを、全部調べる
+    "noEmit": true,                       // 調べるだけで、JavaScript は作らない
+    "allowImportingTsExtensions": true,   // import に .ts と書ける
+    "types": []
+  }
+}

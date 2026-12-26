@@ -1,0 +1,29 @@
+# だれでも見られる
+$ curl -i -b cookies -c cookies http://localhost:8080/
+HTTP/1.1 200 
+だれでも見られるお知らせ
+
+# ログインしていない。ログインの画面へ送られる
+$ curl -i -b cookies -c cookies http://localhost:8080/orders
+HTTP/1.1 302 
+Set-Cookie: JSESSIONID=ID-1; Path=/; HttpOnly; SameSite=Lax
+Location: /login
+
+
+# パスワードが違う
+$ curl -i -b cookies -c cookies -d username=sato -d password=wrong -d _csrf=TOKEN-1 http://localhost:8080/login
+HTTP/1.1 302 
+Location: /login?error
+
+
+# ログインする。クッキーの番号が変わる
+$ curl -i -b cookies -c cookies -d username=sato -d password=sato-pass -d _csrf=TOKEN-2 http://localhost:8080/login
+HTTP/1.1 302 
+Set-Cookie: JSESSIONID=ID-2; Path=/; HttpOnly; SameSite=Lax
+Location: http://localhost:8080/orders?continue
+
+
+# もう一度。今度は見られる
+$ curl -i -b cookies -c cookies http://localhost:8080/orders
+HTTP/1.1 200 
+sato さんの受注の一覧

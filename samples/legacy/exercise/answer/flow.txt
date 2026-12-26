@@ -1,0 +1,7 @@
+/orderUpdate.do を押してから
+  1  struts-config.xml   orderForm(session に残る)に、画面の値が入る。検査はしない(validate="false")
+  2  OrderUpdateAction   税を計算する。受注日が 2014-04-01 より前は 5%、以後は 8%。1 円未満は切り捨て
+  3  T_ORDER             AMOUNT、TAX、BIKO を更新する
+  4  T_ORDER_A           顧客が 000123 のときだけ、AMOUNT を更新する
+  5  T_ORDER(推測)     OrderDao.selectAll で全件を取る。ソースがないので、名前からの推測
+  6  /orderList.jsp      一覧を出す。失敗したときも、同じ画面へ行く

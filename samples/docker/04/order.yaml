@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order
+spec:
+  replicas: 3                       # いつも 3 つ動いていてほしい
+  selector:
+    matchLabels: { app: order }
+  template:
+    metadata:
+      labels: { app: order }
+    spec:
+      containers:
+        - name: app
+          image: registry.example/order:1.4.0
+          ports: [{ containerPort: 8080 }]
+          readinessProbe:           # 送ってよいか。だめなら、送り先から外す
+            httpGet: { path: /ready, port: 8080 }
+            periodSeconds: 5
+          livenessProbe:            # 固まっていないか。だめなら、作り直す
+            httpGet: { path: /live, port: 8080 }
+            periodSeconds: 10
+            failureThreshold: 3
+          resources:
+            requests: { cpu: 250m, memory: 512Mi }
+            limits: { memory: 512Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: order
+spec:
+  selector: { app: order }          # この札の付いたものへ送る
+  ports: [{ port: 80, targetPort: 8080 }]

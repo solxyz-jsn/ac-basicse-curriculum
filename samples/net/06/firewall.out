@@ -1,0 +1,14 @@
+# web のプロセスが止まっている
+pc$ wget -T 2 -O- http://web/
+Connecting to web (172.28.10.20:80)
+wget: can't connect to remote host (172.28.10.20): Connection refused
+
+# 途中の FW が通信を捨てている
+pc$ wget -T 2 -O- http://web/
+Connecting to web (172.28.10.20:80)
+wget: download timed out
+
+# web 自身から見れば、正常に動いている
+web$ wget -q -O- http://localhost/
+トップページ
+

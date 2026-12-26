@@ -1,0 +1,7 @@
+INFO 返金した return=R1 way=MONEY amount=3000
+INFO 返金した return=R2 way=MONEY amount=0
+ERROR 返金できない return=R3 type=不良品 理由=口座がありません
+INFO 返金した return=R4 way=MONEY amount=1000
+INFO 返金した return=R5 way=POINT amount=10000
+ERROR 返金できない return=R6 type=予約 理由=決まりのない種類: 予約
+合計 4000 円、失敗 2 件

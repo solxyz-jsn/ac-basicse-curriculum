@@ -1,0 +1,20 @@
+1. ただの文字。何でも入る
+  status  | count 
+----------+-------
+ 01       |     1
+ 1        |     1
+ 出荷済   |     1
+ 出荷済み |     1
+(4 rows)
+
+2. CHECK。決めた値のほかは入らない
+ERROR:  new row for relation "order_check" violates check constraint "order_check_status_check"
+DETAIL:  Failing row contains (A001, SHIPED).
+3. 区分の表。名前や並び順も、一緒に持てる
+ERROR:  insert or update on table "orders" violates foreign key constraint "orders_status_fkey"
+DETAIL:  Key (status)=(SHIPED) is not present in table "order_status".
+ order_no |  name  
+----------+--------
+ A002     | 受付
+ A001     | 出荷済
+(2 rows)

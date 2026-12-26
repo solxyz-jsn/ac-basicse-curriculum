@@ -1,0 +1,23 @@
+# 項目の誤り。まとめて返る
+$ curl -i -H 'Content-Type: application/json' -d '{"customerCode": " ", "quantity": 1000}' http://localhost:8080/orders
+HTTP/1.1 400 
+Content-Type: application/problem+json
+{"detail":"入力に誤りがあります","status":400,"title":"Bad Request","type":"https://api.example.com/problems/invalid-request","code":"INVALID_REQUEST","errors":[{"field":"customerCode","message":"空白は許可されていません"},{"field":"quantity","message":"999 以下の値にしてください"}]}
+
+# 業務の断り
+$ curl -i -X POST http://localhost:8080/orders/2/cancellation
+HTTP/1.1 409 
+Content-Type: application/problem+json
+{"detail":"出荷済のため、取り消せません","status":409,"title":"Conflict","type":"https://api.example.com/problems/already-shipped","code":"ALREADY_SHIPPED"}
+
+# ない URL や、形式の違いも、同じ形になる
+$ curl -i http://localhost:8080/orderz
+HTTP/1.1 404 
+Content-Type: application/problem+json
+{"detail":"No static resource orderz.","status":404,"title":"Not Found"}
+
+$ curl -i -d quantity=1 http://localhost:8080/orders
+HTTP/1.1 415 
+Accept: application/json, application/*+json
+Content-Type: application/problem+json
+{"detail":"Content-Type 'application/x-www-form-urlencoded;charset=UTF-8' is not supported.","status":415,"title":"Unsupported Media Type"}

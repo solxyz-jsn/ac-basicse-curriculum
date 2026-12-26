@@ -1,0 +1,30 @@
+# 同じことを SERIALIZABLE でする。1 人ずつ順番にしたのと同じ結果にならなければ、断られる
+A: BEGIN ISOLATION LEVEL SERIALIZABLE;
+     BEGIN
+B: BEGIN ISOLATION LEVEL SERIALIZABLE;
+     BEGIN
+A: SELECT count(*) FROM duty WHERE on_duty;
+      count 
+     -------
+          2
+     (1 row)
+B: SELECT count(*) FROM duty WHERE on_duty;
+      count 
+     -------
+          2
+     (1 row)
+A: UPDATE duty SET on_duty = false WHERE name = '佐藤';
+     UPDATE 1
+B: UPDATE duty SET on_duty = false WHERE name = '鈴木';
+     UPDATE 1
+A: COMMIT;
+     COMMIT
+B: COMMIT;
+     ERROR:  could not serialize access due to read/write dependencies among transactions
+     DETAIL:  Reason code: Canceled on identification as a pivot, during commit attempt.
+     HINT:  The transaction might succeed if retried.
+A: SELECT count(*) FROM duty WHERE on_duty;
+      count 
+     -------
+          1
+     (1 row)

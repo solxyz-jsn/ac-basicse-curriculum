@@ -1,0 +1,22 @@
+# READ COMMITTED(既定)。集計の途中で、ほかの人の確定が混ざる
+A: BEGIN;
+     BEGIN
+A: SELECT quantity FROM stock WHERE warehouse = '東京';
+      quantity 
+     ----------
+            10
+     (1 row)
+# B が、東京から大阪へ 3 個移した。合計は 15 のまま
+B: BEGIN; UPDATE stock SET quantity = 7 WHERE warehouse = '東京'; UPDATE stock SET quantity = 8 WHERE warehouse = '大阪'; COMMIT;
+     BEGIN
+     UPDATE 1
+     UPDATE 1
+     COMMIT
+A: SELECT quantity FROM stock WHERE warehouse = '大阪';
+      quantity 
+     ----------
+             8
+     (1 row)
+A: COMMIT;
+     COMMIT
+# A が数えた合計は、10 + 8 = 18。そんな瞬間は、一度もなかった

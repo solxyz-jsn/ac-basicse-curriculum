@@ -1,0 +1,5 @@
+$ git status --short
+
+$ git status --short -uall
+?? logs/batch/.gitkeep
+

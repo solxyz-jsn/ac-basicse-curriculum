@@ -1,0 +1,19 @@
+手順書の例
+
+要るもの  Docker Desktop(社内の申請が済んでいること)、Git
+1  リポジトリを取ってくる
+2  env.example を .env という名前で写し、DB_PASSWORD に好きな文字を書く
+3  docker compose up -d --build     はじめは数分かかる
+4  http://localhost:18090/ を開き、「商品 2 件」と出れば終わり
+
+困ったら
+  何も出ない          docker compose logs app の最後の 10 行を見る
+  データを最初に戻す  docker compose down -v のあと、3 から
+  番号が使われている  ほかのアプリが 18090 番を使っている。compose.yaml の左側の番号を変える
+  ここまでで 30 分たったら、チームに聞く
+
+原因
+  A  depends_on: [db] は、DB の箱が始まったことだけを見る。中の PostgreSQL の準備は待たない
+  B  データの置き場所に名前を付けていない。箱と一緒に、行き場をなくす
+  C  POSTGRES_PASSWORD と DB_PASSWORD に、値を直接書いている
+  D  "15439:5432" は、PC の全部の入口で待つ。前に 127.0.0.1: を付ける

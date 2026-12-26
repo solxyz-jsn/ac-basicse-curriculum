@@ -1,0 +1,9 @@
+BEGIN
+INSERT 0 1
+INSERT 0 2
+ order_no | customer_code | status | shipped_date 
+----------+---------------+--------+--------------
+ O008     | C004          | 受付   | 
+(1 row)
+
+ROLLBACK

@@ -1,0 +1,11 @@
+# 悲観ロック。読むときに鍵をかけ、ほかの人を待たせる
+準備: CREATE TABLE stock (code TEXT PRIMARY KEY, quantity INTEGER NOT NULL);
+準備: INSERT INTO stock VALUES ('P001', 1);
+A: BEGIN;
+A: SELECT quantity FROM stock WHERE code = 'P001' FOR UPDATE;
+B: BEGIN;
+B: SELECT quantity FROM stock WHERE code = 'P001' FOR UPDATE;
+A: UPDATE stock SET quantity = quantity - 1 WHERE code = 'P001';
+A: COMMIT;
+# B が読んだのは、A が減らした後の 0。在庫なしと分かる
+B: ROLLBACK;

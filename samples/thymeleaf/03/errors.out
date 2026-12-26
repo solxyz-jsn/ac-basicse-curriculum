@@ -1,0 +1,25 @@
+# 得意先は空、数量は範囲の外
+$ curl -i -d customer= -d quantity=1000 http://localhost:8080/orders/confirm
+  <title>受注登録</title>
+<body>
+  <h1>受注登録</h1>
+  <form action="/orders/confirm" method="post">
+    <p>
+      <label for="customer">得意先</label>
+      <input type="text" id="customer" name="customer" value="">
+      <span>得意先を入力してください</span>
+    </p>
+    <p>
+      <label for="quantity">数量</label>
+      <input type="text" inputmode="numeric" id="quantity" name="quantity" value="1000">
+      <span>数量は 1〜999 で入力してください</span>
+    </p>
+    <button type="submit">確認へ</button>
+  </form>
+</body>
+
+# 数量に文字
+$ curl -i -d customer=aoba -d quantity=abc http://localhost:8080/orders/confirm
+      <label for="quantity">数量</label>
+      <input type="text" inputmode="numeric" id="quantity" name="quantity" value="abc">
+      <span>数字で入力してください</span>

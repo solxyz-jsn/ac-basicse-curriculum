@@ -1,0 +1,9 @@
+# 1 配る前に、3 つの環境の設定を見比べる
+  dev に mail.from がない
+  production に mail.from がない
+  production の db.password が、ファイルに直接書かれている
+# 2 同じプログラムを、違う設定で起動する
+  起動した: jdbc:postgresql://localhost:5432/order、password=****
+  起動した: jdbc:postgresql://db.staging.example:5432/order、password=****
+  起動しない: staging の設定が足りない: 環境変数 DB_PASSWORD
+  起動しない: production の設定が足りない: mail.from(mail.enabled=true のときに要る)

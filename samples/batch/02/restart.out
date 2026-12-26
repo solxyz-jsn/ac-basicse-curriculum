@@ -1,0 +1,28 @@
+# 1 回目。5 件目の金額が 0
+$ job job=import date=2026-12-08 file=../target/orders.csv
+INFO  [checkFile] 8 件
+INFO  [loadOrders] 3 件を書いた [A001, A002, A003]
+ERROR [loadOrders] 6 行目 A005 金額が 0 以下
+INFO  ジョブの終わり: FAILED
+終了コード 8
+
+$ sql SELECT order_no, amount FROM orders ORDER BY order_no
+ order_no | amount 
+----------+--------
+ A001     |  12000
+ A002     |   3500
+ A003     |    800
+(3 rows)
+
+# 5 件目の金額を 1500 に直して、同じ引数で動かす
+$ job job=import date=2026-12-08 file=../target/orders.csv
+INFO  [loadOrders] 3 件を書いた [A004, A005, A006]
+INFO  [loadOrders] 2 件を書いた [A007, A008]
+INFO  ジョブの終わり: COMPLETED
+終了コード 0
+
+$ sql SELECT count(*), sum(amount) FROM orders
+ count |  sum  
+-------+-------
+     8 | 58020
+(1 row)

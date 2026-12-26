@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>受注詳細 | 受注管理</title>
+  <style>
+    body { font-family: sans-serif; margin: 24px; color: #212529; background: #ffffff; }
+    .note { color: #595959; }
+    .error { color: #b00020; }
+    /* キーボードで選んでいる場所を、はっきり見せる */
+    :focus-visible { outline: 3px solid #1a5fb4; outline-offset: 2px; }
+    /* 本文へ移るリンク。選ばれたときだけ見せる */
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus { left: 8px; top: 8px; background: #ffffff; padding: 8px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移る</a>
+  <nav aria-label="メニュー"><a href="#search">受注検索</a> <a href="#ship">出荷</a></nav>
+  <main id="main" tabindex="-1">
+    <h1>受注詳細 A001</h1>
+    <form id="form" novalidate>
+      <label for="quantity">数量(必須)</label>
+      <input id="quantity" name="quantity" inputmode="numeric" aria-describedby="quantity-note quantity-error">
+      <p id="quantity-note" class="note">1 以上の整数</p>
+      <p id="quantity-error" class="error"></p>
+      <button type="submit">保存</button>
+      <button type="button" id="cancel">受注を取り消す</button>
+    </form>
+    <p id="result" role="status"></p>
+  </main>
+
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">受注 A001 を取り消しますか</h2>
+    <button type="button" id="no" autofocus>戻る</button>
+    <button type="button" id="yes">取り消す</button>
+  </dialog>
+
+  <script>
+    const $ = id => document.getElementById(id)
+
+    $('form').addEventListener('submit', e => {
+      e.preventDefault()
+      const ok = /^[1-9][0-9]*$/.test($('quantity').value)
+      $('quantity').setAttribute('aria-invalid', String(!ok))
+      $('quantity-error').textContent = ok ? '' : 'エラー: 数量は 1 以上の整数で入力してください'
+      $('result').textContent = ok ? '保存しました' : ''
+      if (!ok) $('quantity').focus()   // 直す場所へ移す
+    })
+
+    $('cancel').addEventListener('click', () => $('confirm').showModal())
+    $('no').addEventListener('click', () => $('confirm').close())
+    $('yes').addEventListener('click', () => { $('confirm').close(); $('result').textContent = '取り消しました' })
+  </script>
+</body>
+</html>

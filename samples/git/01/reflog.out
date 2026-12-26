@@ -1,0 +1,17 @@
+$ git reset --hard HEAD~1
+HEAD is now at 3465207 送料の計算を追加
+
+$ git log --oneline
+3465207 送料の計算を追加
+
+$ git reflog -2
+3465207 HEAD@{0}: reset: moving to HEAD~1
+387e787 HEAD@{1}: commit: README を追加
+
+$ git reset --hard "HEAD@{1}"
+HEAD is now at 387e787 README を追加
+
+$ git log --oneline
+387e787 README を追加
+3465207 送料の計算を追加
+

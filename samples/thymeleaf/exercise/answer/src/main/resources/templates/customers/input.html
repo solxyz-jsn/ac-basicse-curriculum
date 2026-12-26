@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('得意先登録', ~{::main})}">
+<body>
+<main>
+  <h1>得意先登録</h1>
+  <form th:action="@{/customers/confirm}" th:object="${customerForm}" method="post">
+    <p>
+      <label for="code">コード</label>
+      <input type="text" th:field="*{code}">
+      <span th:if="${#fields.hasErrors('code')}" th:errors="*{code}">誤りの説明</span>
+    </p>
+    <p>
+      <label for="name">名前</label>
+      <input type="text" th:field="*{name}">
+      <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}">誤りの説明</span>
+    </p>
+    <button type="submit">確認へ</button>
+  </form>
+</main>
+</body>
+</html>

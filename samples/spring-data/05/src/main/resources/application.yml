@@ -1,0 +1,7 @@
+spring:
+  config:
+    import: file:../common.yml
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate.generate_statistics: true   # SQL の回数を数える

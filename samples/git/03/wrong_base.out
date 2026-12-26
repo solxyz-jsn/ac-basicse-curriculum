@@ -1,0 +1,13 @@
+# 開発中の develop から hotfix を作ってしまった
+$ git switch -c hotfix/1.0.1 develop
+Switched to a new branch 'hotfix/1.0.1'
+
+$ git commit -am "5000 円ちょうどで送料がかかる不具合を修正"
+[hotfix/1.0.1 06401e0] 5000 円ちょうどで送料がかかる不具合を修正
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+# 本番(v1.0.0)との差分を調べる
+$ git log --oneline v1.0.0..hotfix/1.0.1
+06401e0 5000 円ちょうどで送料がかかる不具合を修正
+7343174 会員ランクの割引を追加(開発中)
+

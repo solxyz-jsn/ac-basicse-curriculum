@@ -1,0 +1,23 @@
+# REPEATABLE READ。始めたときの状態を、最後まで見続ける
+A: BEGIN ISOLATION LEVEL REPEATABLE READ;
+     BEGIN
+A: SELECT quantity FROM stock WHERE warehouse = '東京';
+      quantity 
+     ----------
+            10
+     (1 row)
+B: BEGIN; UPDATE stock SET quantity = 7 WHERE warehouse = '東京'; UPDATE stock SET quantity = 8 WHERE warehouse = '大阪'; COMMIT;
+     BEGIN
+     UPDATE 1
+     UPDATE 1
+     COMMIT
+A: SELECT quantity FROM stock WHERE warehouse = '大阪';
+      quantity 
+     ----------
+             5
+     (1 row)
+# 合計は 10 + 5 = 15。ただし、B が変えた行を書き換えようとすると、断られる
+A: UPDATE stock SET quantity = quantity - 1 WHERE warehouse = '東京';
+     ERROR:  could not serialize access due to concurrent update
+A: ROLLBACK;
+     ROLLBACK

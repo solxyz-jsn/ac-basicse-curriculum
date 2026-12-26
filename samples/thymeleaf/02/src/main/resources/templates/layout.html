@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" th:fragment="page(title, menu, content)">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="|${title} - 受注管理|">題名 - 受注管理</title>
+</head>
+<body>
+  <nav>
+    <a th:href="@{/orders}" th:attr="aria-current=${menu == 'orders'} ? 'page'">受注</a>
+    <a th:href="@{/customers}" th:attr="aria-current=${menu == 'customers'} ? 'page'">得意先</a>
+  </nav>
+  <main th:replace="${content}">ここが画面ごとの中身に入れ替わる</main>
+  <footer>お問い合わせ: 内線 1234</footer>
+</body>
+</html>

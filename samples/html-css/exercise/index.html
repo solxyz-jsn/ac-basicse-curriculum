@@ -1,0 +1,30 @@
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title></title>
+  <style>
+    * { outline: none; }
+    body { font-family: sans-serif; margin: 0; background: #ffffff; color: #212529; }
+    .page { width: 960px; padding: 24px; }
+    .title { font-size: 24px; font-weight: bold; margin-bottom: 16px; }
+    .field { margin-bottom: 16px; }
+    .field input, .field select, .field textarea { width: 400px; }
+    .note { color: #999999; }
+    .button { display: inline-block; padding: 8px 16px; border: 1px solid #767676; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="title">得意先登録</div>
+    <form>
+      <div class="field">得意先コード(必須)<br><input name="code"><div class="note">C と数字 3 桁</div></div>
+      <div class="field">得意先名(必須)<br><input name="name"></div>
+      <div class="field">電話番号<br><input name="tel"></div>
+      <div class="field">区分<br><select name="kind"><option>法人</option><option>個人</option></select></div>
+      <div class="field">備考<br><textarea></textarea></div>
+      <div class="button" onclick="document.forms[0].submit()">登録</div>
+      <div class="button" onclick="document.forms[0].reset()">入力を消す</div>
+    </form>
+  </div>
+</body>
+</html>

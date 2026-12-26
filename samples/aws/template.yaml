@@ -1,0 +1,211 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Practice environment for the order system (not deployed as part of this course)
+
+Parameters:
+  ImageId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+  CertificateArn:
+    Type: String
+    Description: ACM certificate for HTTPS
+
+Resources:
+  # #region network
+  Vpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.0.0.0/16
+      EnableDnsHostnames: true
+  PublicA:                          # 公開。ALB と NAT だけを置く
+    Type: AWS::EC2::Subnet
+    Properties: { VpcId: !Ref Vpc, CidrBlock: 10.0.1.0/24, AvailabilityZone: !Select [0, !GetAZs ""] }
+  PublicB:                          # 別の建物(AZ)にも、同じものを作る
+    Type: AWS::EC2::Subnet
+    Properties: { VpcId: !Ref Vpc, CidrBlock: 10.0.2.0/24, AvailabilityZone: !Select [1, !GetAZs ""] }
+  PrivateA:                         # 非公開。アプリと DB を置く
+    Type: AWS::EC2::Subnet
+    Properties: { VpcId: !Ref Vpc, CidrBlock: 10.0.11.0/24, AvailabilityZone: !Select [0, !GetAZs ""] }
+  PrivateB:
+    Type: AWS::EC2::Subnet
+    Properties: { VpcId: !Ref Vpc, CidrBlock: 10.0.12.0/24, AvailabilityZone: !Select [1, !GetAZs ""] }
+  # #endregion network
+
+  InternetGateway:
+    Type: AWS::EC2::InternetGateway
+  Attach:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties: { VpcId: !Ref Vpc, InternetGatewayId: !Ref InternetGateway }
+  NatIp:
+    Type: AWS::EC2::EIP
+    DependsOn: Attach
+    Properties: { Domain: vpc }
+  Nat:
+    Type: AWS::EC2::NatGateway
+    Properties: { SubnetId: !Ref PublicA, AllocationId: !GetAtt NatIp.AllocationId }
+  PublicTable:
+    Type: AWS::EC2::RouteTable
+    Properties: { VpcId: !Ref Vpc }
+  PrivateTable:
+    Type: AWS::EC2::RouteTable
+    Properties: { VpcId: !Ref Vpc }
+  # #region routes
+  PublicRoute:                      # この道があるから「公開」と呼ぶ
+    Type: AWS::EC2::Route
+    DependsOn: Attach
+    Properties: { RouteTableId: !Ref PublicTable, DestinationCidrBlock: 0.0.0.0/0, GatewayId: !Ref InternetGateway }
+  PrivateRoute:                     # 中から外へ出るだけの道
+    Type: AWS::EC2::Route
+    Properties: { RouteTableId: !Ref PrivateTable, DestinationCidrBlock: 0.0.0.0/0, NatGatewayId: !Ref Nat }
+  # #endregion routes
+  AssocPublicA:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties: { SubnetId: !Ref PublicA, RouteTableId: !Ref PublicTable }
+  AssocPublicB:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties: { SubnetId: !Ref PublicB, RouteTableId: !Ref PublicTable }
+  AssocPrivateA:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties: { SubnetId: !Ref PrivateA, RouteTableId: !Ref PrivateTable }
+  AssocPrivateB:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties: { SubnetId: !Ref PrivateB, RouteTableId: !Ref PrivateTable }
+
+  # #region sg
+  AlbSg:                            # だれからでも 443
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: ALB
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: 0.0.0.0/0 }
+  AppSg:                            # ALB からだけ 8080
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: App
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - { IpProtocol: tcp, FromPort: 8080, ToPort: 8080, SourceSecurityGroupId: !Ref AlbSg }
+  DbSg:                             # アプリからだけ 5432
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: DB
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - { IpProtocol: tcp, FromPort: 5432, ToPort: 5432, SourceSecurityGroupId: !Ref AppSg }
+  # #endregion sg
+
+  # #region role
+  AppRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:     # だれが、この役になれるか
+        Version: "2012-10-17"
+        Statement:
+          - { Effect: Allow, Principal: { Service: ec2.amazonaws.com }, Action: sts:AssumeRole }
+      Policies:                     # この役は、何ができるか
+        - PolicyName: orders
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - { Effect: Allow, Action: [s3:GetObject, s3:PutObject], Resource: !Sub "${Files.Arn}/*" }
+              - { Effect: Allow, Action: secretsmanager:GetSecretValue, Resource: !GetAtt Db.MasterUserSecret.SecretArn }
+  # #endregion role
+  AppProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties: { Roles: [!Ref AppRole] }
+
+  # #region resources
+  App:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref ImageId
+      InstanceType: t3.small
+      SubnetId: !Ref PrivateA
+      SecurityGroupIds: [!Ref AppSg]
+      IamInstanceProfile: !Ref AppProfile          # 鍵を置かず、役を渡す
+      MetadataOptions: { HttpTokens: required }
+      Tags: [{ Key: Name, Value: order-app }, { Key: Env, Value: dev }]
+  Db:
+    Type: AWS::RDS::DBInstance
+    DeletionPolicy: Snapshot                       # 消すときに、写しを残す
+    UpdateReplacePolicy: Snapshot
+    Properties:
+      Engine: postgres
+      DBInstanceClass: db.t4g.micro
+      AllocatedStorage: "20"
+      MasterUsername: orderadmin
+      ManageMasterUserPassword: true               # パスワードは AWS が作り、金庫に入れる
+      DBSubnetGroupName: !Ref DbSubnets
+      VPCSecurityGroups: [!Ref DbSg]
+      PubliclyAccessible: false
+      StorageEncrypted: true
+      MultiAZ: false                               # 本番では true
+      BackupRetentionPeriod: 7
+  Files:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      PublicAccessBlockConfiguration:
+        { BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true }
+      VersioningConfiguration: { Status: Enabled }
+  # #endregion resources
+  DbSubnets:
+    Type: AWS::RDS::DBSubnetGroup
+    Properties: { DBSubnetGroupDescription: private, SubnetIds: [!Ref PrivateA, !Ref PrivateB] }
+
+  # #region alb
+  Alb:
+    Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    DependsOn: Attach
+    Properties:
+      Subnets: [!Ref PublicA, !Ref PublicB]        # 2 つ以上の AZ に置く
+      SecurityGroups: [!Ref AlbSg]
+  Https:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      LoadBalancerArn: !Ref Alb
+      Port: 443
+      Protocol: HTTPS
+      Certificates: [{ CertificateArn: !Ref CertificateArn }]
+      DefaultActions: [{ Type: forward, TargetGroupArn: !Ref Targets }]
+  Targets:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      VpcId: !Ref Vpc
+      Port: 8080
+      Protocol: HTTP
+      Targets: [{ Id: !Ref App }]
+      HealthCheckPath: /health
+      HealthCheckIntervalSeconds: 10               # はじめの値は 30
+      UnhealthyThresholdCount: 2
+      HealthyThresholdCount: 2                     # はじめの値は 5
+      TargetGroupAttributes: [{ Key: deregistration_delay.timeout_seconds, Value: "60" }]  # はじめの値は 300
+  # #endregion alb
+
+  # #region watch
+  AppLogs:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties: { LogGroupName: /order/dev/app, RetentionInDays: 30 }   # 書かなければ、ずっと残る
+  Notify:
+    Type: AWS::SNS::Topic
+  NoHealthyApp:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: No healthy app server. Runbook 03
+      Namespace: AWS/ApplicationELB
+      MetricName: HealthyHostCount
+      Dimensions:
+        - { Name: LoadBalancer, Value: !GetAtt Alb.LoadBalancerFullName }
+        - { Name: TargetGroup, Value: !GetAtt Targets.TargetGroupFullName }
+      Statistic: Minimum
+      Period: 60
+      EvaluationPeriods: 3
+      DatapointsToAlarm: 2
+      Threshold: 1
+      ComparisonOperator: LessThanThreshold
+      TreatMissingData: breaching                  # 届かないことを、異常と見なす
+      AlarmActions: [!Ref Notify]
+  # #endregion watch

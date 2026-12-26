@@ -1,0 +1,17 @@
+# 全レッスンの共通の設定。接続先は samples/db-lab の練習用の DB
+spring:
+  main:
+    banner-mode: "off"
+  datasource:
+    url: jdbc:postgresql://localhost:15432/lab
+    username: app
+    password: app
+  sql:
+    init:
+      mode: always
+      schema-locations: file:../schema.sql
+logging:
+  pattern:
+    console: "    %m%n"
+  level:
+    root: warn

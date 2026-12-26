@@ -1,0 +1,14 @@
+# Tomcat のはじめの動き
+$ curl http://localhost:18095/order/which
+200 部品 Ver: 2.0(アプリに入れた部品)
+設定 office: 大阪
+
+# サーバーの側を先に探す設定(多くの商用サーバーの、はじめの動きをまねる)
+$ curl http://localhost:18095/order/which
+200 部品 Ver: 1.0(サーバーの共通の部品)
+設定 office: 大阪
+
+# サーバーの側に設定を置かず、WAR だけを置く
+$ curl http://localhost:18095/order/which
+200 部品 Ver: 2.0(アプリに入れた部品)
+設定 office: 見つからない(Name [office] is not bound in this Context. Unable to find [office].)

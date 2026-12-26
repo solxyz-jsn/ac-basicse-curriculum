@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>読み込む順番</title>
+  <script>window.look = name => console.log(name + ': 見出しが' + (document.querySelector('h1') ? 'ある' : 'ない'))</script>
+  <script src="order-module.js" type="module"></script>
+  <script src="order-defer.js" defer></script>
+  <script src="order-plain.js"></script>
+</head>
+<body>
+  <h1>見出し</h1>
+  <button onclick="save()">保存</button>
+</body>
+</html>

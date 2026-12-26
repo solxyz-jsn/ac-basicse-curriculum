@@ -1,0 +1,10 @@
+. ../lib.sh
+note "一覧と、絞り込み"
+call "$URL/orders"
+call "$URL/orders?status=SHIPPED"
+note "1 件"
+call "$URL/orders/1"
+note "得意先 C01 の受注"
+call "$URL/customers/C01/orders"
+note "取り消す"
+call -X POST "$URL/orders/1/cancellation"

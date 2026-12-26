@@ -1,0 +1,9 @@
+image: maven:3-eclipse-temurin-21
+
+test:
+  stage: test
+  script:
+    - mvn -B verify
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"

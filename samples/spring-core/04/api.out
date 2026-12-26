@@ -1,0 +1,30 @@
+$ curl -i http://localhost:8080/api/orders
+HTTP/1.1 200 
+Content-Type: application/json
+[{"id":1,"customer":"青葉商事","quantity":3},{"id":2,"customer":"若松工業","quantity":1}]
+
+# 日本語は、URL に使える形に変換して送る(-G --data-urlencode)
+$ curl -i -G --data-urlencode customer=若松 http://localhost:8080/api/orders
+HTTP/1.1 200 
+Content-Type: application/json
+[{"id":2,"customer":"若松工業","quantity":1}]
+
+$ curl -i http://localhost:8080/api/orders/99
+HTTP/1.1 404 
+
+$ curl -i -H 'Content-Type: application/json' -d '{"customer": "みなと文具", "quantity": 5}' http://localhost:8080/api/orders
+HTTP/1.1 201 
+Location: /api/orders/3
+Content-Type: application/json
+{"id":3,"customer":"みなと文具","quantity":5}
+
+$ curl -i -X PUT -H 'Content-Type: application/json' -d '{"customer": "みなと文具", "quantity": 8}' http://localhost:8080/api/orders/3
+HTTP/1.1 200 
+Content-Type: application/json
+{"id":3,"customer":"みなと文具","quantity":8}
+
+$ curl -i -X DELETE http://localhost:8080/api/orders/3
+HTTP/1.1 204 
+
+$ curl -i -X DELETE http://localhost:8080/api/orders/3
+HTTP/1.1 404 

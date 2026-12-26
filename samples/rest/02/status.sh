@@ -1,0 +1,13 @@
+. ../lib.sh
+note "登録できた"
+call -H "$JSON" -d '{"customerCode": "C01", "quantity": 2}' "$URL/orders"
+note "受け付けた。まだ終わっていない"
+call -X POST "$URL/exports"
+note "0 件"
+call "$URL/orders?status=CANCELED"
+note "入力の誤り"
+call -H "$JSON" -d '{"customerCode": "C01", "quantity": 0}' "$URL/orders"
+note "ない受注"
+call "$URL/orders/99"
+note "今の状態では、できない"
+call -X POST "$URL/orders/2/cancellation"

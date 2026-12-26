@@ -1,0 +1,13 @@
+spring:
+  main:
+    banner-mode: "off"
+logging:
+  level:
+    root: warn
+
+# どの環境でも使う既定の値
+orders:
+  free-from: 10000
+  fee: 800
+  warehouse-url: http://localhost:9000
+  timeout: 3s

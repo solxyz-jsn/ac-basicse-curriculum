@@ -1,0 +1,10 @@
+# 続きの印(cursor)。同じように、途中で 6 が増えた
+{"items":[{"id":5,"title":"お知らせ 5"},{"id":4,"title":"お知らせ 4"}],"nextCursor":"aWQ6NA"}
+{"items":[{"id":3,"title":"お知らせ 3"},{"id":2,"title":"お知らせ 2"}],"nextCursor":"aWQ6Mg"}
+{"items":[{"id":1,"title":"お知らせ 1"}],"nextCursor":null}
+# 最後のページは、nextCursor が null
+# でたらめな印
+$ curl -i 'http://localhost:8080/items?cursor=abc'
+HTTP/1.1 400 
+Content-Type: application/problem+json
+{"detail":"cursor の値が正しくありません","status":400,"title":"Bad Request","type":"https://api.example.com/problems/invalid-cursor","code":"INVALID_CURSOR"}

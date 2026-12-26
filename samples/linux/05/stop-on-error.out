@@ -1,0 +1,21 @@
+# cd に失敗しても続きが動き、今いる場所のファイルが消える
+[sato@ap01 ~]$ cd ~/report; ls; bash clean-bad.sh; echo "終了コード $?"; ls
+clean-bad.sh
+clean-good.sh
+daily.log
+monthly.log
+clean-bad.sh: line 3: cd: /var/log/odrer: No such file or directory
+消しました
+終了コード 0
+clean-bad.sh
+clean-good.sh
+
+# set -euo pipefail があると、失敗したところで止まる
+[sato@ap01 ~]$ cd ~/report; bash clean-good.sh; echo "終了コード $?"; ls
+clean-good.sh: line 4: cd: /var/log/odrer: No such file or directory
+終了コード 1
+clean-bad.sh
+clean-good.sh
+daily.log
+monthly.log
+

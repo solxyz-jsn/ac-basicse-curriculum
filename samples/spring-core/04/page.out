@@ -1,0 +1,17 @@
+$ curl -i -G --data-urlencode customer=青葉 http://localhost:8080/orders
+HTTP/1.1 200 
+Content-Type: text/html;charset=UTF-8
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>受注一覧</title>
+</head>
+<body>
+  <h1>受注一覧</h1>
+  <p>1 件</p>
+  <ul>
+    <li>1 青葉商事 3 個</li>
+  </ul>
+</body>
+</html>

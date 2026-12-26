@@ -1,0 +1,15 @@
+1. トランザクションなし。受注番号が重なって、2 つ目が失敗する
+ERROR:  duplicate key value violates unique constraint "orders_pkey"
+DETAIL:  Key (order_no)=(A001) already exists.
+ 在庫 | 受注の件数 
+------+------------
+    7 |          1
+(1 row)
+
+2. トランザクションあり。同じ失敗をする
+ERROR:  duplicate key value violates unique constraint "orders_pkey"
+DETAIL:  Key (order_no)=(A001) already exists.
+ 在庫 | 受注の件数 
+------+------------
+   10 |          1
+(1 row)

@@ -1,0 +1,21 @@
+# 仕様書だけで動く、にせのサーバー
+$ curl http://localhost:18098/orders/A001
+{"orderNo":"A001","customer":"青葉商事","orderedOn":"2026-12-01","amount":12000,"status":"RECEIVED"}
+$ curl -H "Prefer: code=404" http://localhost:18098/orders/A001
+{"title":"受注が見つかりません","status":404,"code":"ORDER_NOT_FOUND"}
+
+# 仕様の変更は、使っている人を壊すか
+$ node diff.mjs ../api/order.yaml next.yaml
+× 壊れる   GET /orders 200[].status: 値 HOLD が増えた
+× 壊れる   GET /orders 200[].shippedOn: 項目がなくなった
+× 壊れる   POST /orders 送る.branch: 必須の項目が増えた
+× 壊れる   POST /orders 201.status: 値 HOLD が増えた
+× 壊れる   POST /orders 201.shippedOn: 項目がなくなった
+× 壊れる   GET /orders/{orderNo} 200.status: 値 HOLD が増えた
+× 壊れる   GET /orders/{orderNo} 200.shippedOn: 項目がなくなった
+○ 壊れない GET /orders 200[].branch: 項目が増えた
+○ 壊れない POST /orders 送る.note: 項目が増えた
+○ 壊れない POST /orders 201.branch: 項目が増えた
+○ 壊れない GET /orders/{orderNo} 200.branch: 項目が増えた
+壊れる変更 7 件
+終了コード 1

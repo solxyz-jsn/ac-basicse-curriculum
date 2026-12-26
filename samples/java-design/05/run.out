@@ -1,0 +1,25 @@
+# 1 2 人の受注
+INFO  [r-101] LogDemo - 受注を登録した order=A001 quantity=3
+WARN  [r-102] LogDemo - 在庫が足りない order=A002 quantity=5 stock=2
+# 2 例外の残し方
+ERROR [r-103] LogDemo - 会計への送信に失敗 order=A001 接続が切れた
+ERROR [r-103] LogDemo - 会計への送信に失敗 order=A001
+java.lang.IllegalStateException: 接続が切れた
+	at com.example.shop.LogDemo.send(LogDemo.java:35)
+# 3 出さないログの手間
+つなぐ形: 文字にした回数 1
+{} の形: 文字にした回数 0
+# 4 別のスレッド
+INFO  [-] LogDemo - そのまま渡した
+INFO  [r-104] LogDemo - 写して渡した
+# 5 改行を入れた得意先名
+INFO  [-] LogDemo - 得意先を登録した name=青葉商事
+ERROR [r-999] LogDemo - 偽の行
+INFO  [-] LogDemo - 得意先を登録した name=青葉商事_ERROR [r-999] LogDemo - 偽の行
+
+# LEVEL=DEBUG(はじめの 5 行)
+# 1 2 人の受注
+DEBUG [r-101] LogDemo - 在庫を調べた order=A001 stock=10
+INFO  [r-101] LogDemo - 受注を登録した order=A001 quantity=3
+DEBUG [r-102] LogDemo - 在庫を調べた order=A002 stock=2
+WARN  [r-102] LogDemo - 在庫が足りない order=A002 quantity=5 stock=2

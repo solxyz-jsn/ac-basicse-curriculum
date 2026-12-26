@@ -1,0 +1,1063 @@
+{
+  "version": "2026-12",
+  "stages": [
+    {
+      "order": 1,
+      "key": "土台",
+      "title": "コンピュータとネットワーク",
+      "summary": "どの案件でも、トラブル時に最初に問われる層。",
+      "nodes": [
+        {
+          "id": "net",
+          "title": "ネットワーク基礎",
+          "kind": "must",
+          "level": 1,
+          "context": "顧客環境は閉域網・プロキシ・FWが絡むことが多く、「つながらない」の切り分けが新人の最初の壁になる。",
+          "topics": [
+            "TCP/IP の4階層とポート",
+            "IP アドレス・サブネット・CIDR",
+            "DNS の名前解決の流れ",
+            "HTTP/HTTPS(メソッド、ステータス、ヘッダ、Cookie)",
+            "TLS 証明書の基本",
+            "プロキシ、FW、VPN・専用線"
+          ],
+          "goal": "「画面が出ない」問い合わせで、DNS・FW・Webサーバ・APのどこで止まっているか当たりを付けられる。",
+          "resources": [
+            "『マスタリングTCP/IP 入門編』",
+            "『Webを支える技術』",
+            "基本情報技術者試験"
+          ]
+        },
+        {
+          "id": "cs",
+          "title": "情報処理の基礎と文字コード",
+          "kind": "rec",
+          "level": 1,
+          "context": "文字化けと外字は日本の業務システム特有の頻出トラブル。",
+          "topics": [
+            "2進数・データ構造・計算量",
+            "Shift_JIS / MS932 / UTF-8 の違い",
+            "全角半角、機種依存文字、外字",
+            "改行コード(CRLF / LF)とBOM"
+          ],
+          "goal": "文字化けが起きたとき、どこで何のエンコーディングに変換されたかを説明できる。",
+          "resources": [
+            "基本情報技術者試験(科目A/B)"
+          ]
+        },
+        {
+          "id": "linux",
+          "title": "Linux とシェル",
+          "kind": "must",
+          "level": 1,
+          "context": "本番・検証サーバへの SSH とログ調査は避けて通れない。",
+          "topics": [
+            "ディレクトリ構成と権限",
+            "ps / top / df / free で状態確認",
+            "less / grep / tail -f でログ調査",
+            "vi の最低限の操作",
+            "シェルスクリプト、cron、systemd"
+          ],
+          "goal": "本番サーバに入り、ログからエラーと発生時刻を特定できる。",
+          "resources": [
+            "『新しいLinuxの教科書』",
+            "『[試して理解]Linuxのしくみ』"
+          ]
+        },
+        {
+          "id": "git",
+          "title": "Git とプルリクエスト",
+          "kind": "must",
+          "level": 1,
+          "context": "顧客側では SVN やファイルサーバ管理が残る現場もあるが、社内標準は Git に寄せる前提。",
+          "topics": [
+            "commit / branch / merge / rebase",
+            "コンフリクトの解消",
+            "ブランチ戦略(Git flow、GitHub flow)",
+            "レビューしやすい PR の粒度と説明文",
+            "SVN との違いと移行時の注意"
+          ],
+          "goal": "1つの目的に絞った PR を、レビュアーが迷わない説明付きで出せる。",
+          "resources": [
+            "Pro Git(公式・無料)",
+            "『わかばちゃんと学ぶ Git使い方入門』"
+          ]
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "key": "java",
+      "title": "Java 言語",
+      "summary": "案件の主力言語。古い版と新しい版の両方を読める必要がある。",
+      "nodes": [
+        {
+          "id": "java-basic",
+          "title": "Java 基礎",
+          "kind": "must",
+          "level": 1,
+          "context": "Java 8 / 11 の既存案件と Java 21 / 25 の新規案件が混在する。",
+          "topics": [
+            "クラス、インタフェース、継承",
+            "検査例外と非検査例外",
+            "コレクションとジェネリクス",
+            "equals / hashCode",
+            "java.time による日付処理",
+            "金額計算は BigDecimal(double を使わない)"
+          ],
+          "goal": "Java Silver に合格できる理解があり、仕様書どおりのロジックを迷わず書ける。",
+          "resources": [
+            "『スッキリわかるJava入門』",
+            "Oracle認定 Java Silver"
+          ]
+        },
+        {
+          "id": "java-modern",
+          "title": "モダン Java",
+          "kind": "must",
+          "level": 2,
+          "context": "新規案件は LTS の 21 / 25 が前提。古い書き方のままだとレビューで止まる。",
+          "topics": [
+            "ラムダと Stream API",
+            "Optional",
+            "var、record、sealed",
+            "switch 式とパターンマッチ",
+            "テキストブロック",
+            "仮想スレッド(Java 21〜)"
+          ],
+          "goal": "Java 8 時代のコードを、挙動を変えずにモダンな構文へ書き換えられる。",
+          "resources": [
+            "『プロになるためのJava』",
+            "OpenJDK の JEP 一覧"
+          ]
+        },
+        {
+          "id": "build",
+          "title": "Maven / Gradle",
+          "kind": "must",
+          "level": 1,
+          "context": "閉域網やプロキシ下ではビルドが通らないこと自体が頻出トラブル。",
+          "topics": [
+            "pom.xml / build.gradle の構造",
+            "依存関係とスコープ",
+            "マルチモジュール構成",
+            "社内リポジトリ(Nexus など)とプロキシ設定"
+          ],
+          "goal": "依存の衝突やダウンロード失敗の原因を自分で調べて直せる。",
+          "resources": [
+            "Maven / Gradle 公式ドキュメント"
+          ]
+        },
+        {
+          "id": "test",
+          "title": "JUnit と自動テスト",
+          "kind": "must",
+          "level": 1,
+          "context": "SIer の単体試験は Excel とスクリーンショットの証跡文化が根強い。自動テストのレポートを証跡として認めてもらうことが、工数削減の最大の入口になる。",
+          "topics": [
+            "JUnit 5、AssertJ",
+            "Mockito によるモック",
+            "パラメタライズドテスト",
+            "カバレッジ計測(JaCoCo)と C0 / C1",
+            "Testcontainers で DB を含むテスト"
+          ],
+          "goal": "C1 カバレッジ目標を自動テストで満たし、レポートを証跡として出せる。",
+          "resources": [
+            "JUnit 5 公式ユーザーガイド",
+            "『テスト駆動開発』(Kent Beck)"
+          ]
+        },
+        {
+          "id": "java-design",
+          "title": "設計原則とログ設計",
+          "kind": "rec",
+          "level": 2,
+          "context": "「動くが保守できない」コードは、保守契約で自社が払うコストになる。",
+          "topics": [
+            "オブジェクト指向と SOLID",
+            "よく使うデザインパターン(Strategy、Template Method、Factory)",
+            "不変オブジェクト",
+            "例外設計(どこで捕まえ、どこで握りつぶさないか)",
+            "SLF4J + Logback とログレベルの運用"
+          ],
+          "goal": "障害時に調査できるログと、変更に強いクラス構成を自分で設計できる。",
+          "resources": [
+            "『Effective Java 第3版』",
+            "『良いコード/悪いコードで学ぶ設計入門』"
+          ]
+        },
+        {
+          "id": "concurrency",
+          "title": "並行処理",
+          "kind": "rec",
+          "level": 3,
+          "context": "バッチの並列化と、スレッドセーフでない共有オブジェクトによる本番障害が典型。",
+          "topics": [
+            "synchronized とロック",
+            "ExecutorService、CompletableFuture",
+            "仮想スレッドの使いどころ",
+            "スレッドセーフでないクラス(SimpleDateFormat など)"
+          ],
+          "goal": "並行処理に起因する再現しにくい不具合を、コードから疑える。",
+          "resources": [
+            "『Java並行処理プログラミング』"
+          ]
+        },
+        {
+          "id": "jvm",
+          "title": "JVM と性能",
+          "kind": "rec",
+          "level": 3,
+          "context": "本番の OutOfMemoryError やハングは中堅に回ってくる。",
+          "topics": [
+            "ヒープ構造と GC(G1、ZGC)",
+            "メモリリークの典型",
+            "スレッドダンプとヒープダンプの解析",
+            "Java Flight Recorder",
+            "JVM オプションの設計"
+          ],
+          "goal": "本番障害でダンプを取得・解析し、原因の当たりを付けられる。",
+          "resources": [
+            "『Javaパフォーマンス』(O'Reilly)"
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "key": "web",
+      "title": "Web とフロントエンド",
+      "summary": "業務画面は数が多い。技術選定より画面の作り方を揃えることが効く。",
+      "nodes": [
+        {
+          "id": "html-css",
+          "title": "HTML / CSS",
+          "kind": "must",
+          "level": 1,
+          "context": "官公庁・自治体案件ではアクセシビリティ(JIS X 8341-3)が要件に入ることがある。",
+          "topics": [
+            "セマンティックな HTML とフォーム",
+            "Flexbox と Grid",
+            "レスポンシブ対応",
+            "アクセシビリティの基本"
+          ],
+          "goal": "デザインの指示どおりに業務画面を組み、キーボードだけで操作できる状態にできる。",
+          "resources": [
+            "MDN Web Docs"
+          ]
+        },
+        {
+          "id": "js",
+          "title": "JavaScript",
+          "kind": "must",
+          "level": 1,
+          "context": "既存画面の jQuery を読む場面も、まだ多い。",
+          "topics": [
+            "DOM とイベント",
+            "fetch、Promise、async / await",
+            "ES モジュール",
+            "jQuery の読解"
+          ],
+          "goal": "入力チェックや非同期の一覧更新を、ライブラリに頼らず書ける。",
+          "resources": [
+            "MDN Web Docs",
+            "『改訂3版 JavaScript本格入門』"
+          ]
+        },
+        {
+          "id": "thymeleaf",
+          "title": "サーバ描画(Thymeleaf / JSP)",
+          "kind": "must",
+          "level": 1,
+          "context": "SIer の業務システムは今もサーバ側で HTML を組み立てる構成が多い。",
+          "topics": [
+            "Thymeleaf の式と属性",
+            "レイアウトの共通化",
+            "フォームとバリデーションエラーの表示",
+            "JSP / JSTL の読解"
+          ],
+          "goal": "Spring MVC と組み合わせて、入力・確認・完了の画面遷移を実装できる。",
+          "resources": [
+            "Thymeleaf 公式チュートリアル"
+          ]
+        },
+        {
+          "id": "ts",
+          "title": "TypeScript",
+          "kind": "rec",
+          "level": 2,
+          "context": "SPA を採る案件では事実上の前提。",
+          "topics": [
+            "型注釈と型推論",
+            "ユニオン型と型の絞り込み",
+            "API のレスポンス型の定義",
+            "tsconfig の主要オプション"
+          ],
+          "goal": "API 仕様から型を起こし、型エラーのないフロントを書ける。",
+          "resources": [
+            "TypeScript 公式ハンドブック",
+            "『プロを目指す人のためのTypeScript入門』"
+          ]
+        },
+        {
+          "id": "spa",
+          "title": "React または Vue",
+          "kind": "opt",
+          "level": 2,
+          "context": "国内の業務系では Vue の採用も多い。案件の構成に合わせてどちらか一つを深める。",
+          "topics": [
+            "コンポーネント設計",
+            "状態管理",
+            "ルーティング",
+            "API 連携とエラー処理",
+            "ビルドツール(Vite)"
+          ],
+          "goal": "一覧・検索・登録の画面群を SPA で作り、Spring Boot の API とつなげられる。",
+          "resources": [
+            "React / Vue 公式ドキュメント"
+          ]
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "key": "server",
+      "title": "サーバサイド(Spring 中心)",
+      "summary": "新規案件のほぼ標準。中身の仕組みまで理解しているかで差が出る。",
+      "nodes": [
+        {
+          "id": "servlet",
+          "title": "Servlet と HTTP の仕組み",
+          "kind": "must",
+          "level": 1,
+          "context": "Spring Boot も中身は Servlet コンテナ。ここを知らないとトラブルに弱い。",
+          "topics": [
+            "リクエストとレスポンスのライフサイクル",
+            "セッションと Cookie",
+            "フィルタ",
+            "javax から jakarta への名前空間移行"
+          ],
+          "goal": "Spring の裏で何が起きているかを、リクエスト1件の流れで説明できる。",
+          "resources": [
+            "Jakarta Servlet 仕様の概要"
+          ]
+        },
+        {
+          "id": "spring-core",
+          "title": "Spring Boot 基礎",
+          "kind": "must",
+          "level": 1,
+          "context": "4.x 系が最新。3.5 系は2026年6月に OSS サポートが終了している。",
+          "topics": [
+            "DI / IoC と Bean",
+            "自動構成の仕組み",
+            "プロファイルと外部設定",
+            "Spring MVC(@Controller、@RestController)",
+            "Bean Validation",
+            "例外ハンドリングの共通化",
+            "Actuator"
+          ],
+          "goal": "設計書から、画面と API を持つ CRUD アプリを1本作り切れる。",
+          "resources": [
+            "Spring 公式 Guides",
+            "『Spring徹底入門 第2版』"
+          ]
+        },
+        {
+          "id": "spring-data",
+          "title": "データアクセス(MyBatis / JPA)",
+          "kind": "must",
+          "level": 2,
+          "context": "国内 SIer では MyBatis の採用が多い。両方を読めるようにしておく。",
+          "topics": [
+            "MyBatis(Mapper XML、動的 SQL)",
+            "Spring Data JPA / Hibernate",
+            "Doma2、JdbcClient",
+            "N+1 問題",
+            "ORM を使わない判断"
+          ],
+          "goal": "既存案件の方式に合わせてデータアクセス層を書き、発行される SQL を説明できる。",
+          "resources": [
+            "MyBatis 公式ドキュメント",
+            "Spring Data JPA リファレンス"
+          ]
+        },
+        {
+          "id": "spring-sec",
+          "title": "Spring Security",
+          "kind": "must",
+          "level": 2,
+          "context": "認証まわりの設定ミスは、脆弱性診断での指摘に直結する。",
+          "topics": [
+            "フォーム認証とセッション管理",
+            "ロールによる認可",
+            "CSRF 対策",
+            "パスワードのハッシュ化(BCrypt)",
+            "OAuth 2.0 / OIDC 連携(Entra ID、Keycloak)"
+          ],
+          "goal": "要件どおりの認証・認可を、診断で指摘されない形で組める。",
+          "resources": [
+            "Spring Security リファレンス"
+          ]
+        },
+        {
+          "id": "batch",
+          "title": "バッチ処理",
+          "kind": "must",
+          "level": 2,
+          "context": "業務システムの心臓部。夜間バッチの失敗は翌朝の業務停止を意味する。",
+          "topics": [
+            "Spring Batch(チャンクとタスクレット)",
+            "リスタートと冪等性",
+            "ジョブスケジューラ(JP1/AJS、Hinemos、cron)",
+            "大量データ処理(フェッチサイズ、バルク処理)",
+            "異常終了時の運用手順"
+          ],
+          "goal": "途中で落ちても安全にリランできるバッチを設計し、運用手順まで書ける。",
+          "resources": [
+            "Spring Batch リファレンス"
+          ]
+        },
+        {
+          "id": "integration",
+          "title": "システム間連携",
+          "kind": "rec",
+          "level": 2,
+          "context": "基幹や他社システムとの連携は、仕様の行き違いが最も起きやすい場所。",
+          "topics": [
+            "CSV / 固定長ファイル(文字コード、改行、桁あふれ)",
+            "FTP / SFTP",
+            "REST と SOAP(既存基幹の SOAP は今も残る)",
+            "メッセージキュー",
+            "連携 IF 仕様書の書き方"
+          ],
+          "goal": "相手システムとの IF 仕様を詰め、異常系(欠損・重複・遅延)まで定義できる。",
+          "resources": [
+            "各プロダクトの公式ドキュメント"
+          ]
+        },
+        {
+          "id": "report",
+          "title": "帳票と Excel 出力",
+          "kind": "opt",
+          "level": 2,
+          "context": "日本の業務システム特有の要件。印字位置のミリ単位の調整に時間を取られやすい。",
+          "topics": [
+            "帳票ツール(SVF、JasperReports など)",
+            "PDF 生成",
+            "Apache POI による Excel 入出力",
+            "大量帳票の性能"
+          ],
+          "goal": "帳票設計書から帳票を作り、レイアウト崩れの原因を特定できる。",
+          "resources": [
+            "各帳票ツールの製品マニュアル",
+            "Apache POI 公式"
+          ]
+        },
+        {
+          "id": "legacy",
+          "title": "レガシー FW の読解",
+          "kind": "legacy",
+          "level": 2,
+          "context": "Struts 1 は2013年、Seasar2 は2016年に開発・サポートが終わっているが、保守案件にはまだ残っている。新規に学ぶ対象ではない。",
+          "topics": [
+            "Struts 1 / 2 の Action と画面遷移",
+            "Seasar2(SAStruts、S2JDBC)",
+            "JSF、EJB",
+            "社内独自フレームワーク"
+          ],
+          "goal": "処理の流れと DB アクセスを追い、Spring Boot への移行方針を書ける。",
+          "resources": [
+            "既存案件のソースと設計書"
+          ]
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "key": "db",
+      "title": "データベース",
+      "summary": "性能問題と障害の原因の多くは、最終的に DB にたどり着く。",
+      "nodes": [
+        {
+          "id": "sql",
+          "title": "SQL",
+          "kind": "must",
+          "level": 1,
+          "context": "設計書に SQL が載っている現場も多く、読めないと詳細設計が読めない。",
+          "topics": [
+            "SELECT、JOIN、集約、サブクエリ",
+            "ウィンドウ関数",
+            "INSERT / UPDATE / DELETE",
+            "NULL の扱い"
+          ],
+          "goal": "集計帳票レベルの SQL を、テストデータで検証しながら書ける。",
+          "resources": [
+            "『スッキリわかるSQL入門』",
+            "『達人に学ぶSQL徹底指南書』"
+          ]
+        },
+        {
+          "id": "db-design",
+          "title": "DB 設計",
+          "kind": "must",
+          "level": 2,
+          "context": "一度本番に出たテーブル設計は、何年も変えられない。",
+          "topics": [
+            "ER 図と正規化(第3正規形)",
+            "コード値とマスタの設計",
+            "採番方式",
+            "論理削除の是非",
+            "履歴の持ち方"
+          ],
+          "goal": "業務要件から、後で困らないテーブル設計を提案できる。",
+          "resources": [
+            "『達人に学ぶDB設計徹底指南書』",
+            "『SQLアンチパターン』"
+          ]
+        },
+        {
+          "id": "tx",
+          "title": "トランザクションと排他",
+          "kind": "must",
+          "level": 2,
+          "context": "同時更新による不整合は、テストで見つかりにくく本番で出る。",
+          "topics": [
+            "ACID",
+            "分離レベル",
+            "楽観ロックと悲観ロック",
+            "デッドロック",
+            "@Transactional の伝播"
+          ],
+          "goal": "同時に更新される画面とバッチで、整合性が崩れない排他方式を選べる。",
+          "resources": [
+            "各 RDBMS の公式ドキュメント"
+          ]
+        },
+        {
+          "id": "rdbms",
+          "title": "主要 RDBMS の違い",
+          "kind": "rec",
+          "level": 2,
+          "context": "Oracle の案件が多い現場では、PostgreSQL への移行案件も増えている。",
+          "topics": [
+            "Oracle(PL/SQL、シーケンス、空文字が NULL になる仕様)",
+            "PostgreSQL",
+            "MySQL",
+            "SQL Server"
+          ],
+          "goal": "移行案件で、RDBMS 間の挙動差による不具合を事前に洗い出せる。",
+          "resources": [
+            "各 RDBMS の公式ドキュメント"
+          ]
+        },
+        {
+          "id": "db-perf",
+          "title": "SQL 性能チューニング",
+          "kind": "rec",
+          "level": 3,
+          "context": "「遅い」と言われたときに真っ先に見るのは実行計画。",
+          "topics": [
+            "実行計画の読み方",
+            "インデックス設計",
+            "統計情報",
+            "スロークエリの特定"
+          ],
+          "goal": "遅い画面やバッチの原因 SQL を特定し、改善前後を数値で示せる。",
+          "resources": [
+            "『SQL実践入門』"
+          ]
+        },
+        {
+          "id": "nosql",
+          "title": "キャッシュと全文検索",
+          "kind": "opt",
+          "level": 3,
+          "context": "必要な案件でだけ使う。入れること自体を目的にしない。",
+          "topics": [
+            "Redis(セッション共有、キャッシュ)",
+            "OpenSearch / Elasticsearch",
+            "RDB との使い分け"
+          ],
+          "goal": "RDB だけでは足りない理由を説明したうえで導入を判断できる。",
+          "resources": [
+            "各プロダクト公式ドキュメント"
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "key": "api",
+      "title": "API と認証",
+      "summary": "他システムやスマホアプリとつながる案件では、ここが設計の中心になる。",
+      "nodes": [
+        {
+          "id": "rest",
+          "title": "REST API 設計",
+          "kind": "must",
+          "level": 2,
+          "context": "API 仕様が曖昧だと、結合試験で手戻りが一気に出る。",
+          "topics": [
+            "リソース設計と URL",
+            "ステータスコードの使い分け",
+            "エラー形式(RFC 9457 Problem Details)",
+            "ページング",
+            "冪等性とバージョニング"
+          ],
+          "goal": "他チームが迷わず使える API を設計し、仕様書として残せる。",
+          "resources": [
+            "『Web API: The Good Parts』"
+          ]
+        },
+        {
+          "id": "openapi",
+          "title": "OpenAPI",
+          "kind": "rec",
+          "level": 2,
+          "context": "Excel の API 仕様書から脱却する入口になる。",
+          "topics": [
+            "OpenAPI の記述",
+            "スキーマ駆動開発",
+            "openapi-generator によるコード生成",
+            "仕様と実装のずれの検出"
+          ],
+          "goal": "OpenAPI を設計書の正本にし、そこからコードと文書を生成できる。",
+          "resources": [
+            "OpenAPI Specification 公式"
+          ]
+        },
+        {
+          "id": "auth",
+          "title": "認証・認可の標準",
+          "kind": "must",
+          "level": 2,
+          "context": "企業向けシステムでは、顧客の ID 基盤とのシングルサインオンがよく要件に入る。",
+          "topics": [
+            "セッション方式とトークン方式",
+            "OAuth 2.0 と OIDC のフロー",
+            "JWT の使いどころと落とし穴",
+            "SAML による SSO",
+            "多要素認証"
+          ],
+          "goal": "顧客の ID 基盤に合わせた認証方式を選び、理由を説明できる。",
+          "resources": [
+            "『OAuth徹底入門』"
+          ]
+        },
+        {
+          "id": "async",
+          "title": "非同期処理とメッセージング",
+          "kind": "opt",
+          "level": 3,
+          "context": "大規模・高負荷の案件で必要になる。",
+          "topics": [
+            "Kafka、RabbitMQ、Amazon SQS",
+            "結果整合性",
+            "再送と重複排除"
+          ],
+          "goal": "同期処理では無理な要件を、非同期で設計し直せる。",
+          "resources": [
+            "各プロダクト公式ドキュメント"
+          ]
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "key": "infra",
+      "title": "インフラとクラウド",
+      "summary": "オンプレとクラウドが混在する。アプリ担当でも構成図が読めることが前提。",
+      "nodes": [
+        {
+          "id": "ap-server",
+          "title": "Web / AP サーバ",
+          "kind": "must",
+          "level": 2,
+          "context": "大規模案件では WebLogic や JBoss など商用 AP サーバも残る。",
+          "topics": [
+            "Apache / Nginx(リバースプロキシ)",
+            "Tomcat と組込みサーバ",
+            "WebLogic、JBoss EAP",
+            "ロードバランサとセッション維持"
+          ],
+          "goal": "構成図を見て、リクエストが通る経路と設定ファイルの場所を答えられる。",
+          "resources": [
+            "各製品の公式ドキュメント"
+          ]
+        },
+        {
+          "id": "aws",
+          "title": "AWS 基礎",
+          "kind": "must",
+          "level": 2,
+          "context": "ガバメントクラウド案件などでは AWS 以外が対象になることもあるが、考え方は共通。",
+          "topics": [
+            "IAM",
+            "VPC、サブネット、セキュリティグループ",
+            "EC2、RDS、S3",
+            "ALB、Route 53",
+            "CloudWatch"
+          ],
+          "goal": "開発・検証環境を自分で構築し、費用とセキュリティの基本を外さない。",
+          "resources": [
+            "AWS 認定ソリューションアーキテクト – アソシエイト",
+            "AWS Skill Builder"
+          ]
+        },
+        {
+          "id": "cicd",
+          "title": "CI / CD",
+          "kind": "must",
+          "level": 2,
+          "context": "手順書を見ながらの手作業リリースは、ミスと夜間作業の原因になる。",
+          "topics": [
+            "GitHub Actions / Jenkins / GitLab CI",
+            "ビルド → テスト → 静的解析 → デプロイ",
+            "環境ごとの設定の切り替え",
+            "リリース手順の自動化"
+          ],
+          "goal": "PR ごとにテストと静的解析が自動で回るパイプラインを作れる。",
+          "resources": [
+            "GitHub Actions 公式ドキュメント"
+          ]
+        },
+        {
+          "id": "docker",
+          "title": "コンテナ",
+          "kind": "rec",
+          "level": 2,
+          "context": "ローカルの開発環境を揃えるだけでも、新人の立ち上がりが速くなる。",
+          "topics": [
+            "Dockerfile とマルチステージビルド",
+            "Docker Compose",
+            "ECS / Fargate",
+            "Kubernetes(必要な現場だけ)"
+          ],
+          "goal": "アプリと DB を含む開発環境を、コマンド1つで立ち上げられるようにできる。",
+          "resources": [
+            "『Docker/Kubernetes 実践コンテナ開発入門』"
+          ]
+        },
+        {
+          "id": "iac",
+          "title": "IaC",
+          "kind": "rec",
+          "level": 3,
+          "context": "環境差分(開発・検証・本番)による事故を減らす。",
+          "topics": [
+            "Terraform",
+            "CloudFormation / CDK",
+            "環境ごとの変数管理",
+            "変更前のプラン確認"
+          ],
+          "goal": "インフラ変更をコードでレビューし、同じ構成を再現できる。",
+          "resources": [
+            "『実践Terraform』"
+          ]
+        },
+        {
+          "id": "monitor",
+          "title": "監視と障害対応",
+          "kind": "rec",
+          "level": 3,
+          "context": "保守契約では、障害の一次切り分けと報告書の質が顧客の信頼を決める。",
+          "topics": [
+            "Zabbix、CloudWatch",
+            "ログ集約",
+            "OpenTelemetry",
+            "アラート設計(鳴りすぎない監視)",
+            "障害報告書(事象、原因、再発防止)"
+          ],
+          "goal": "障害発生時に切り分けを主導し、顧客向けの報告書を書ける。",
+          "resources": [
+            "『入門 監視』"
+          ]
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "key": "quality",
+      "title": "品質とセキュリティ",
+      "summary": "品質は工程ごとのテストと、セキュリティ診断で外から測られる。",
+      "nodes": [
+        {
+          "id": "test-process",
+          "title": "テスト工程と技法",
+          "kind": "must",
+          "level": 1,
+          "context": "SIer では工程ごとにテストの目的と成果物が決まっている。",
+          "topics": [
+            "UT / IT / ST / UAT の目的の違い",
+            "テスト仕様書の書き方",
+            "同値分割、境界値、デシジョンテーブル、状態遷移",
+            "バグ票の書き方(再現手順、期待値、実際の結果)"
+          ],
+          "goal": "設計書からテストケースを漏れなく起こし、再現できるバグ票を書ける。",
+          "resources": [
+            "『ソフトウェアテスト技法練習帳』",
+            "JSTQB Foundation Level"
+          ]
+        },
+        {
+          "id": "sec",
+          "title": "セキュアコーディング",
+          "kind": "must",
+          "level": 2,
+          "context": "納品前の脆弱性診断で指摘されると、手戻りと説明責任が発生する。",
+          "topics": [
+            "OWASP Top 10",
+            "SQL インジェクション、XSS、CSRF",
+            "セッション管理",
+            "パスワードの保存",
+            "診断結果への対応"
+          ],
+          "goal": "診断で指摘される典型的な脆弱性を、作る段階で入れない。",
+          "resources": [
+            "『体系的に学ぶ 安全なWebアプリケーションの作り方 第2版』",
+            "IPA『安全なウェブサイトの作り方』"
+          ]
+        },
+        {
+          "id": "static",
+          "title": "静的解析とコード品質",
+          "kind": "rec",
+          "level": 2,
+          "context": "コーディング規約のレビューを人がやるのは時間の無駄。",
+          "topics": [
+            "Checkstyle、SpotBugs、PMD",
+            "SonarQube",
+            "フォーマッタの統一",
+            "コーディング規約の機械化"
+          ],
+          "goal": "規約違反をレビューではなく CI で止める仕組みを作れる。",
+          "resources": [
+            "各ツール公式ドキュメント"
+          ]
+        },
+        {
+          "id": "deps",
+          "title": "依存ライブラリと EOL 管理",
+          "kind": "rec",
+          "level": 2,
+          "context": "保守期間が長い SIer 案件では、Java・Spring・OS のサポート切れが必ず来る。",
+          "topics": [
+            "SBOM",
+            "Dependabot / Renovate",
+            "OWASP Dependency-Check",
+            "Java、Spring、OS のサポート期限の把握"
+          ],
+          "goal": "担当システムの EOL 一覧を作り、更新計画を顧客に提案できる。",
+          "resources": [
+            "各プロダクトのサポートポリシー"
+          ]
+        },
+        {
+          "id": "perf-test",
+          "title": "性能試験",
+          "kind": "opt",
+          "level": 3,
+          "context": "非機能要件の性能目標は、本番前に数値で証明する必要がある。",
+          "topics": [
+            "JMeter / Gatling",
+            "目標値(応答時間、スループット)の決め方",
+            "ボトルネックの特定"
+          ],
+          "goal": "性能目標を満たすかどうかを、試験結果の数値で説明できる。",
+          "resources": [
+            "Apache JMeter 公式"
+          ]
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "key": "design",
+      "title": "工程と設計書(SIer 固有)",
+      "summary": "roadmap.sh にない柱。ここを外すと SIer では評価されにくい。",
+      "nodes": [
+        {
+          "id": "process",
+          "title": "開発工程と V 字モデル",
+          "kind": "must",
+          "level": 1,
+          "context": "どの工程の成果物が、どのテストで検証されるかを知らないと全体が見えない。",
+          "topics": [
+            "要件定義 → 基本設計 → 詳細設計 → 製造 → UT → IT → ST → UAT → 移行 → 保守",
+            "各工程の成果物",
+            "V 字の対応関係",
+            "ウォーターフォールとアジャイルの使い分け"
+          ],
+          "goal": "今やっている作業が工程のどこにあり、次に何が来るかを説明できる。",
+          "resources": [
+            "IPA『共通フレーム』"
+          ]
+        },
+        {
+          "id": "detail-design",
+          "title": "詳細設計と設計書の読み方",
+          "kind": "must",
+          "level": 1,
+          "context": "新人の仕事は、まず設計書を正しく読むことから始まる。",
+          "topics": [
+            "処理フロー",
+            "クラス設計とシーケンス図(UML)",
+            "設計書と実装のずれを残さない運用",
+            "設計書の不明点を QA 表で確認する"
+          ],
+          "goal": "設計書の曖昧な点を、実装前に質問として出せる。",
+          "resources": [
+            "『UMLモデリングの本質』"
+          ]
+        },
+        {
+          "id": "review",
+          "title": "レビューと報連相",
+          "kind": "must",
+          "level": 1,
+          "context": "遅延の報告が遅れることが、SIer で最も信頼を失う原因。",
+          "topics": [
+            "設計・コードレビューの観点",
+            "指摘の書き方と受け方",
+            "進捗報告(悪い情報ほど早く)",
+            "課題管理表と QA 表"
+          ],
+          "goal": "遅れや問題を、相談できるタイミングで自分から報告できる。",
+          "resources": [
+            "チーム内のレビュー観点表"
+          ]
+        },
+        {
+          "id": "basic-design",
+          "title": "基本設計(外部設計)",
+          "kind": "must",
+          "level": 2,
+          "context": "顧客と合意する設計書。ここが曖昧だと後工程がすべて揺れる。",
+          "topics": [
+            "画面設計書と画面遷移図",
+            "帳票設計、IF 設計、DB 設計",
+            "非機能要件(IPA 非機能要求グレード)",
+            "顧客レビューの進め方"
+          ],
+          "goal": "1つのサブシステムの基本設計を書き、顧客レビューを通せる。",
+          "resources": [
+            "IPA「非機能要求グレード」"
+          ]
+        },
+        {
+          "id": "req",
+          "title": "要件定義",
+          "kind": "rec",
+          "level": 3,
+          "context": "業務を理解していないと、正しく作っても使われないシステムになる。",
+          "topics": [
+            "ヒアリング",
+            "業務フロー(As-Is / To-Be)",
+            "機能要件と非機能要件",
+            "スコープの合意"
+          ],
+          "goal": "要件定義の打ち合わせで、業務の矛盾や抜けをその場で指摘できる。",
+          "resources": [
+            "『はじめよう!要件定義』",
+            "IPA「非機能要求グレード」"
+          ]
+        },
+        {
+          "id": "pm",
+          "title": "見積もりとプロジェクト管理",
+          "kind": "opt",
+          "level": 3,
+          "context": "請負か準委任かで、責任と見積もりの考え方が根本から変わる。",
+          "topics": [
+            "WBS",
+            "見積手法(FP 法、類推見積もり)",
+            "EVM",
+            "品質指標(テスト密度、バグ密度)",
+            "請負と準委任の違い、変更管理"
+          ],
+          "goal": "根拠のある見積もりを出し、進捗と品質を数値で説明できる。",
+          "resources": [
+            "PMBOK ガイド",
+            "IPA プロジェクトマネージャ試験"
+          ]
+        },
+        {
+          "id": "migration",
+          "title": "移行設計",
+          "kind": "opt",
+          "level": 3,
+          "context": "システム更改案件の山場。失敗すると業務が止まる。",
+          "topics": [
+            "データ移行の設計",
+            "切替リハーサル",
+            "並行稼働",
+            "切り戻し計画"
+          ],
+          "goal": "移行計画を書き、リハーサルの結果から本番判定ができる。",
+          "resources": [
+            "過去案件の移行計画書"
+          ]
+        }
+      ]
+    },
+    {
+      "order": 10,
+      "key": "ai",
+      "title": "AI 駆動開発",
+      "summary": "2026年時点で、生産性の差が最も大きく開く領域。",
+      "nodes": [
+        {
+          "id": "ai-assist",
+          "title": "AI コーディング支援の基本",
+          "kind": "must",
+          "level": 1,
+          "context": "使うこと自体より、生成物に責任を持てるかが問われる。",
+          "topics": [
+            "Copilot、Claude Code などでの補完と生成",
+            "生成コードのレビュー責任",
+            "顧客のコードやデータを AI に入力してよいかの契約確認",
+            "プロンプトに書くべき前提(設計書、規約)"
+          ],
+          "goal": "AI の出力を鵜呑みにせず、テストとレビューを通してから出せる。",
+          "resources": [
+            "社内の AI 利用ガイドライン"
+          ]
+        },
+        {
+          "id": "ai-docs",
+          "title": "設計書と AI",
+          "kind": "rec",
+          "level": 2,
+          "context": "設計書が Excel のままだと AI が読めない。Markdown など機械が読める形式が前提になる。",
+          "topics": [
+            "設計書からのコードとテストの生成",
+            "既存コードから設計書を起こす(リバース)",
+            "AI が読める設計書の形式"
+          ],
+          "goal": "設計書を入力に、実装とテストのたたき台を AI に作らせて仕上げられる。",
+          "resources": [
+            "各ツールの公式ドキュメント"
+          ]
+        },
+        {
+          "id": "ai-harness",
+          "title": "エージェント運用とガードレール",
+          "kind": "opt",
+          "level": 3,
+          "context": "プロンプトの工夫より、テスト・lint・CI で AI の出力を機械的に検査する仕組みのほうが確実に効く。",
+          "topics": [
+            "指示ファイル(AGENTS.md など)",
+            "テスト・静的解析・CI によるガードレール",
+            "MCP によるツール連携",
+            "レガシー移行への AI 活用"
+          ],
+          "goal": "チームで AI エージェントを安全に回す仕組みを設計できる。",
+          "resources": [
+            "各ツールの公式ドキュメント"
+          ]
+        }
+      ]
+    }
+  ]
+}

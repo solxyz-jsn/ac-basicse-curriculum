@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>受注登録</title>
+</head>
+<body>
+  <h1>受注登録</h1>
+  <form th:action="@{/orders/confirm}" th:object="${orderForm}" method="post">
+    <p>
+      <label for="customer">得意先</label>
+      <input type="text" th:field="*{customer}">
+      <span th:if="${#fields.hasErrors('customer')}" th:errors="*{customer}">誤りの説明</span>
+    </p>
+    <p>
+      <label for="quantity">数量</label>
+      <input type="text" inputmode="numeric" th:field="*{quantity}">
+      <span th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}">誤りの説明</span>
+    </p>
+    <button type="submit">確認へ</button>
+  </form>
+</body>
+</html>

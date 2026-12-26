@@ -1,0 +1,13 @@
+# REST
+GET /stocks/P001  → 200 {"code":"P001","quantity":10}
+GET /stocks/P999  → 404 {"message":"商品がありません"}
+GET /stocks/P-slow → 時間切れ。相手が受け付けたかどうかは、分からない
+# SOAP で送るもの
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:st="http://example.com/stock">
+  <soapenv:Body>
+    <st:GetStock><st:Code>P001</st:Code></st:GetStock>
+  </soapenv:Body>
+</soapenv:Envelope>
+P001 → 10 個
+P002 → 10 個(返事の頭の文字が ns3 に変わっていた)
+P999 → Fault: 商品がありません

@@ -1,0 +1,10 @@
+spring:
+  main:
+    banner-mode: "off"
+  datasource:
+    url: jdbc:postgresql://localhost:15432/lab
+    username: app
+    password: app
+logging:
+  level:
+    root: warn

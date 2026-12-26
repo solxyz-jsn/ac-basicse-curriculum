@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee" version="6.1">
+  <servlet>
+    <servlet-name>which</servlet-name>
+    <servlet-class>WhichServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>which</servlet-name>
+    <url-pattern>/which</url-pattern>
+  </servlet-mapping>
+</web-app>

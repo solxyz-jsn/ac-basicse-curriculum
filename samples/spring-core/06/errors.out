@@ -1,0 +1,29 @@
+# 取り消せた
+$ curl -i -H 'Content-Type: application/json' -d '{"reason": "誤入力"}' http://localhost:8080/api/orders/1/cancel
+HTTP/1.1 204 
+
+# 業務の決まりで断る
+$ curl -i -H 'Content-Type: application/json' -d '{"reason": "誤入力"}' http://localhost:8080/api/orders/2/cancel
+HTTP/1.1 409 
+Content-Type: application/problem+json
+{"detail":"この受注は取り消せません","status":409,"title":"Conflict","code":"E005"}
+
+$ curl -i -H 'Content-Type: application/json' -d '{"reason": "誤入力"}' http://localhost:8080/api/orders/99/cancel
+HTTP/1.1 404 
+Content-Type: application/problem+json
+{"detail":"受注が見つかりません","status":404,"title":"Not Found","code":"E007"}
+
+    [アプリ] INFO E005 この受注は取り消せません
+    [アプリ] INFO E007 受注が見つかりません
+# 入力の誤り
+$ curl -i -H 'Content-Type: application/json' -d '{"reason": ""}' http://localhost:8080/api/orders/2/cancel
+HTTP/1.1 400 
+Content-Type: application/problem+json
+{"detail":"入力に誤りがあります","status":400,"title":"Bad Request","code":"E001","errors":["reason: 空白は許可されていません"]}
+
+# Spring が見つけた誤り
+$ curl -i http://localhost:8080/api/orders/2/cancel
+HTTP/1.1 405 
+Allow: POST
+Content-Type: application/problem+json
+{"detail":"Method 'GET' is not supported.","status":405,"title":"Method Not Allowed"}

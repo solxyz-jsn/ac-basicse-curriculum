@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>受注検索 | 受注管理</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: sans-serif; }
+
+    /* 画面の骨組み。メニューは 200px、残りを本文に使う */
+    .layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); min-height: 100vh; }
+    nav { background: #f1f3f5; padding: 16px; }
+    main { padding: 16px; }
+
+    /* 検索条件。入るだけ列を作り、縦の線をそろえる */
+    .conditions { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .conditions label { display: block; margin-bottom: 4px; }
+    .conditions input { width: 100%; height: 32px; }
+
+    /* ボタンの並び。右に寄せ、間を空ける */
+    .actions { display: flex; justify-content: flex-end; gap: 8px; margin: 16px 0; }
+
+    /* 一覧が広いときは、この枠の中だけを横に動かす */
+    .scroll { overflow-x: auto; }
+    table { border-collapse: collapse; width: 1200px; }
+    th, td { border: 1px solid #adb5bd; padding: 8px; text-align: left; }
+    .amount { text-align: right; }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <nav aria-label="メニュー"><a href="#">受注検索</a></nav>
+    <main>
+      <h1>受注検索</h1>
+      <form>
+        <div class="conditions">
+          <div><label for="no">受注番号</label><input id="no" name="no"></div>
+          <div><label for="customer">得意先コード</label><input id="customer" name="customer"></div>
+          <div><label for="from">受注日(から)</label><input id="from" name="from" type="date"></div>
+          <div><label for="to">受注日(まで)</label><input id="to" name="to" type="date"></div>
+          <div><label for="staff">担当者</label><input id="staff" name="staff"></div>
+        </div>
+        <div class="actions">
+          <button type="reset">条件を消す</button>
+          <button type="submit">検索</button>
+        </div>
+      </form>
+      <div class="scroll" tabindex="0" role="region" aria-label="検索結果">
+        <table>
+          <thead><tr><th>受注番号</th><th>得意先</th><th>受注日</th><th>金額</th></tr></thead>
+          <tbody>
+            <tr><td>A001</td><td>青葉商事</td><td>2026/12/18</td><td class="amount">12,000</td></tr>
+            <tr><td>A002</td><td>若松工業</td><td>2026/12/18</td><td class="amount">80,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

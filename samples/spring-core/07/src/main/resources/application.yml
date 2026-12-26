@@ -1,0 +1,18 @@
+spring:
+  main:
+    banner-mode: "off"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,loggers   # 見せるものだけを並べる。"*" にしない
+  endpoint:
+    health:
+      show-details: always                # 練習用。本番では when-authorized か never
+      show-components: always
+  health:
+    diskspace:
+      enabled: false                      # 出力を短くするため
+    ssl:
+      enabled: false

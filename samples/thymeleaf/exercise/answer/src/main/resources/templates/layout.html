@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" th:fragment="page(title, content)">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${title}">題名</title>
+</head>
+<body>
+  <header>得意先管理</header>
+  <main th:replace="${content}">中身</main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+web$ netstat -tln | grep -v 127.0.0.11
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       
+tcp        0      0 :::80                   :::*                    LISTEN      
+
+pc$ nc -vz -w 2 web 80
+web (172.28.10.20:80) open
+
+# 待ち受けていないポート
+pc$ wget -T 2 -O- http://web:8081/
+Connecting to web:8081 (172.28.10.20:8081)
+wget: can't connect to remote host (172.28.10.20): Connection refused
+
+# 途中で通信が捨てられているとき
+pc$ wget -T 2 -O- http://web/
+Connecting to web (172.28.10.20:80)
+wget: download timed out
+

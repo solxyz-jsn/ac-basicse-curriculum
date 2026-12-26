@@ -1,0 +1,27 @@
+== 同じ操作をしたときの画面(開く、「若松」で検索、サーバーのエラー、「隠す」を押す)
+1. A001 青葉商事 2026-12-01 [late] / A002 若松工業 2026-12-03 [late] / A003 青葉商事 2026-12-10 / A004 港運輸<b>東</b> 2026-12-15 | 4 件
+   new.js も同じ: true
+2. A002 若松工業 2026-12-03 [late] | 1 件
+   new.js も同じ: true
+3. A002 若松工業 2026-12-03 [late] | 検索できませんでした(500)
+   new.js も同じ: true
+4.  | A002 を隠しました
+   new.js も同じ: true
+== $( ) が選んでいる数をたどる
+$('#rows'): 1 個
+$('#rows').find('tr'): 4 個
+$('#rows').find('tr').filter('.late'): 2 個
+$('#rows').find('tr').filter('.late').children('td:first-child'): 2 個
+読み出しは最初の 1 個だけ  $("#rows tr").attr("class"): late
+text() は全部をつなげる  .late の 1 列目: A001A002
+== 選んだものが 1 つもないとき
+$('#typo').hide(): 0 個(エラーにならない)
+$('#typo').val(): undefined
+document.querySelector('#typo').hidden = true: 例外 TypeError: Cannot set properties of null (setting 'hidden')
+== data() は型を変える
+data-a="100" → data(): number / dataset: string
+data-b="0100" → data(): string / dataset: string
+data-c="true" → data(): boolean / dataset: string
+== return false の働き
+jQuery の on      : 標準の動きを止めた、親へ伝わらない
+addEventListener  : 標準の動きを止めない、親へ伝わる

@@ -1,0 +1,10 @@
+<struts-config>
+  <form-beans><form-bean name="orderForm" type="jp.example.OrderForm"/></form-beans>
+  <global-forwards><forward name="error" path="/error.jsp"/></global-forwards>
+  <action-mappings>
+    <action path="/orderUpdate" type="jp.example.OrderUpdateAction" name="orderForm" scope="session"
+            validate="false" input="/orderEdit.jsp">
+      <forward name="success" path="/orderList.jsp"/>
+    </action>
+  </action-mappings>
+</struts-config>

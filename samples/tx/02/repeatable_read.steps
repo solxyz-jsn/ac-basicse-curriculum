@@ -1,0 +1,10 @@
+# REPEATABLE READ。始めたときの状態を、最後まで見続ける
+準備: CREATE TABLE stock (warehouse TEXT PRIMARY KEY, quantity INTEGER NOT NULL);
+準備: INSERT INTO stock VALUES ('東京', 10), ('大阪', 5);
+A: BEGIN ISOLATION LEVEL REPEATABLE READ;
+A: SELECT quantity FROM stock WHERE warehouse = '東京';
+B: BEGIN; UPDATE stock SET quantity = 7 WHERE warehouse = '東京'; UPDATE stock SET quantity = 8 WHERE warehouse = '大阪'; COMMIT;
+A: SELECT quantity FROM stock WHERE warehouse = '大阪';
+# 合計は 10 + 5 = 15。ただし、B が変えた行を書き換えようとすると、断られる
+A: UPDATE stock SET quantity = quantity - 1 WHERE warehouse = '東京';
+A: ROLLBACK;

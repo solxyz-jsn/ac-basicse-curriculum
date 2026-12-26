@@ -1,0 +1,12 @@
+# pc の /etc/hosts に、web の古い IP アドレスが残っている
+pc$ nslookup -type=a web | tail -2
+Address: 172.28.10.20
+
+
+pc$ grep web /etc/hosts
+172.28.10.30 web
+
+pc$ wget -T 2 -O- http://web/
+Connecting to web (172.28.10.30:80)
+wget: can't connect to remote host (172.28.10.30): Connection refused
+

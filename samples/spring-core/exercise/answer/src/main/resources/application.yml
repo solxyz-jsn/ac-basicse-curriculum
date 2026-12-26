@@ -1,0 +1,7 @@
+spring:
+  web:
+    locale: ja
+    locale-resolver: fixed
+
+customers:
+  max-credit-limit: 1000000

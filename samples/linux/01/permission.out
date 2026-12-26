@@ -1,0 +1,27 @@
+[sato@ap01 ~]$ id
+uid=1000(sato) gid=1000(sato) groups=1000(sato),998(app)
+
+[sato@ap01 ~]$ ls -l /opt/order/conf/order.conf
+-rw-r----- 1 root app 102 Dec 19 13:27 /opt/order/conf/order.conf
+
+# sato は app グループに入っているので、読める
+[sato@ap01 ~]$ head -2 /opt/order/conf/order.conf
+# 受注アプリの設定
+DB_HOST=order-db
+
+# 書き込む権限はない
+[sato@ap01 ~]$ echo "# memo" >> /opt/order/conf/order.conf
+bash: line 1: /opt/order/conf/order.conf: Permission denied
+
+# tanaka は app グループに入っていないので、読めない
+[sato@ap01 ~]$ sudo -u tanaka cat /opt/order/conf/order.conf
+cat: /opt/order/conf/order.conf: Permission denied
+
+[sato@ap01 ~]$ namei -l /opt/order/conf/order.conf
+f: /opt/order/conf/order.conf
+drwxr-xr-x root root /
+drwxr-xr-x root root opt
+drwxr-x--- root app  order
+drwxr-x--- root app  conf
+-rw-r----- root app  order.conf
+

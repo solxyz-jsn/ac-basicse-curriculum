@@ -1,0 +1,10 @@
+$ curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" http://localhost:8080/hello
+200 
+$ curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" http://localhost:8080/nothing
+404 
+$ curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" http://localhost:8080/orders
+405 
+$ curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" -d customer= http://localhost:8080/orders
+400 
+$ curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" http://localhost:8080/broken
+500 

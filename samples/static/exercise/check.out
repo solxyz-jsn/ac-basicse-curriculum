@@ -1,0 +1,8 @@
+○ Bad.java の 3 行目を見つけた
+× Bad.java の 6 行目を見つけていない
+× Bad.java の 8 行目を見つけていない
+× Bad.java の 9 行目を見つけていない
+× Bad.java の 14 行目を見つけていない
+× Bad.java の 21 行目を見つけていない
+× Bad.java の 25 行目を見つけていない
+○ Good.java では黙っている

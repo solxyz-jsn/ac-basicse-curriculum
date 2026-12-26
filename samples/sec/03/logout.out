@@ -1,0 +1,7 @@
+# bad
+佐藤さん  POST /bad/logout → ログアウトしました
+写した番号で GET /me       → sato さんの画面
+
+# good
+佐藤さん  POST /good/logout → ログアウトしました
+写した番号で GET /me       → ログインしていません

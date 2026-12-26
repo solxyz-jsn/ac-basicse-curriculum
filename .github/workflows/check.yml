@@ -1,0 +1,51 @@
+name: Check and build
+
+# 公開先は未定(DESIGN.md「公開と閲覧制限」)。ここでは検査とビルドだけを行い、
+# ビルド成果物を artifact として残す。デプロイは公開先が決まってから足す。
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # 最終更新日の表示に必要
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+        env:
+          BASE: ${{ vars.SITE_BASE || '/' }}
+          VITE_PARENT_ORIGIN: ${{ vars.PARENT_ORIGIN }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: docs/.vitepress/dist
+
+  # レッスンが取り込むサンプルコードを実際に動かす。Testcontainers のため Docker が要る(ubuntu-latest にはある)
+  samples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: corretto
+          java-version: 21
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci # samples の cicd と openapi、ts、spa が、ここで入る部品を使う
+      - run: bash scripts/test-samples.sh

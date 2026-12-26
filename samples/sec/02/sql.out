@@ -1,0 +1,34 @@
+# ふつうの検索
+$ curl -i -G --data-urlencode customer=青葉商事 http://localhost:8080/bad/search
+HTTP/1.1 200 
+Content-Type: application/json
+[{"order_no":"A001","customer":"青葉商事"}]
+
+# ほかの人の受注まで出る
+$ curl -i -G --data-urlencode 'customer=' OR '1'='1' http://localhost:8080/bad/search
+HTTP/1.1 200 
+Content-Type: application/json
+[{"order_no":"A001","customer":"青葉商事"},{"order_no":"A002","customer":"みなと工業"},{"order_no":"A003","customer":"ひかり物産"}]
+
+# 別の表の中身まで出る
+$ curl -i -G --data-urlencode 'customer=' UNION SELECT id, password_hash FROM sec_users --' http://localhost:8080/bad/search
+HTTP/1.1 200 
+Content-Type: application/json
+[{"order_no":"sato","customer":"hash-of-sato"},{"order_no":"admin","customer":"hash-of-admin"}]
+
+# 同じ文字を、値として渡すと、そういう名前の得意先を探すだけ
+$ curl -i -G --data-urlencode 'customer=' OR '1'='1' http://localhost:8080/good/search
+HTTP/1.1 200 
+Content-Type: application/json
+[]
+
+# 並べ替え
+$ curl -i 'http://localhost:8080/good/list?sort=amount'
+HTTP/1.1 200 
+Content-Type: application/json
+[{"order_no":"A001","amount":12000},{"order_no":"A002","amount":3500},{"order_no":"A003","amount":800}]
+
+$ curl -i -G --data-urlencode 'sort=amount; DROP TABLE sec_orders' http://localhost:8080/good/list
+HTTP/1.1 200 
+Content-Type: application/json
+[{"order_no":"A001","amount":12000},{"order_no":"A002","amount":3500},{"order_no":"A003","amount":800}]

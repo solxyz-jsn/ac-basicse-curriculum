@@ -1,0 +1,41 @@
+答えの例
+
+(1) URL とメソッド
+  GET    /rooms                          部屋の一覧
+  GET    /rooms/{roomId}/reservations?date=2026-12-08   その日の予約
+  POST   /reservations                   予約する
+  GET    /reservations/{id}              予約を 1 件見る
+  DELETE /reservations/{id}              予約を取り消す(本人だけ)
+  GET    /reservations?from=2026-01-01&to=2027-01-01&cursor=…   総務の取り出し用(to は含まない)
+
+(2) 予約の登録
+  POST /reservations
+  Idempotency-Key: 0192f0c1-…
+  {"roomId": 3, "startsAt": "2026-12-08T10:00:00+09:00", "endsAt": "2026-12-08T11:00:00+09:00", "title": "進捗の確認"}
+
+  201 Created
+  Location: /reservations/501
+  {"id": 501, "roomId": 3, "startsAt": "2026-12-08T10:00:00+09:00", "endsAt": "2026-12-08T11:00:00+09:00",
+   "title": "進捗の確認", "reservedBy": "E01"}
+  予約した人は、ログインの情報から決める。リクエストでは受け取らない(他人の名前で予約できてしまうため)
+
+(3) 失敗(application/problem+json)
+  400 INVALID_REQUEST      項目の誤り。終了が開始より前など   errors を見て直す
+  401 (なし)              ログインしていない                 ログインし直す
+  403 NOT_OWNER            本人ではない人が取り消した         画面で、取り消しのボタンを出さない
+  404 ROOM_NOT_FOUND / RESERVATION_NOT_FOUND                  一覧を読み直す
+  409 TIME_CONFLICT        時間が重なる                       空いている時間を選び直してもらう
+  409 ALREADY_STARTED      始まった後に取り消した             取り消せないと知らせる
+  422 KEY_REUSED           同じ Idempotency-Key で違う内容    呼ぶ側の不具合。番号を作り直す
+
+(4) ページング
+  部屋と日を決めた一覧は、多くても数十件なので、ページングしない。
+  総務の取り出しは cursor。取り出している間に予約が増えても、漏れや重なりが出ないため。
+
+(5) 二重の予約
+  Idempotency-Key を必須にする。タブレットは、予約のボタンを押したときに番号を 1 つ作り、
+  返事が届くまで、同じ番号で送り直す。番号は 24 時間覚えておく。
+  番号がなくても、同じ部屋と時間なら 409 になるが、「自分の予約が取れたのか」が分からない。
+
+(6) 日時
+  時差を付けた ISO 8601(2026-12-08T10:00:00+09:00)。date は日本時間の日付とする。

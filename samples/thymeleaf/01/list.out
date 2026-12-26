@@ -1,0 +1,47 @@
+$ curl -i http://localhost:8080/orders
+HTTP/1.1 200 
+Content-Type: text/html;charset=UTF-8
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>受注一覧</title>
+</head>
+<body>
+  <h1>受注一覧</h1>
+  
+  <table>
+    <tr>
+      <th scope="col">番号</th><th scope="col">得意先</th><th scope="col">受注日</th><th scope="col">金額</th>
+    </tr>
+    <tr class="shipped">
+      <td><a href="/orders/A001?from=">A001</a></td>
+      <td>青葉商事</td>
+      <td>2026/12/08</td>
+      <td>12,800 円</td>
+    </tr>
+    <tr>
+      <td><a href="/orders/A002?from=">A002</a></td>
+      <td>A&amp;B &lt;商会&gt;</td>
+      <td>2026/12/09</td>
+      <td>900 円</td>
+    </tr>
+  </table>
+</body>
+</html>
+
+$ curl -i -G --data-urlencode customer=存在しない http://localhost:8080/orders
+HTTP/1.1 200 
+Content-Type: text/html;charset=UTF-8
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>受注一覧</title>
+</head>
+<body>
+  <h1>受注一覧</h1>
+  <p>条件に合う受注はありません</p>
+  
+</body>
+</html>

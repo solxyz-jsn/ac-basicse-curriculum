@@ -1,0 +1,25 @@
+# 2 人とも、商品コードの順に更新する
+A: BEGIN;
+     BEGIN
+B: BEGIN;
+     BEGIN
+A: UPDATE stock SET quantity = quantity - 1 WHERE code = 'P001';
+     UPDATE 1
+B: UPDATE stock SET quantity = quantity - 1 WHERE code = 'P001';
+     (相手が終わるのを待っている)
+A: UPDATE stock SET quantity = quantity - 1 WHERE code = 'P002';
+     UPDATE 1
+A: COMMIT;
+     COMMIT
+B の待ちが終わった
+     UPDATE 1
+B: UPDATE stock SET quantity = quantity - 1 WHERE code = 'P002';
+     UPDATE 1
+B: COMMIT;
+     COMMIT
+A: SELECT * FROM stock ORDER BY code;
+      code | quantity 
+     ------+----------
+      P001 |        8
+      P002 |        8
+     (2 rows)

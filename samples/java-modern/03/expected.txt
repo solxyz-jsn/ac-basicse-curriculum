@@ -1,0 +1,9 @@
+class : true
+record: false
+true
+StockKey[productId=P01, warehouse=東京]
+受け取ったまま : SharedCart[productIds=[P01, P02, P99]]
+List.copyOf    : Cart[productIds=[P01, P02]]
+商品がありません
+振込(みどり銀行)
+カード(末尾 1234)

@@ -1,0 +1,6 @@
+$ git blame Fee.java
+tanaka
+  書式だけをそろえる
+$ git blame --ignore-revs-file .git-blame-ignore-revs Fee.java
+sato
+  送料の計算を作る

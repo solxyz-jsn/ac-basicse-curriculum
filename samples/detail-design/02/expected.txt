@@ -1,0 +1,11 @@
+在庫が足りるとき
+  画面 → OrderService: register(order)
+  OrderService → StockService: reserve(P001, 3)
+  OrderService → StockService: reserve(P002, 5)
+  OrderService → JdbcOrderRepository: save(order)
+  画面 ← A001
+2 件目の在庫が足りないとき
+  画面 → OrderService: register(order)
+  OrderService → StockService: reserve(P001, 3)
+  OrderService → StockService: reserve(P002, 50)
+  画面 ← E004

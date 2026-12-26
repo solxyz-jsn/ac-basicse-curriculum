@@ -1,0 +1,14 @@
+# 番号なしで 2 回。返事が届かず、呼ぶ側がやり直した
+{"id":1,"orderId":1,"amount":500}
+{"id":2,"orderId":1,"amount":500}
+# 番号を付けて 2 回
+{"id":3,"orderId":1,"amount":500}
+{"id":3,"orderId":1,"amount":500}
+# 同じ番号で、違う金額
+$ curl -i -H 'Content-Type: application/json' -H 'Idempotency-Key: 7f3a' -d '{"orderId": 1, "amount": 900}' http://localhost:8080/payments
+HTTP/1.1 422 
+Content-Type: application/problem+json
+{"detail":"同じ Idempotency-Key で、違う内容が送られました","status":422,"title":"Unprocessable Content","type":"https://api.example.com/problems/key-reused","code":"KEY_REUSED"}
+
+# 登録された支払い
+[{"id":1,"orderId":1,"amount":500},{"id":2,"orderId":1,"amount":500},{"id":3,"orderId":1,"amount":500}]

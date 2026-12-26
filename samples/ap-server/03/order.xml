@@ -1,0 +1,4 @@
+<!-- サーバーの側に置く、このアプリだけの設定。WAR の中身は変えない -->
+<Context docBase="${catalina.home}/../order.war">
+  <Environment name="office" value="大阪" type="java.lang.String"/>
+</Context>

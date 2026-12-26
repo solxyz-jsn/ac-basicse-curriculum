@@ -1,0 +1,11 @@
+package com.example.orders;
+
+import java.util.List;
+import org.apache.ibatis.annotations.Mapper;
+
+@Mapper
+public interface OrderMapper {
+    List<OrderView> findAllNested();
+
+    List<OrderView> findAllJoined();
+}

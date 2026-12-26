@@ -1,0 +1,5 @@
+customers にないもの: D
+orders にないもの: D
+order_lines にないもの: UD
+stock にないもの: CRD
+invoices にないもの: RUD

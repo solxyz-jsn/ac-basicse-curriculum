@@ -1,0 +1,17 @@
+BEGIN
+UPDATE 2
+ product_code | category | unit_price 
+--------------+----------+------------
+ P001         | 事務用品 |       3300
+ P002         | 事務用品 |       1320
+ P003         | PC 周辺  |       1800
+ P004         |          |       8500
+(4 rows)
+
+ order_no | line_no | product_code | unit_price 
+----------+---------+--------------+------------
+ O001     |       1 | P001         |       3000
+ O001     |       2 | P002         |       1200
+(2 rows)
+
+ROLLBACK

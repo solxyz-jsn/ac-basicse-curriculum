@@ -1,0 +1,28 @@
+# 一覧と、絞り込み
+$ curl -i http://localhost:8080/orders
+HTTP/1.1 200 
+Content-Type: application/json
+[{"id":1,"customerCode":"C01","quantity":3,"status":"RECEIVED"},{"id":2,"customerCode":"C02","quantity":1,"status":"SHIPPED"},{"id":3,"customerCode":"C01","quantity":5,"status":"RECEIVED"}]
+
+$ curl -i 'http://localhost:8080/orders?status=SHIPPED'
+HTTP/1.1 200 
+Content-Type: application/json
+[{"id":2,"customerCode":"C02","quantity":1,"status":"SHIPPED"}]
+
+# 1 件
+$ curl -i http://localhost:8080/orders/1
+HTTP/1.1 200 
+Content-Type: application/json
+{"id":1,"customerCode":"C01","quantity":3,"status":"RECEIVED"}
+
+# 得意先 C01 の受注
+$ curl -i http://localhost:8080/customers/C01/orders
+HTTP/1.1 200 
+Content-Type: application/json
+[{"id":1,"customerCode":"C01","quantity":3,"status":"RECEIVED"},{"id":3,"customerCode":"C01","quantity":5,"status":"RECEIVED"}]
+
+# 取り消す
+$ curl -i -X POST http://localhost:8080/orders/1/cancellation
+HTTP/1.1 200 
+Content-Type: application/json
+{"id":1,"customerCode":"C01","quantity":3,"status":"CANCELED"}

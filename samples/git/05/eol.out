@@ -1,0 +1,27 @@
+$ git ls-files --eol
+i/crlf  w/crlf  attr/                 	shipping.properties
+
+# 改行を LF で保存するエディタで、1 行だけ直した
+$ git diff --stat
+ shipping.properties | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+$ git diff --stat --ignore-space-at-eol
+ shipping.properties | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+# 改行コードの決まりを .gitattributes に書き、登録し直す
+$ git add --renormalize .
+
+$ git add .gitattributes
+
+$ git commit -m "改行コードを LF に統一"
+[main eec86fa] 改行コードを LF に統一
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+ create mode 100644 .gitattributes
+
+# もう一度、同じ 1 行を直す
+$ git diff --stat
+ shipping.properties | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+

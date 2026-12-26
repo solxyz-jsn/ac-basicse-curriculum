@@ -1,0 +1,13 @@
+spring:
+  config:
+    import: file:../common.yml
+# #region mybatis
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.example.orders
+  configuration:
+    map-underscore-to-camel-case: true   # order_no を orderNo に入れる
+logging:
+  level:
+    com.example.orders.OrderMapper: debug   # 発行した SQL を出す
+# #endregion mybatis
