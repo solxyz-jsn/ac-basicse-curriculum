@@ -25,6 +25,7 @@ const isCurriculum = computed(() => !!frontmatter.value.roadmapId)
     </template>
     <template #doc-after>
       <LessonComplete v-if="isLesson" />
+      <p class="fiction">この教材の例に出てくる会社名、人名、商品名、電話番号、メールアドレス、接続先の URL は、説明のための架空のものです。実在のものとは関係ありません。実在の製品名は、各社の商標または登録商標です。</p>
     </template>
   </DefaultTheme.Layout>
 </template>
@@ -33,4 +34,5 @@ const isCurriculum = computed(() => !!frontmatter.value.roadmapId)
 .meta { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 13px; color: var(--vp-c-text-2); margin-bottom: 12px }
 .badge { padding: 1px 10px; border-radius: 10px; background: var(--vp-c-warning-soft); color: var(--vp-c-warning-1) }
 .badge[data-s="review"] { background: var(--vp-c-tip-soft); color: var(--vp-c-tip-1) }
+.fiction { margin-top: 24px; font-size: 12px; line-height: 1.7; color: var(--vp-c-text-2) }
 </style>

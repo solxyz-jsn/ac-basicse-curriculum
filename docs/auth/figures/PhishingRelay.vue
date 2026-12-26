@@ -26,7 +26,7 @@ const w = computed(() => ways[n.value])
       <text class="t-mid" x="184" y="40" style="font-size: 12px">{{ w.a }}</text>
       <rect class="box bad" x="262" y="30" width="136" height="56" rx="6" />
       <text class="t-strong t-mid t-bad" x="330" y="48">偽のサイト</text>
-      <text class="t-mid t-sub" x="330" y="70" style="font-size: 12px">bank-example.net</text>
+      <text class="t-mid t-sub" x="330" y="70" style="font-size: 12px">bank.example.net</text>
       <path class="line bad" d="M404 58 H 548 m -8 -6 l 8 6 l -8 6" />
       <text class="t-mid t-bad" x="476" y="40" style="font-size: 12px">{{ w.z }}</text>
       <rect class="box accent" x="554" y="30" width="120" height="56" rx="6" />
