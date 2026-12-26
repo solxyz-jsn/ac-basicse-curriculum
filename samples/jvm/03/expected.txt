@@ -1,0 +1,6 @@
+== どこで、何本止まっているか
+4 本  BLOCKED Hang.currentRate(Hang.java:26)  [web-2, web-3, web-4, web-5]
+1 本  TIMED_WAITING Hang.callRateApi(Hang.java:32)  [web-1]
+== 誰が、誰を待たせているか
+web-1 の持つ鍵を [web-2, web-3, web-4, web-5] が待っている
+  web-1 は今: TIMED_WAITING Hang.callRateApi(Hang.java:32)

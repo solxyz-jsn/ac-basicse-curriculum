@@ -1,0 +1,4 @@
+画面: 受注一覧 5 件
+Java Monitor Blocked / main / showOrderList: 1 回
+Java Thread Sleep / batch / printInvoices: 1 回
+Java Thread Sleep / main / findCustomer: 5 回
