@@ -1,0 +1,14 @@
+== 付けずに呼ぶ
+トレースの数: 2
+POST /orders
+  与信の確認
+  受注の登録
+GET /stock
+  行のロックを待つ
+== traceparent を付けて呼ぶ
+トレースの数: 1
+POST /orders
+  与信の確認
+  GET /stock
+    行のロックを待つ
+  受注の登録

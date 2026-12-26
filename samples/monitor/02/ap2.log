@@ -1,0 +1,2 @@
+{"time":"2026-06-10T09:00:01.500+09:00","level":"INFO","req":"r-102","msg":"GET /orders 開始"}
+{"time":"2026-06-10T09:00:01.560+09:00","level":"INFO","req":"r-102","msg":"GET /orders 終了 200"}
