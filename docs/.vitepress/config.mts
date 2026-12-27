@@ -35,7 +35,7 @@ export default defineConfig({
   head: [['meta', { name: 'robots', content: 'noindex' }]],
   markdown: { lineNumbers: true },
   themeConfig: {
-    nav: [{ text: '一覧', link: '/' }],
+    nav: [{ text: 'はじめに', link: '/roadmap' }, { text: '一覧', link: '/' }],
     sidebar,
     outline: { level: [2, 3], label: 'このページの内容' },
     docFooter: { prev: '前へ', next: '次へ' },

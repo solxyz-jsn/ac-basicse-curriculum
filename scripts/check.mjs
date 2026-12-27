@@ -20,6 +20,7 @@ const section = (body, name) => {
 // <<< で取り込むファイル(コメント外)。#region と {行番号} を除いたパス
 const imports = body => [...stripComments(body).matchAll(/^<<<\s+(\S+)/gm)].map(m => m[1].replace(/[#{].*$/, ''))
 
+const needs = {}
 for (const n of nodes) {
   const dir = path.join(DOCS, n.id)
   const idx = path.join(dir, 'index.md')
@@ -31,6 +32,11 @@ for (const n of nodes) {
   if (fm.kind !== n.kind) err(idx, `kind が roadmap.json(${n.kind})と不一致`)
   if (fm.level !== n.level) err(idx, `level が roadmap.json(${n.level})と不一致`)
   for (const p of fm.prerequisites ?? []) if (!byId[p]) err(idx, `prerequisites に存在しない roadmapId: ${p}`)
+  for (const p of fm.prerequisites ?? []) if (byId[p]) {
+    if (byId[p].level > n.level) err(idx, `prerequisites の ${p} は、より後の段階(level ${byId[p].level})`)
+    if (n.kind === 'must' && byId[p].kind !== 'must') err(idx, `必須のカリキュラムが、必須ではない ${p} を前提にしている`)
+  }
+  needs[n.id] = fm.prerequisites ?? []
   const hs = headings(content)
   for (const s of CURRICULUM_SECTIONS) if (!hs.includes(s)) err(idx, `見出し「## ${s}」がない`)
 
@@ -80,6 +86,16 @@ for (const n of nodes) {
   }
   if (rank(fm.status) >= rank('review') && rank(fm.status) > minLesson) err(idx, `status(${fm.status})がレッスンの最低 status(${STATUSES[minLesson]})より進んでいる`)
 }
+
+// 前提が輪になっていると、どこからも始められない
+const seen = new Set()
+const walk = (id, trail) => {
+  if (trail.includes(id)) { errors.push(`prerequisites が循環している: ${[...trail.slice(trail.indexOf(id)), id].join(' → ')}`); return }
+  if (seen.has(id)) return
+  for (const p of needs[id] ?? []) walk(p, [...trail, id])
+  seen.add(id)
+}
+for (const n of nodes) walk(n.id, [])
 
 const dirs = fs.readdirSync(DOCS, { withFileTypes: true }).filter(d => d.isDirectory() && !d.name.startsWith('.') && d.name !== 'public')
 for (const d of dirs) if (!byId[d.name]) errors.push(`${d.name}/: roadmap.json に存在しないディレクトリ`)

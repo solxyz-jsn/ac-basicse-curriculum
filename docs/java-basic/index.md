@@ -45,9 +45,23 @@ Java の書き方を最初から教えるカリキュラムではない。Java �
 
 受注明細の CSV(商品コード、単価、数量、受注日)を読み込み、月ごとの税込売上を集計するコマンドラインプログラムを作る。
 
-- **入力:** サンプル CSV(Shift_JIS、ヘッダ行あり、不正な行を数行含む)
+- **入力:** `samples/java-basic/exercise/` の `README.txt`(決まり)、`sales.csv`(Shift_JIS、見出しあり、不正な行を 5 行含む)と、JUnit が動く状態の Maven プロジェクト
 - **成果物:** ソースコード、JUnit のテスト、実行結果
 - **採点観点:** 金額が BigDecimal で正しく計算されているか/不正な行を例外で落とさずに報告しているか/日付を java.time で扱っているか/テストが境界値(月末・0 件・端数)を含むか
+
+テストには JUnit と Maven を使う。このカリキュラムでは教えていないので、次の順で進める。
+
+1. レッスン 06 まで終えたら、[Maven / Gradle](../build/) のレッスン 01 と、[JUnit と自動テスト](../test/) のレッスン 01 を先に読む
+2. `samples/java-basic/exercise` で `mvn test` を動かし、はじめから入っているテスト 1 件が成功することを確かめる
+3. 集計を作りながら、`SalesReportTest.java` に自分のテストを足す
+4. 次のコマンドで、`sales.csv` を集計する
+
+   ```bash
+   mvn compile
+   java -cp target/classes sales.SalesReport sales.csv
+   ```
+
+答えの例は `samples/java-basic/exercise/answer/` にある。出力の例は、その中の `expected.txt`。
 
 ## 参考教材
 
