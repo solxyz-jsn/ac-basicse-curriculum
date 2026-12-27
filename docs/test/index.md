@@ -43,7 +43,7 @@ C1 カバレッジ目標を自動テストで満たし、レポートを証跡�
 4. [カバレッジ計測(JaCoCo)と C0 / C1](./04)
 5. [Testcontainers で DB を含むテスト](./05)
 
-レッスンのコードは、2026年12月時点の次の版で動かして確かめている: Java 21、JUnit 6.1.3、AssertJ 3.27.7、Mockito 5.25.0、JaCoCo 0.8.16、Testcontainers 2.0.5、PostgreSQL 18、Maven Surefire 3.7.0。
+レッスンのコードは、2026年12月時点の次の版で動かして確かめている: Java 25、JUnit 6.1.3、AssertJ 3.27.7、Mockito 5.25.0、JaCoCo 0.8.16、Testcontainers 2.0.5、PostgreSQL 18、Maven Surefire 3.7.0。
 
 ## 総合演習
 

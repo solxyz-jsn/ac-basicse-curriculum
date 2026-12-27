@@ -31,7 +31,7 @@ prerequisites: [java-modern, spring-core]
 
 - [モダン Java](../java-modern/)のラムダ式と仮想スレッド
 - [Spring の基礎](../spring-core/)の Bean とスコープ
-- JDK 21 以降
+- JDK 25
 
 ## レッスン
 

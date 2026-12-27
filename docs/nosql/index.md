@@ -30,7 +30,7 @@ RDB だけでは足りない理由を説明したうえで導入を判断でき�
 
 - [SQL と DB の性能](../db-perf/)の実行計画と索引
 - [トランザクション](../tx/)
-- [Docker](../docker/)が動くこと。Node.js と、JDK 21、Maven
+- [Docker](../docker/)が動くこと。Node.js と、JDK 25、Maven
 
 サンプルは、2026年12月時点の Redis 8、OpenSearch 3.10 で確かめています。OpenSearch には、メモリが 1 GB ほど要ります。
 

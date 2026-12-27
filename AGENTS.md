@@ -135,7 +135,7 @@ import MockSwap from './figures/MockSwap.vue'
 - SQL の性能(`samples/db-perf/`): `run.sh` が `setup.sql` のデータを毎回作り直して `.sql` を動かす。比べるのは、時間ではなく読んだブロックの数。`UPDATE=1 bash test.sh` で `.out` を書き直せる
 - 1 ファイルのプログラム(`samples/<roadmapId>/<レッスン番号>/Main.java`): `java Main.java` の出力を同じフォルダの `expected.txt` に置く
 - SQL(`samples/sql/lessons/<レッスン番号>/*.sql`): psql の出力を同じ名前の `.out` に置く。本文では `<<< ....out{txt}` で結果も取り込む。`samples/sql` の Maven のテストが、PostgreSQL のコンテナで全ファイルを実行して `.out` と比べる。データを変える SQL は `ROLLBACK` で終える
-- Java は Java 21 以降の構文で書く。出力をコメントに書くときは、実際に動かした結果を写す
+- サンプルは JDK 25 で動かす(CI も同じ)。書き方は Java 21 の案件でも使えるものにし、`pom.xml` の版は 21 のままにする。版で結果が変わるものは、両方の版で動かして違いを書く。出力をコメントに書くときは、実際に動かした結果を写す
 - 「手を動かす」の手順は `<Try :minutes="15" dir="samples/<roadmapId>">` の中に番号付きで書く。「書き換えるとこう失敗する」と書く手順は、必ず実際に書き換えて動かし、出たメッセージを写す
 - 「よくある間違い」の悪い例・良い例は短い断片でよいので、`<Compare>` の `#bad` / `#good` に直接書く。理由は `#why` に書く
 

@@ -1,12 +1,12 @@
 <script setup lang="ts">
-// jvm/01:持ち続ける量と GC の回数。samples/jvm/01/Churn.java を -Xmx256m -XX:+UseG1GC -Dkeep=N で動かした実測(2026年12月、JDK 21、CPU 4)
+// jvm/01:持ち続ける量と GC の回数。samples/jvm/01/Churn.java を -Xmx256m -XX:+UseG1GC -Dkeep=N で5 回ずつ動かした実測(2026年12月、JDK 25、CPU 4)
 import { computed, ref } from 'vue'
 
 const cases = [
-  { keep: 20, gc: 19, c: 'good', n: '持ち続ける量が少ないので、空きが広い。GC はたまにしか起きない。' },
-  { keep: 200, gc: 72, c: 'accent', n: '空きが狭くなり、すぐにいっぱいになる。同じ仕事をしているのに、GC の回数が 4 倍近い。' },
-  { keep: 240, gc: 1065, c: 'bad', n: 'ほとんど空きがない。落ちてはいないが、GC ばかりしている。画面が急に遅くなるのは、この段階。' },
-  { keep: 260, gc: 0, c: 'bad', n: 'ヒープの上限を超え、OutOfMemoryError になった。' }
+  { keep: 20, gc: '14', c: 'good', n: '持ち続ける量が少ないので、空きが広い。GC はたまにしか起きない。' },
+  { keep: 200, gc: '61〜66', c: 'accent', n: '空きが狭くなり、すぐにいっぱいになる。同じ仕事をしているのに、GC の回数が 4 倍を超える。' },
+  { keep: 240, gc: '341〜520', c: 'bad', n: 'ほとんど空きがない。落ちてはいないが、GC ばかりしている。画面が急に遅くなるのは、この段階。' },
+  { keep: 260, gc: '', c: 'bad', n: 'ヒープの上限を超え、OutOfMemoryError になった。' }
 ]
 const n = ref(0)
 const c = computed(() => cases[n.value])

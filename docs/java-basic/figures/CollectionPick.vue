@@ -5,7 +5,7 @@ import { computed, ref } from 'vue'
 type Impl = 'ArrayList' | 'HashSet' | 'LinkedHashSet' | 'TreeSet'
 const impl = ref<Impl>('ArrayList')
 const input = ['B002', 'A001', 'B002', 'A010']
-// 結果は Java 21 で、この順に add して出力した値
+// 結果は Java 25 で、この順に add して出力した値
 const result: Record<Impl, string[]> = {
   ArrayList: ['B002', 'A001', 'B002', 'A010'],
   HashSet: ['A010', 'B002', 'A001'],
@@ -14,7 +14,7 @@ const result: Record<Impl, string[]> = {
 }
 const note: Record<Impl, string> = {
   ArrayList: 'List:重複もそのまま、入れた順に並ぶ。',
-  HashSet: 'Set:重複は入らない。順序は保証されない(この並びは Java 21 で実行した結果で、変わりうる)。',
+  HashSet: 'Set:重複は入らない。順序は保証されない(この並びは Java 25 で実行した結果で、変わりうる)。',
   LinkedHashSet: 'Set:重複は入らず、最初に入れた順を保つ。',
   TreeSet: 'Set:重複は入らず、値の昇順に並ぶ。'
 }

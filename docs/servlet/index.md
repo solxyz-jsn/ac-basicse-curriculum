@@ -32,7 +32,7 @@ Spring の裏で何が起きているかを、リクエスト1件の流れで説
 
 - [Java 基礎](../java-basic/)(クラス、継承、例外)
 - [ネットワーク基礎](../net/)の HTTP のレッスン(メソッド、ステータスコード、ヘッダー)
-- JDK 21 以降、Maven、`curl`。Windows では、Git Bash で動かします
+- JDK 25、Maven、`curl`。Windows では、Git Bash で動かします
 
 はじめに 1 回だけ、Tomcat の部品(jar)を集めます。
 

@@ -31,7 +31,7 @@ prerequisites: [integration, tx, docker]
 
 - [システム間連携](../integration/)のメッセージキューのレッスン
 - [トランザクション](../tx/)
-- [Docker](../docker/)が動くこと。JDK 21、Node.js
+- [Docker](../docker/)が動くこと。JDK 25、Node.js
 
 サンプルは、2026年12月時点の Kafka 4.1 と RabbitMQ 4 で確かめています。SQS は動かしていません。
 

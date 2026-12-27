@@ -30,7 +30,7 @@ prerequisites: [linux, aws]
 ## 前提知識
 
 - [Linux](../linux/)のログの見方と、[AWS](../aws/)の CloudWatch
-- JDK 21 と Maven
+- JDK 25 と Maven
 
 ## レッスン
 

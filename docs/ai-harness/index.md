@@ -31,7 +31,7 @@ prerequisites: [ai-assist, ai-docs, cicd]
 
 - [AI 支援開発](../ai-assist/)と[AI と設計書](../ai-docs/)。とくに、入力してよい情報の確認
 - [CI/CD](../cicd/)
-- JDK 21、Node.js
+- JDK 25、Node.js
 
 このカリキュラムのサンプルは、**AI を呼び出しません。** 「AI が作りそうなもの」として教材用に書いた例を、本物の検査に通します。どの AI の製品を使っていても、同じ考え方が使えます。
 

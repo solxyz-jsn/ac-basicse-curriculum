@@ -30,7 +30,7 @@ prerequisites: [test-process, db-perf, jvm]
 
 - [テスト工程](../test-process/)と、[基本設計](../basic-design/)の非機能要件
 - [SQL と DB の性能](../db-perf/)、[JVM と性能](../jvm/)の調べ方
-- JDK 21(Gatling のサンプルには Maven も使う)
+- JDK 25(Gatling のサンプルには Maven も使う)
 
 ## レッスン
 

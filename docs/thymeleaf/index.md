@@ -33,7 +33,7 @@ Spring MVC と組み合わせて、入力・確認・完了の画面遷移を実
 - [Servlet と HTTP の仕組み](../servlet/)(セッション、リダイレクト)
 - [Spring Boot 基礎](../spring-core/)(Controller、Bean Validation)
 
-サンプルは Spring Boot 4.2.1、Thymeleaf 3.1 と Java 21 で動かしています(2026年12月時点)。次のコマンドで、全レッスンのアプリができます。
+サンプルは Spring Boot 4.2.1、Thymeleaf 3.1 と Java 25 で動かしています(2026年12月時点)。次のコマンドで、全レッスンのアプリができます。
 
 ```bash
 cd samples/thymeleaf && mvn package

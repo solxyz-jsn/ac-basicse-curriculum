@@ -31,7 +31,7 @@ prerequisites: [sql, basic-design, legacy]
 
 - [SQL](../sql/)の結合と集計
 - [基本設計](../basic-design/)と[レガシー](../legacy/)
-- Docker と JDK 21
+- Docker と JDK 25
 
 ## レッスン
 
