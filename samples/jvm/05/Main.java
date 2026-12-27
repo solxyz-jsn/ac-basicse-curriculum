@@ -33,7 +33,10 @@ public class Main {
         String gc = flags.entrySet().stream()
                 .filter(f -> f.getKey().matches("Use(G1|Serial|Parallel|Z)GC") && f.getValue().equals("true"))
                 .map(f -> f.getKey().substring(3)).findFirst().orElse("?");
-        System.out.println(name + ": ヒープの上限 " + Long.parseLong(flags.get("MaxHeapSize")) / 1024 / 1024 + " MB、" + gc
+        long heapMb = Long.parseLong(flags.get("MaxHeapSize")) / 1024 / 1024;
+        String heap = List.of(options).contains("-XX:MaxRAMPercentage=70") && !List.of(options).contains("-Xmx1g")
+                ? "約 " + Math.round(heapMb / 1024.0 * 10) / 10.0 + " GB" : heapMb + " MB";
+        System.out.println(name + ": ヒープの上限 " + heap + "、" + gc
                 + "、OOM でダンプを残すか " + flags.get("HeapDumpOnOutOfMemoryError"));
     }
 

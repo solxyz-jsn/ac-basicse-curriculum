@@ -31,7 +31,7 @@ prerequisites: [java-modern, linux, concurrency]
 
 - [並行処理](../concurrency/)の、鍵とデッドロック
 - [Linux](../linux/)の、プロセスの確認とログの読み方
-- JDK 21(`jcmd`、`jfr` は JDK に入っています。実行環境だけの JRE にはありません)
+- JDK 25(`jcmd`、`jfr` は JDK に入っています。実行環境だけの JRE にはありません)
 
 ## レッスン
 

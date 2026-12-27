@@ -7,7 +7,7 @@ fail=0
 ng() { echo "NG: $1"; fail=1; }
 
 java -Xmx256m -XX:+UseG1GC -Xlog:gc 01/Churn.java | grep -q 'Pause Young' || ng "01 GC のログが出ない"
-java -Xmx256m -XX:+UseZGC -XX:+ZGenerational -Xlog:gc 01/Churn.java | grep -q '処理した量' || ng "01 ZGC で動かない"
+java -Xmx256m -XX:+UseZGC -Xlog:gc 01/Churn.java | grep -q '処理した量' || ng "01 ZGC で動かない"
 
 java -Xmx64m -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath="$work" -XX:+ExitOnOutOfMemoryError 02/Oom.java > "$work/oom.txt" 2>&1
 [ $? = 3 ] || ng "02 終了コードが 3 ではない"
