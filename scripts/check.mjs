@@ -3,7 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
-import { DOCS, nodes, byId, STATUSES, CURRICULUM_SECTIONS, LESSON_SECTIONS } from './lib.mjs'
+import { DOCS, nodes, byId, STATUSES, CURRICULUM_SECTIONS, LESSON_SECTIONS, THUMBNAIL_DIR, PAGE_THUMBNAILS } from './lib.mjs'
 
 const errors = []
 const warns = []
@@ -99,6 +99,12 @@ for (const n of nodes) walk(n.id, [])
 
 const dirs = fs.readdirSync(DOCS, { withFileTypes: true }).filter(d => d.isDirectory() && !d.name.startsWith('.') && d.name !== 'public')
 for (const d of dirs) if (!byId[d.name]) errors.push(`${d.name}/: roadmap.json に存在しないディレクトリ`)
+
+// Academy に登録するサムネイル
+for (const id of [...nodes.map(n => n.id), ...PAGE_THUMBNAILS]) {
+  const f = path.join(THUMBNAIL_DIR, `${id}.png`)
+  if (!fs.existsSync(f)) err(f, `サムネイルがない(npm run thumbnails -- ${id})`)
+}
 
 const tally = Object.fromEntries(STATUSES.map(s => [s, 0]))
 for (const n of nodes) { const f = path.join(DOCS, n.id, 'index.md'); if (fs.existsSync(f)) tally[matter.read(f).data.status]++ }

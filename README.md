@@ -24,8 +24,10 @@ docs/<roadmapId>/        カリキュラム 1 つ = ディレクトリ 1 つ
   figures/               レッスンの図(Vue 部品)
 samples/<roadmapId>/     レッスンが取り込む、動くサンプルコード
 docs/.vitepress/         サイト設定とテーマ(埋め込みモード、確認問題、完了通知、図・比較・やってみるの部品)
+docs/public/thumbnails/  Academy に登録するサムネイル(1200×630)。scripts/thumbnails.mjs で作る
 scripts/seed.mjs         roadmap.json から種を生成(既存ファイルは上書きしない)
 scripts/new-lesson.mjs   レッスンを 1 つ追加
+scripts/thumbnails.mjs   サムネイルを生成(Chrome / Edge のヘッドレスモードで描画する)
 scripts/check.mjs        検査。CI で実行する
 scripts/test-samples.sh  samples/ の実行。CI で実行する
 ```
@@ -35,7 +37,15 @@ scripts/test-samples.sh  samples/ の実行。CI で実行する
 ```bash
 npm run new:lesson -- java-basic "文字列と StringBuilder"   # レッスン追加
 npm run seed -- java-basic                                # 種を再生成(既存は残る)
+npm run thumbnails                                        # サムネイルをすべて作り直す
+npm run thumbnails -- java-basic setup                    # 指定したものだけ作り直す
 ```
+
+### サムネイル
+
+カリキュラムごとに 1 枚と、はじめに(`roadmap`)・環境の準備(`setup`)の 2 枚を `docs/public/thumbnails/<id>.png` に作ります。公開後は `<公開先>/thumbnails/<id>.png` で参照でき、Academy のコースやコンテンツの画像に登録します。タイトル・段階・レベル・種別は `data/roadmap.json` と各ページの frontmatter から取るので、ロードマップを変えたら作り直してコミットしてください。サムネイルが足りないと `npm run check` がエラーにします。
+
+描画には手元の Chrome か Edge を使います(日本語フォントは Noto Sans JP を想定)。見つからない場合は `CHROME_PATH` に実行ファイルのパスを指定します。
 
 ## 公開
 

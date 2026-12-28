@@ -8,7 +8,8 @@
     "preview": "vitepress preview docs",
     "seed": "node scripts/seed.mjs",
     "new:lesson": "node scripts/new-lesson.mjs",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "thumbnails": "node scripts/thumbnails.mjs"
   },
   "devDependencies": {
     "gray-matter": "4.0.3",
