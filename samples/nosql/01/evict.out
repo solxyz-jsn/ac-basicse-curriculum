@@ -1,0 +1,8 @@
+# noeviction(初期の設定): いっぱいになったら、書き込みを断る
+ログイン中の 100 人: 全員残っている
+> SET order:1 new
+OOM command not allowed when used memory > 'maxmemory'.
+# allkeys-lru: いっぱいになったら、しばらく使っていないものから消す
+ログイン中の 100 人: 何人か消えた
+> SET order:1 new
+OK

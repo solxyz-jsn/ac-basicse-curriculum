@@ -3,7 +3,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.locks.ReentrantLock;
 
-/** synchronized の中で待つと、JDK 21 では OS のスレッドをつかんだままになる */
+/** synchronized の中で待つと、JDK 21〜23 では OS のスレッドをつかんだままになる。JDK 24 からは空ける */
 public class Pinned {
     static final AtomicInteger running = new AtomicInteger();
     static final AtomicInteger peak = new AtomicInteger();

@@ -1,6 +1,6 @@
 # サンプルをコンパイルし、部品の場所を調べる。各レッスンの .sh が読み込む
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-export LC_ALL=${LC_ALL:-en_US.UTF-8}
+. "$(dirname "${BASH_SOURCE[0]}")/../utf8.sh"
 if [ -z "$REPORT_READY" ]; then
   (cd "$ROOT" && mvn -B -q compile dependency:build-classpath -Dmdep.outputFile=target/cp.txt) || exit 1
   export REPORT_READY=1

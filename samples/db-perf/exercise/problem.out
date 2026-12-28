@@ -1,0 +1,49 @@
+                                                   QUERY PLAN                                                   
+----------------------------------------------------------------------------------------------------------------
+ Sort (actual rows=27.00 loops=1)
+   Sort Key: o.ordered_at
+   Sort Method: quicksort  Memory: 26kB
+   Buffers: shared hit=1954
+   ->  Nested Loop (actual rows=27.00 loops=1)
+         Buffers: shared hit=1951
+         ->  Seq Scan on orders o (actual rows=27.00 loops=1)
+               Filter: ((status = '未出荷'::text) AND (to_char(ordered_at, 'YYYY-MM'::text) = '2025-04'::text))
+               Rows Removed by Filter: 199973
+               Buffers: shared hit=1870
+         ->  Index Scan using customers_pkey on customers c (actual rows=1.00 loops=27)
+               Index Cond: (id = o.customer_id)
+               Index Searches: 27
+               Buffers: shared hit=81
+
+                                 QUERY PLAN                                  
+-----------------------------------------------------------------------------
+ Index Scan using customers_pkey on customers c (actual rows=200.00 loops=1)
+   Index Cond: (id <= 200)
+   Index Searches: 1
+   Buffers: shared hit=374004
+   SubPlan 1
+     ->  Aggregate (actual rows=1.00 loops=200)
+           Buffers: shared hit=374000
+           ->  Seq Scan on orders o (actual rows=40.00 loops=200)
+                 Filter: (customer_id = c.id)
+                 Rows Removed by Filter: 199960
+                 Buffers: shared hit=374000
+
+                               QUERY PLAN                               
+------------------------------------------------------------------------
+ HashAggregate (actual rows=300.00 loops=1)
+   Group Key: l.product
+   Batches: 1  Memory Usage: 56kB
+   Buffers: shared hit=4418, temp read=1168 written=1168
+   ->  Hash Join (actual rows=398000.00 loops=1)
+         Hash Cond: (l.order_id = o.id)
+         Buffers: shared hit=4418, temp read=1168 written=1168
+         ->  Seq Scan on order_lines l (actual rows=400000.00 loops=1)
+               Buffers: shared hit=2548
+         ->  Hash (actual rows=199000.00 loops=1)
+               Buckets: 262144  Batches: 2  Memory Usage: 5556kB
+               Buffers: shared hit=1870, temp written=290
+               ->  Seq Scan on orders o (actual rows=199000.00 loops=1)
+                     Filter: (status = '出荷済'::text)
+                     Rows Removed by Filter: 1000
+                     Buffers: shared hit=1870

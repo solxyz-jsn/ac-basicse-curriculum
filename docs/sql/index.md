@@ -31,7 +31,7 @@ DB は PostgreSQL 18 を Docker で動かす(2026年12月時点)。各レッス�
 
 ## 前提知識
 
-- 特になし。コマンドの実行に Docker(Docker Desktop など)を使う
+- 特になし。コマンドの実行に [Docker](../setup)を使う
 
 始める前に、`samples/sql` で練習用の DB を起動しておく。`db/` の SQL で表とデータが作られ、`lessons/` の SQL をコンテナの中から実行できる。
 

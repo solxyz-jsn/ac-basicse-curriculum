@@ -1,0 +1,2 @@
+できたテンプレートの中身: { 'AWS::SQS::Queue': 6, 'AWS::CloudWatch::Alarm': 3 }
+テンプレートの行数: 191

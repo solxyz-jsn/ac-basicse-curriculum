@@ -80,6 +80,6 @@ public class Main {
         KeyPair device = generator.generateKeyPair();
         System.out.println("# パスキー");
         System.out.println("本物のサイトで: " + (verify(device, "c-1", sign(device, "c-1", "https://bank.example.com")) ? "受け付ける" : "断る"));
-        System.out.println("偽のサイトが中継: " + (verify(device, "c-2", sign(device, "c-2", "https://bank-example.net")) ? "受け付ける" : "断る"));
+        System.out.println("偽のサイトが中継: " + (verify(device, "c-2", sign(device, "c-2", "https://bank.example.net")) ? "受け付ける" : "断る"));
     }
 }

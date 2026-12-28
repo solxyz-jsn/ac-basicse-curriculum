@@ -1,0 +1,28 @@
+                                QUERY PLAN                                
+--------------------------------------------------------------------------
+ Seq Scan on orders (actual rows=180.00 loops=1)
+   Filter: (to_char(ordered_at, 'YYYY-MM-DD'::text) = '2025-04-01'::text)
+   Rows Removed by Filter: 199820
+   Buffers: shared hit=1870
+
+                                                                        QUERY PLAN                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using orders_ordered_at on orders (actual rows=180.00 loops=1)
+   Index Cond: ((ordered_at >= '2025-04-01 00:00:00'::timestamp without time zone) AND (ordered_at < '2025-04-02 00:00:00'::timestamp without time zone))
+   Index Searches: 1
+   Buffers: shared hit=2 read=4
+
+                                    QUERY PLAN                                    
+----------------------------------------------------------------------------------
+ Index Scan using orders_order_no on orders (actual rows=100.00 loops=1)
+   Index Cond: ((order_no ~>=~ 'A00123'::text) AND (order_no ~<~ 'A00124'::text))
+   Filter: (order_no ~~ 'A00123%'::text)
+   Index Searches: 1
+   Buffers: shared hit=2 read=3
+
+                    QUERY PLAN                    
+--------------------------------------------------
+ Seq Scan on orders (actual rows=1599.00 loops=1)
+   Filter: (order_no ~~ '%123%'::text)
+   Rows Removed by Filter: 198401
+   Buffers: shared hit=1870

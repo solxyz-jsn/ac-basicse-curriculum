@@ -76,7 +76,8 @@ public class Main {
             int status = client.send(HttpRequest.newBuilder(uri).build(), BodyHandlers.discarding()).statusCode();
             System.out.println(title + ": " + status);
         } catch (IOException e) {
-            System.out.println(title + ": " + e.getMessage());
+            // JDK の版によって、先頭に (certificate_expired) のような種類が付く。どの版でも同じ表示にする
+            System.out.println(title + ": " + e.getMessage().replaceFirst("^\\([a-z_]+\\) ", ""));
         } finally {
             web.stop(0);
         }

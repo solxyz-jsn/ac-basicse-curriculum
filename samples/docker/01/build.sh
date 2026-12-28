@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 cd "$(dirname "$0")"
-export LC_ALL=${LC_ALL:-en_US.UTF-8}
+. ../../utf8.sh
 . ../get-lib.sh
 T=$(mktemp -d); trap 'rm -rf "$T"; docker rmi -f docker-lab:one docker-lab:two docker-lab:next > /dev/null 2>&1' EXIT
 cp -R ../app "$T/app"; cd "$T/app"

@@ -1,5 +1,5 @@
 # バッチのサンプルの共通部分。各レッスンの .sh から読み込む
-export LC_ALL=en_US.UTF-8
+. "$(dirname "${BASH_SOURCE[0]}")/../utf8.sh"
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 APP="$ROOT/target/app.jar"
 

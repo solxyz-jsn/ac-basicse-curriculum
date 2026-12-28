@@ -1,0 +1,1 @@
+CREATE TABLE price (item_id INT PRIMARY KEY, unit NUMERIC(12, 2));

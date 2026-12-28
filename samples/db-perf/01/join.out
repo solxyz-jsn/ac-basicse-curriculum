@@ -1,0 +1,35 @@
+                                      QUERY PLAN                                      
+--------------------------------------------------------------------------------------
+ Nested Loop (actual rows=80.00 loops=1)
+   Buffers: shared hit=240 read=2
+   ->  Bitmap Heap Scan on orders o (actual rows=40.00 loops=1)
+         Recheck Cond: (customer_id = 100)
+         Heap Blocks: exact=40
+         Buffers: shared hit=40 read=2
+         ->  Bitmap Index Scan on orders_customer (actual rows=40.00 loops=1)
+               Index Cond: (customer_id = 100)
+               Index Searches: 1
+               Buffers: shared read=2
+   ->  Index Scan using order_lines_pkey on order_lines l (actual rows=2.00 loops=40)
+         Index Cond: (order_id = o.id)
+         Index Searches: 40
+         Buffers: shared hit=200
+
+                               QUERY PLAN                               
+------------------------------------------------------------------------
+ HashAggregate (actual rows=300.00 loops=1)
+   Group Key: l.product
+   Batches: 1  Memory Usage: 56kB
+   Buffers: shared hit=4418, temp read=1168 written=1168
+   ->  Hash Join (actual rows=398000.00 loops=1)
+         Hash Cond: (l.order_id = o.id)
+         Buffers: shared hit=4418, temp read=1168 written=1168
+         ->  Seq Scan on order_lines l (actual rows=400000.00 loops=1)
+               Buffers: shared hit=2548
+         ->  Hash (actual rows=199000.00 loops=1)
+               Buckets: 262144  Batches: 2  Memory Usage: 5556kB
+               Buffers: shared hit=1870, temp written=290
+               ->  Seq Scan on orders o (actual rows=199000.00 loops=1)
+                     Filter: (status = '出荷済'::text)
+                     Rows Removed by Filter: 1000
+                     Buffers: shared hit=1870

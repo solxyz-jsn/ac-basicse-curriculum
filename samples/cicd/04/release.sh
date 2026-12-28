@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 cd "$(dirname "$0")"
-export BASE=$(mktemp -d) PORT=18097 APP=$PWD/App.java LC_ALL=${LC_ALL:-en_US.UTF-8}
+. ../../utf8.sh
+export BASE=$(mktemp -d) PORT=18097 APP=$PWD/App.java
 trap 'kill "$(cat "$BASE/pid")" 2> /dev/null; rm -rf "$BASE" "$W"' EXIT
 W=$(mktemp -d)
 make() { rm -rf "$W/$1"; mkdir "$W/$1"; echo "$1" > "$W/$1/VERSION"; }

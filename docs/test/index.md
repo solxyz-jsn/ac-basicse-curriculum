@@ -31,7 +31,7 @@ C1 カバレッジ目標を自動テストで満たし、レポートを証跡�
 
 - 「Java 基礎」の内容(`record`、例外、`java.time`、`BigDecimal`)
 - Maven で依存ライブラリを追加し、`mvn test` を実行できること(「Maven / Gradle」)
-- レッスン 05 では Docker Desktop などのコンテナ実行環境が起動できること
+- レッスン 05 では [Docker](../setup) が動くこと
 
 テストケースの洗い出し方(同値分割、境界値など)は「テスト工程と技法」で扱う。このカリキュラムは、洗い出したケースを自動テストにする側を扱う。
 
@@ -43,7 +43,7 @@ C1 カバレッジ目標を自動テストで満たし、レポートを証跡�
 4. [カバレッジ計測(JaCoCo)と C0 / C1](./04)
 5. [Testcontainers で DB を含むテスト](./05)
 
-レッスンのコードは、2026年12月時点の次の版で動かして確かめている: Java 21、JUnit 6.1.3、AssertJ 3.27.7、Mockito 5.25.0、JaCoCo 0.8.16、Testcontainers 2.0.5、PostgreSQL 18、Maven Surefire 3.7.0。
+レッスンのコードは、2026年12月時点の次の版で動かして確かめている: Java 25、JUnit 6.1.3、AssertJ 3.27.7、Mockito 5.25.0、JaCoCo 0.8.16、Testcontainers 2.0.5、PostgreSQL 18、Maven Surefire 3.7.0。
 
 ## 総合演習
 

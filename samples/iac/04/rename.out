@@ -1,0 +1,50 @@
+$ sed -i 's/orders_db/main_db/' main.tf
+
+$ terraform plan
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+  - destroy
+
+Terraform will perform the following actions:
+
+  # terraform_data.main_db will be created
+  + resource "terraform_data" "main_db" {
+      + input            = {
+          + name    = "orders"
+          + size_gb = 100
+        }
+      + triggers_replace = "encrypted=false"
+    }
+
+  # terraform_data.orders_db will be destroyed
+  # (because terraform_data.orders_db is not in configuration)
+  - resource "terraform_data" "orders_db" {
+      - id               = "(毎回変わる ID)" -> null
+      - input            = {
+          - name    = "orders"
+          - size_gb = 100
+        } -> null
+      - output           = {
+          - name    = "orders"
+          - size_gb = 100
+        } -> null
+      - triggers_replace = "encrypted=false" -> null
+    }
+
+Plan: 1 to add, 0 to change, 1 to destroy.
+
+$ printf "\nmoved {\n  from = terraform_data.orders_db\n  to   = terraform_data.main_db\n}\n" >> main.tf
+
+$ terraform plan
+
+Terraform will perform the following actions:
+
+  # terraform_data.orders_db has moved to terraform_data.main_db
+    resource "terraform_data" "main_db" {
+        id               = "(毎回変わる ID)"
+    }
+
+Plan: 0 to add, 0 to change, 0 to destroy.
+

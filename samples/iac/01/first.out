@@ -1,0 +1,103 @@
+$ terraform plan
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # local_file.ap["ap1"] will be created
+  + resource "local_file" "ap" {
+      + content              = <<-EOT
+            address=10.0.11.10
+            port=8080
+        EOT
+      + filename             = "servers/ap1.conf"
+    }
+
+  # local_file.ap["ap2"] will be created
+  + resource "local_file" "ap" {
+      + content              = <<-EOT
+            address=10.0.11.11
+            port=8080
+        EOT
+      + filename             = "servers/ap2.conf"
+    }
+
+  # local_file.lb will be created
+  + resource "local_file" "lb" {
+      + content              = <<-EOT
+            backend ap1 10.0.11.10:8080
+            backend ap2 10.0.11.11:8080
+        EOT
+      + filename             = "servers/lb.conf"
+    }
+
+Plan: 3 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + backends = 2
+
+$ terraform apply
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # local_file.ap["ap1"] will be created
+  + resource "local_file" "ap" {
+      + content              = <<-EOT
+            address=10.0.11.10
+            port=8080
+        EOT
+      + filename             = "servers/ap1.conf"
+    }
+
+  # local_file.ap["ap2"] will be created
+  + resource "local_file" "ap" {
+      + content              = <<-EOT
+            address=10.0.11.11
+            port=8080
+        EOT
+      + filename             = "servers/ap2.conf"
+    }
+
+  # local_file.lb will be created
+  + resource "local_file" "lb" {
+      + content              = <<-EOT
+            backend ap1 10.0.11.10:8080
+            backend ap2 10.0.11.11:8080
+        EOT
+      + filename             = "servers/lb.conf"
+    }
+
+Plan: 3 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + backends = 2
+local_file.ap["ap1"]: Creating...
+local_file.ap["ap2"]: Creating...
+local_file.ap["ap1"]: Creation complete after 0s
+local_file.ap["ap2"]: Creation complete after 0s
+local_file.lb: Creating...
+local_file.lb: Creation complete after 0s
+
+Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+backends = 2
+
+$ cat servers/lb.conf
+backend ap1 10.0.11.10:8080
+backend ap2 10.0.11.11:8080
+
+$ terraform plan
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+

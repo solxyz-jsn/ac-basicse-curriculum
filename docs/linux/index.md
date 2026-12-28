@@ -29,7 +29,7 @@ prerequisites: []
 
 ## 前提知識
 
-- 特になし。練習用のサーバーを動かすために Docker(Docker Desktop など)と、`ssh` コマンドを使う
+- 特になし。練習用のサーバーを動かすために [Docker](../setup)と、`ssh` コマンドを使う
 
 練習用のサーバー `ap01` では、AlmaLinux 10(Red Hat Enterprise Linux と互換の OS)の上で、受注アプリの代わりになるサービス `order` が動いている。2026 年 12 月 18 日の障害のログも置いてある。
 

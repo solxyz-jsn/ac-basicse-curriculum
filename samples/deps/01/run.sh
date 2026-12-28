@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 cd "$(dirname "$0")"
-export LC_ALL=${LC_ALL:-en_US.UTF-8}
+. ../../utf8.sh
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 cp -R app "$T/app"
 (cd "$T/app" && mvn -B -q clean package) > "$T/log" 2>&1 || { tail -20 "$T/log"; exit 1; }

@@ -2,7 +2,7 @@ node_modules/
 docs/.vitepress/cache/
 docs/.vitepress/dist/
 samples/**/target/
-samples/**/orders.csv
+samples/java-basic/02/orders.csv
 samples/**/.gradle/
 samples/build/01/build/
 samples/build/04/work/
@@ -18,3 +18,6 @@ samples/openapi/03/work/
 samples/spa/dist/
 samples/spa/exercise/dist/
 .DS_Store
+samples/iac/work/
+samples/perf-test/01/work/
+samples/perf-test/01/gatling/target/

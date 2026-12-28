@@ -37,7 +37,7 @@ CRUD は、登録(Create)、参照(Read)、更新(Update)、削除(Delete)の頭
 - [Maven / Gradle](../build/)
 - [Servlet と HTTP の仕組み](../servlet/)。Spring MVC は、この上で動いています
 
-サンプルは Spring Boot 4.2.1 と Java 21 で動かしています(2026年12月時点)。初めて動かすときは、Maven Central からライブラリーをダウンロードします。次のコマンドで、全レッスンのアプリができます。
+サンプルは Spring Boot 4.2.1 と Java 25 で動かしています(2026年12月時点)。初めて動かすときは、Maven Central からライブラリーをダウンロードします。次のコマンドで、全レッスンのアプリができます。
 
 ```bash
 cd samples/spring-core && mvn package

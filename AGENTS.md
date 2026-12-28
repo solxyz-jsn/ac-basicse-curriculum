@@ -15,6 +15,7 @@
 ## 書いてよいこと・いけないこと
 
 - **書かない:** 顧客名、案件名、社内システムの URL や構成、実案件のコード。閲覧制限ができるまでは、誰でも読める前提で扱う(DESIGN.md「公開と閲覧制限」)
+- **例に使う名前:** ドメインとメールアドレスは `example.com`、`example.net`、`example.org`、または末尾が `.example` のものだけを使う(説明用に予約されている)。`bank-example.net` のように前に文字を足した名前は、だれでも取得できるので使わない。電話番号は `03-0000-0001` の形にする。会社名と人名は架空のものにする(全ページの下に、架空だと書いてある)
 - **書かない:** 確かめていない数値やバージョン。バージョンは書いた時点の情報として「2026年12月時点」のように時点を添える
 - **書く:** SIer の現場で実際に起きる失敗と、その防ぎ方。一般論だけのレッスンにしない
 
@@ -35,6 +36,8 @@ prerequisites: [git]    # 先に終えておくカリキュラムの roadmapId
 ```
 
 本文の見出し(`##`)は次の 6 つをこの順で置く: このカリキュラムの位置づけ / 到達目標 / 前提知識 / レッスン / 総合演習 / 参考教材。レッスン一覧には `./01` 形式で全レッスンへのリンクを置く。
+
+`prerequisites` は、同じ level か、より小さい level のものだけにする。`kind: must` のカリキュラムは、must だけを前提にする。どちらも検査する。`docs/roadmap.md`(前章)が、受講者にこの順番を約束している。
 
 ## レッスン(01.md, 02.md ...)
 
@@ -90,6 +93,7 @@ import MockSwap from './figures/MockSwap.vue'
 - **大きさ。** `viewBox` の幅は 680。文字は 12px 以上。線に重なる文字には `halo` を付ける
 - **読み上げ。** SVG に `role="img"` と `aria-label`、ボタンに `role="radio"` / `aria-checked` などを付ける。動きは `prefers-reduced-motion` で止める
 - **図の中の値も確かめる。** 図に出す日付や出力は、Java で実際に計算した値にする
+- **再読み込みしてからも確かめる。** ボタンを押したときの図は、サイト内を移動して開いたときと、ページを直接開いたときの両方で見る。直接開いたときだけ中身が消える不具合があった(`config.mts` の `keepStaticInFigures` で防いでいる)
 - `caption` は「図 n 何を見せる図か」を 1 文で書く
 
 ### コード例と手を動かす
@@ -112,20 +116,40 @@ import MockSwap from './figures/MockSwap.vue'
 - Web サーバーと AP サーバー(`samples/ap-server/`): `lib.sh` の `start_ap 番号` で `App.java` を、`start_web nginx 設定ファイル` で nginx か Apache のコンテナを起動し、`get` で応答を、`weblog` で Web サーバーの失敗の記録を出す。Tomcat は `02/tomcat.sh` が決まった版を取得し、ハッシュ値を確かめて `02/work/` に置く
 - CI の設定(`samples/cicd/`): 本物の GitHub Actions では動かさない。`run.mjs` が `run:` の行を手元で順に動かす。本文では「まねる」と書く
 - AWS(`samples/aws/`): **アカウントにはつながない。** 決まりをまねるプログラムと、CloudFormation のテンプレートを置く。テンプレートは `cfn-lint` と `review.mjs` で調べるだけで、作ったとは書かない。料金の数値は書かない
+- IaC(`samples/iac/`): AWS にはつながず、ファイルを作るプロバイダーで動かす。`lib.sh` が Terraform をコンテナで動かし、プロバイダーは公式の配布元から決まった版を取得してハッシュ値を確かめる。`<名前>.sh` の出力を、行の順番を並べ替えてから `.out` と比べる
+- 監視(`samples/monitor/`): トレースの時間と番号は、毎回変わるので標準エラー出力に分ける
+- 性能試験(`samples/perf-test/`): `01/run.sh` が JMeter を取得してハッシュ値を確かめ、同じフォルダの `App.java` だけに負荷をかける。時間の値は標準エラー出力に分け、目標に対する○×と回数だけを `.out` と比べる
+- はじめは不合格になる演習の点検は `check.sh` にする。`test.sh` という名前のものは、CI がすべて動かし、失敗とみなす
+- キャッシュと全文検索(`samples/nosql/`): `lib.sh` が Redis と OpenSearch のコンテナを用意し、毎回空にする。`<名前>.sh` の出力を `.out` と比べる。消えた件数のように毎回変わる値は、標準エラー出力に分ける
+- メッセージング(`samples/async/`): `lib.sh` が Kafka と RabbitMQ のコンテナを用意する。Amazon SQS は動かさず、動かしていないと書く
 - 静的解析(`samples/static/`)と依存関係(`samples/deps/`): 道具の出力は、毎回同じになる部分だけを `.out` に残す。脆弱性の情報は、調べた時点のものを JSON で置き、テストのたびに外へ聞きに行かない
 - Docker(`samples/docker/`): `test.sh` が箱を作り、動かし、片付ける。起動や停止の時間は出力に含めない。ECS と Kubernetes は動かさず、決まりをまねる `Main.java` で確かめる
 - OpenAPI(`samples/openapi/`)、TypeScript(`samples/ts/`)、SPA(`samples/spa/`): `npm ci` で入る部品を使う。画面は `check.mjs` が Chrome で操作して確かめる。YAML の項目名に `no` や `yes` を使わない(真偽の値と読まれることがある)
 - サポートの終わった製品(`samples/legacy/`): 取得も実行もしない。動きをまねた `Main.java` を置き、本文で「まねた」と断る
 - 帳票(`samples/report/`): `lib.sh` の `run` でクラスを動かす。できた PDF は、位置を取り出して調べ、画像にして目でも見る。文字は `fonts/` のもの(使用条件の `OFL.txt` も一緒に置く)を使う
 - AI の出力(`samples/ai-assist/`、`samples/ai-docs/`): AI は呼び出さない。「AI が作りそうなもの」として教材用に書いた例だと、本文で必ず断る
+- エージェント運用(`samples/ai-harness/`): AI は呼び出さない。AI の変更の代わりに `02/changes/` の例を、AI の代わりに決まった順で道具を呼ぶ `03/host.mjs` を使う。MCP の部品は `03/package.json` にだけ入れる(`npm ci` は `test.sh` が動かす)
 - ほかのサーバーへ送る手順(`samples/integration/02/`): `samples/linux` の練習用サーバーを受け取る側として使う
 - 手元で動かせない製品(Oracle、MySQL、SQL Server など): 動かしたとは書かない。公式の説明書へのリンクを付け、似た動きを別の製品で作ったものには「まねる」と書く
-- 設計書の例(`samples/basic-design/`): 設計書は `.txt`、点検できる表は `.csv` にし、表を点検する `Main.java` を同じフォルダに置く
+- 移行(`samples/migration/`): `run.sh` が `01/setup.sql` の移行元のデータを作り直してから SQL を動かす。DB は `samples/db-lab` のものを使う
+- 設計書の例(`samples/basic-design/`、`samples/req/`): 設計書は `.txt`、点検できる表は `.csv` にし、表を点検する `Main.java` を同じフォルダに置く
+- 並行処理(`samples/concurrency/`): 不具合を起こすサンプルは、`CountDownLatch` や待ちで処理が必ず重なるようにし、毎回同じ結果にする。毎回変わる件数や時間は、標準エラー出力に分ける
+- JVM(`samples/jvm/`): わざと落とす、固まらせるプログラムは `Main.java` にせず、`test.sh` が終了コードやダンプを確かめる。落とすものには `-Xmx` と `-XX:+ExitOnOutOfMemoryError` を付ける(付けないと、落ちずに固まることがある)
+- SQL の性能(`samples/db-perf/`): `run.sh` が `setup.sql` のデータを毎回作り直して `.sql` を動かす。比べるのは、時間ではなく読んだブロックの数。`UPDATE=1 bash test.sh` で `.out` を書き直せる
 - 1 ファイルのプログラム(`samples/<roadmapId>/<レッスン番号>/Main.java`): `java Main.java` の出力を同じフォルダの `expected.txt` に置く
 - SQL(`samples/sql/lessons/<レッスン番号>/*.sql`): psql の出力を同じ名前の `.out` に置く。本文では `<<< ....out{txt}` で結果も取り込む。`samples/sql` の Maven のテストが、PostgreSQL のコンテナで全ファイルを実行して `.out` と比べる。データを変える SQL は `ROLLBACK` で終える
-- Java は Java 21 以降の構文で書く。出力をコメントに書くときは、実際に動かした結果を写す
+- サンプルは JDK 25 で動かす(CI も同じ)。書き方は Java 21 の案件でも使えるものにし、`pom.xml` の版は 21 のままにする。版で結果が変わるものは、両方の版で動かして違いを書く。出力をコメントに書くときは、実際に動かした結果を写す
 - 「手を動かす」の手順は `<Try :minutes="15" dir="samples/<roadmapId>">` の中に番号付きで書く。「書き換えるとこう失敗する」と書く手順は、必ず実際に書き換えて動かし、出たメッセージを写す
 - 「よくある間違い」の悪い例・良い例は短い断片でよいので、`<Compare>` の `#bad` / `#good` に直接書く。理由は `#why` に書く
+
+### 動かす環境
+
+受講者の環境は `docs/setup.md` にまとめる。Windows では WSL の Ubuntu の中で全部を動かす前提で書き、Git Bash や PowerShell の手順は書かない。
+
+- ページの上に出る「使う道具」は、`samples/<roadmapId>/` のファイルから自動で決まる(`docs/.vitepress/theme/curricula.data.ts`)
+- 新しい道具を使うときは、`docs/setup.md` と、点検用の `samples/check-env.sh` に足す
+- 日本語を出力する `.sh` は、`LC_ALL` を直接決めず、`samples/utf8.sh` を読み込む。WSL の Ubuntu には、はじめは `en_US.UTF-8` がない
+- 改行は `.gitattributes` で変換しないようにしてある。シェルスクリプトは LF で保存する
 
 ## 検査ルール(scripts/check.mjs)
 

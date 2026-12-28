@@ -9,7 +9,7 @@ npm install
 npm run dev        # http://localhost:5173 でプレビュー
 npm run check      # カリキュラムの機械検査
 npm run build      # docs/.vitepress/dist に静的サイトを出力
-bash scripts/test-samples.sh   # samples/ のコードをすべて動かす(JDK 21、Maven、Docker が必要)
+bash scripts/test-samples.sh   # samples/ のコードをすべて動かす(JDK 25、Maven、Docker が必要)
 ```
 
 埋め込み表示の確認は `npm run dev` のあと `http://localhost:5173/embed-test.html` を開きます。iframe 内で開いたときの見た目と、親サイトに届く postMessage を確認できます。

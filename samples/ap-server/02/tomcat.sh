@@ -2,7 +2,8 @@
 VERSION=11.0.30
 SHA1=798782bcb8def41d6df87ab54d90067bbe9896b6
 WORK=$PWD/work
-export CATALINA_HOME=$WORK/tomcat LC_ALL=${LC_ALL:-en_US.UTF-8}
+. "$(dirname "${BASH_SOURCE[0]}")/../../utf8.sh"
+export CATALINA_HOME=$WORK/tomcat
 PORT=18095
 note() { echo "# $*"; }
 

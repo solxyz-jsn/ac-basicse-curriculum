@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 cd "$(dirname "$0")"
-export LC_ALL=${LC_ALL:-en_US.UTF-8}
+. ../../utf8.sh
 V=2.0.0
 JAR=$PWD/work/google-java-format-$V-all-deps.jar
 if [ ! -f "$JAR" ]; then

@@ -107,6 +107,12 @@ export async function withPage(run) {
     const gone = new Promise(r => chrome.once('exit', r))
     chrome.kill()
     await gone
-    fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })
+    // Chrome が分けて動かしている仲間が、少し遅れて書き込むことがある。空になるまで、間を置いてくり返す
+    for (let i = 1; ; i++) {
+      try { fs.rmSync(profile, { recursive: true, force: true }); break } catch (e) {
+        if (i === 25) throw e
+        await sleep(200)
+      }
+    }
   }
 }

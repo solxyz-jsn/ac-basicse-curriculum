@@ -1,0 +1,6 @@
+2026-05-31 14:41:12 INFO  payment accepted P7001
+2026-05-31 15:00:00 WARN  server certificate expired notAfter=2026-05-31 15:00:00
+2026-05-31 15:03:20 ERROR tls handshake failed from ap1
+2026-06-01 01:18:55 INFO  certificate replaced notAfter=2027-05-31 15:00:00
+2026-06-01 01:20:00 INFO  reload completed
+2026-06-01 01:22:08 INFO  payment accepted P7009

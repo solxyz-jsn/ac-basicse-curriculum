@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 cd "$(dirname "$0")"
-export LC_ALL=${LC_ALL:-en_US.UTF-8}
+. ../../utf8.sh
 . ./generator.sh
 rm -rf work/app work/ts work/html
 main=work/app/src/main/java
@@ -9,7 +9,7 @@ echo "# 1 Java の interface と入れ物を作る"
 generate -c spring.yaml -i ../api/order.yaml -o work/gen
 mkdir -p "$main"; cp -R work/gen/src/main/java/. "$main/"; rm -rf work/gen
 cp project.xml work/app/pom.xml; cp OrderController.java "$main/com/example/order/"
-(cd "$main" && find . -name '*.java' | sort | sed 's/^\.\//  /')
+(cd "$main" && find . -name '*.java' | LC_ALL=C sort | sed 's/^\.\//  /')
 
 echo; echo "# 2 作られた interface の、メソッドの部分(OrderApi.java)"
 awk '/@RequestMapping/ { on = 1 } on { print } on && /\);/ { exit }' "$main/com/example/order/api/OrderApi.java"

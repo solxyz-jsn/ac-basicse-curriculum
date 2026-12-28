@@ -1,0 +1,3 @@
+[KO] all requests: p95 response time <= 300 ms
+[KO] all requests: error ratio <= 1 %
+mvn の終了コード: 1

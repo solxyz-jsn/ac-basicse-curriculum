@@ -1,0 +1,2 @@
+synchronized の中で待つ: 同時に最大 20 件
+ReentrantLock の中で待つ: 同時に最大 20 件

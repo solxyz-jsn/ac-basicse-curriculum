@@ -1,7 +1,7 @@
 # spring-core と thymeleaf の各レッスンの .sh が読み込む。target/app.jar を起動し、コマンドを動かして、結果を出す
 # レッスンの手順では、アプリを自分で起動し、別のターミナルで curl を打つ。ここは、それを自動にしたもの
 export PORT=${PORT:-18081}
-export LC_ALL=${LC_ALL:-en_US.UTF-8}
+. "$(dirname "${BASH_SOURCE[0]}")/../utf8.sh"
 URL=http://localhost:$PORT
 TMP=$(mktemp -d)
 APP=
