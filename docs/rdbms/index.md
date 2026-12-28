@@ -14,7 +14,7 @@ prerequisites: [sql, db-design, tx]
 
 ## このカリキュラムの位置づけ
 
-Oracle の案件が多い現場では、PostgreSQL への移行案件も増えている。
+Oracle の案件が多い現場では、PostgreSQL への移行案件も増えています。
 
 SQL には標準がありますが、どの製品にも、標準にない書き方と、少しずつ違う動きがあります。書き方の違いは、動かせばエラーで分かります。怖いのは、**エラーにならずに、結果だけが変わるもの**です。ここでは、そこを中心に見ていきます。
 
@@ -45,7 +45,7 @@ PostgreSQL の動きは、PostgreSQL 18 で実際に動かした結果です。O
 
 ## 総合演習
 
-Oracle の SQL を 7 つ、PostgreSQL で動くように直し、違いを 2 つに分ける。
+Oracle の SQL を 7 つ、PostgreSQL で動くように直し、違いを 2 つに分けます。
 
 - **入力:** `samples/rdbms/exercise`(`README.txt`、`oracle.sql`、`setup.sql`)
 - **成果物:** 直した `my.sql` と、「すぐエラーになる」「動くが結果が変わる」に分けた一覧、後のほうの見つけ方

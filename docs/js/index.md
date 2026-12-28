@@ -14,7 +14,7 @@ prerequisites: [html-css]
 
 ## このカリキュラムの位置づけ
 
-既存画面の jQuery を読む場面も、まだ多い。
+既存画面の jQuery を読む場面も、まだ多いです。
 
 新しい画面を書く力と、古い画面を読む力の両方が要ります。このカリキュラムでは、先にライブラリなしの書き方を身につけ、最後にその知識で jQuery を読み解きます。
 
@@ -50,7 +50,7 @@ cd samples/js && node server.mjs
 
 ## 総合演習
 
-受注一覧の画面に、検索の動きを付ける。HTML と API は用意してあり、JavaScript だけを書く。
+受注一覧の画面に、検索の動きを付けます。HTML と API は用意してあり、JavaScript だけを書きます。
 
 - **入力:** `samples/js/exercise/index.html` と、空の `main.js`。API は `GET /api/orders?customer=&from=&to=`
 - **画面の仕様**
@@ -61,7 +61,7 @@ cd samples/js && node server.mjs
   - 続けて検索したときは、必ず後の検索の結果を残す(「青葉」の検索だけ遅い)
   - 金額は `80,000` のように区切る。得意先名に記号が含まれていても、文字のまま出す
 - **成果物:** `main.js` と、分けたファイル
-- **採点:** `samples/js/exercise` で次のコマンドを動かすと、10 項目を自動で確かめられる。はじめはすべて NG になる
+- **採点:** `samples/js/exercise` で次のコマンドを動かすと、10 項目を自動で確かめられます。はじめはすべて NG になります
 
   ```bash
   node check.mjs

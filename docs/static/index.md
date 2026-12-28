@@ -42,7 +42,7 @@ prerequisites: [build, review, cicd]
 
 ## 総合演習
 
-文書のコーディング規約を、機械の決まりにして、導入の計画を立てる。
+文書のコーディング規約を、機械の決まりにして、導入の計画を立てます。
 
 - **入力:** `samples/static/exercise`(`README.txt`、`kiyaku.txt`、`Bad.java`、`Good.java`、`check.sh`)
 - **成果物:** 規約を 3 つに分けた表、`checkstyle.xml`、古い指摘 1,200 件への対応を含む導入の計画
