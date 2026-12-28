@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// test/04 全体像:どのテストケースを実行したかで、行(C0)と分岐(C1)の網羅がどう変わるか
+// test/04 全体像:どのテストケースを実行したかで、行網羅と分岐(C1)の網羅がどう変わるか
 // 値は samples/test の ShippingFee で、ケースの組み合わせごとに JaCoCo を実行して確かめた
 import { computed, ref } from 'vue'
 
@@ -46,7 +46,7 @@ const pct = (a: number, b: number) => Math.round(a / b * 100)
         <button v-for="c in cases" :key="c.id" :aria-pressed="on[c.id]" @click="on[c.id] = !on[c.id]">{{ c.label }}</button>
       </div>
     </div>
-    <svg class="fx" viewBox="0 0 680 290" role="img" aria-label="送料計算のコードの各行と分岐が、選んだテストケースで実行されたかどうかと、C0 と C1 の網羅率">
+    <svg class="fx" viewBox="0 0 680 290" role="img" aria-label="送料計算のコードの各行と分岐が、選んだテストケースで実行されたかどうかと、行網羅と C1 の網羅率">
       <g v-for="(l, i) in code" :key="i">
         <rect v-if="l.st !== 'none'" class="box" :class="cls(l.st)" x="20" :y="14 + i * 30" width="330" height="26" rx="3" />
         <text class="t-mono" x="34" :y="27 + i * 30">{{ l.text }}</text>
@@ -56,7 +56,7 @@ const pct = (a: number, b: number) => Math.round(a / b * 100)
         </g>
       </g>
 
-      <text class="t-strong" x="520" y="40">C0(行)</text>
+      <text class="t-strong" x="520" y="40">行網羅(Lines)</text>
       <rect class="box" x="520" y="56" width="140" height="16" rx="3" />
       <rect class="box good" x="520" y="56" :width="140 * lines.hit / lines.all" height="16" rx="3" />
       <text class="t-mono" x="520" y="88">{{ lines.hit }} / {{ lines.all }} 行 = {{ pct(lines.hit, lines.all) }}%</text>
@@ -74,7 +74,7 @@ const pct = (a: number, b: number) => Math.round(a / b * 100)
       <text class="t-sub" x="450" y="269">実行していない</text>
     </svg>
     <p class="fx-note">
-      「5,000 円・離島」だけでも全行を通る(C0 100%)が、2 つの if の「偽」は一度も通っていない(C1 50%)。
+      「5,000 円・離島」だけでも全行を通る(行網羅 100%)が、2 つの if の「偽」は一度も通っていない(C1 50%)。
       ケースを足して、C1 が 100% になる組み合わせを探してみる。
     </p>
   </div>
