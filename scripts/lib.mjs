@@ -10,6 +10,9 @@ export const byId = Object.fromEntries(nodes.map(n => [n.id, n]))
 export const STATUSES = ['seed', 'draft', 'review', 'published']
 export const CURRICULUM_SECTIONS = ['このカリキュラムの位置づけ', '到達目標', '前提知識', 'レッスン', '総合演習', '参考教材']
 export const LESSON_SECTIONS = ['このレッスンのゴール', '全体像', '解説', 'コード例', '手を動かす', 'よくある間違い', '現場では', '確認問題']
+// Academy に登録するサムネイル(scripts/thumbnails.mjs)。カリキュラムごとと、ここに挙げたページの分を作る
+export const THUMBNAIL_DIR = path.join(DOCS, 'public', 'thumbnails')
+export const PAGE_THUMBNAILS = ['roadmap', 'setup']
 
 const y = s => JSON.stringify(s) // YAML として安全な文字列
 
