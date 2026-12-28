@@ -157,11 +157,27 @@ VS Code の中のターミナルも、Ubuntu になります。Java の拡張機
 | --- | --- | --- |
 | `permission denied while trying to connect to the Docker daemon` | 手順 3 の設定が、まだ効いていない | PowerShell で `wsl --shutdown` を打ち、Ubuntu を開き直す |
 | `Cannot connect to the Docker daemon` | Docker が動いていない | A は `sudo systemctl start docker`。B は Docker Desktop を起動し、WSL Integration を確かめる |
-| `$'\r': command not found` | スクリプトの改行が、Windows の形(CRLF)になっている | Windows の側で広げたファイルを写さず、手順 4 を Ubuntu の中でやり直す |
+| `$'\r': command not found` | スクリプトの改行が、Windows の形(CRLF)になっている | 下の「改行が CRLF になっているとき」を見る |
 | `port is already allocated`、`Address already in use` | 前のサンプルが、動いたまま残っている | `docker ps` で名前を見て、自分が起動したものだけを `docker stop 名前` で止める。アプリは `Ctrl + C` で止める |
 | `mvn` のたびに、`sun.misc.Unsafe` の `WARNING` が 4 行出る | JDK 25 が、Maven の中の古い部品に注意している | そのままでよい。成功か失敗かは、最後の `BUILD SUCCESS` か `BUILD FAILURE` で見る |
 | `Could not transfer artifact` | 部品のダウンロードが、途中で切れた | もう一度、同じコマンドを打つ。毎回同じなら、下のネットワークの項目を見る |
 | PC が重い | WSL とコンテナが、メモリーを使っている | 使い終わったコンテナを止め、PowerShell で `wsl --shutdown` を打つ |
+
+### 改行が CRLF になっているとき
+
+点検で `× シェルスクリプトの改行が CRLF になっている` と出るのは、**Windows の Git で取ったファイル**を使っているときです。Windows の Git は、ファイルを取り出すときに、改行を Windows の形に変える設定になっていることがあります。
+
+今の教材には、変えさせない設定(`.gitattributes`)が入っています。ただし、**設定が入る前に取ったフォルダーは、`git pull` しても直りません。** 変わっていないファイルは、書き直されないからです。
+
+いちばん確かなのは、Ubuntu のターミナルで、別の名前のフォルダーに取り直すことです。
+
+```bash
+cd ~
+git clone 教材のURL curriculum-new
+bash curriculum-new/samples/check-env.sh
+```
+
+前のフォルダーに自分で書いたコードがあれば、写してから消します。zip で受け取った場合は、Windows の側で作り直した zip ではなく、元の zip を Ubuntu の中で広げます。
 
 ### 会社のネットワークで失敗するとき
 

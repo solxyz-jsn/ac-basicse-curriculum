@@ -40,7 +40,7 @@ case "$PWD" in
   /mnt/[a-z]/*) ng "教材が Windows の側($PWD)にある" "WSL の側(~/ の下)に置き直す。遅いうえに、鍵の権限を変えられず ssh のサンプルが動かない" ;;
   *) ok "教材の置き場所" ;;
 esac
-if grep -q $'\r' git/lib.sh; then ng "シェルスクリプトの改行が CRLF になっている" "WSL の側で、教材を取り直す"; else ok "改行(LF)"; fi
+if grep -q $'\r' git/lib.sh; then ng "シェルスクリプトの改行が CRLF になっている" "docs の「動かす環境の準備」の「改行が CRLF になっているとき」"; else ok "改行(LF)"; fi
 
 echo
 if [ "$bad" = 0 ]; then echo "準備ができました"; else echo "直すところが $bad か所あります"; exit 1; fi
