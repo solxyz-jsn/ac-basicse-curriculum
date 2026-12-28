@@ -35,6 +35,10 @@ INSERT INTO order_lines
 SELECT i, n, 'P' || lpad((i * n % 300)::text, 3, '0'), i % 9 + 1
 FROM generate_series(1, 200000) i, generate_series(1, 2) n;
 
+-- INSERT した行数の統計を、ここで反映させる。反映が ANALYZE の後になると、ANALYZE が数え直した行数に
+-- INSERT の分が足され、03/look.sql の「行数」が 2 倍になる(統計の反映は 1 秒ごとのため、速い環境でだけ起きる)
+SELECT pg_stat_force_next_flush() \g /dev/null
+
 VACUUM ANALYZE customers;
 VACUUM ANALYZE orders;
 VACUUM ANALYZE order_lines;
