@@ -139,6 +139,7 @@ import MockSwap from './figures/MockSwap.vue'
 - 1 ファイルのプログラム(`samples/<roadmapId>/<レッスン番号>/Main.java`): `java Main.java` の出力を同じフォルダの `expected.txt` に置く
 - SQL(`samples/sql/lessons/<レッスン番号>/*.sql`): psql の出力を同じ名前の `.out` に置く。本文では `<<< ....out{txt}` で結果も取り込む。`samples/sql` の Maven のテストが、PostgreSQL のコンテナで全ファイルを実行して `.out` と比べる。データを変える SQL は `ROLLBACK` で終える
 - サンプルは JDK 25 で動かす(CI も同じ)。書き方は Java 21 の案件でも使えるものにし、`pom.xml` の版は 21 のままにする。版で結果が変わるものは、両方の版で動かして違いを書く。出力をコメントに書くときは、実際に動かした結果を写す
+- 版の衝突や脆弱性を見せるために、わざと古い版に固定する依存は、`.github/dependabot.yml` の `ignore` にディレクトリごと足す。足さないと Dependabot が版を上げる PR を出し、本文や `.out` と合わなくなる
 - 「手を動かす」の手順は `<Try :minutes="15" dir="samples/<roadmapId>">` の中に番号付きで書く。「書き換えるとこう失敗する」と書く手順は、必ず実際に書き換えて動かし、出たメッセージを写す
 - 「よくある間違い」の悪い例・良い例は短い断片でよいので、`<Compare>` の `#bad` / `#good` に直接書く。理由は `#why` に書く
 
