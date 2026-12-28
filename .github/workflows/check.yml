@@ -1,7 +1,7 @@
 name: Check and build
 
-# 公開先は未定(DESIGN.md「公開と閲覧制限」)。ここでは検査とビルドだけを行い、
-# ビルド成果物を artifact として残す。デプロイは公開先が決まってから足す。
+# 検査・ビルド・サンプル実行を行い、main では GitHub Pages(https://solxyz-jsn.github.io/<リポジトリ名>/)へ公開する。
+# 公開の判断は DESIGN.md「公開と閲覧制限」。
 on:
   push:
     branches: [main]
@@ -26,11 +26,15 @@ jobs:
       - run: npm run check
       - run: npm run build
         env:
-          BASE: ${{ vars.SITE_BASE || '/' }}
-          VITE_PARENT_ORIGIN: ${{ vars.PARENT_ORIGIN }}
+          # GitHub Pages のプロジェクトサイトは /<リポジトリ名>/ の下に置かれる
+          BASE: ${{ vars.SITE_BASE || format('/{0}/', github.event.repository.name) }}
+          VITE_PARENT_ORIGIN: ${{ vars.PARENT_ORIGIN || 'https://academy.solxyz.co.jp' }}
       - uses: actions/upload-artifact@v4
         with:
           name: site
+          path: docs/.vitepress/dist
+      - uses: actions/upload-pages-artifact@v3
+        with:
           path: docs/.vitepress/dist
 
   # レッスンが取り込むサンプルコードを実際に動かす。Testcontainers のため Docker が要る(ubuntu-latest にはある)
@@ -49,3 +53,21 @@ jobs:
           cache: npm
       - run: npm ci # samples の cicd と openapi、ts、spa が、ここで入る部品を使う
       - run: bash scripts/test-samples.sh
+
+  # 検査とサンプルが通った main だけを公開する。リポジトリの Settings > Pages で Source を「GitHub Actions」にしておく
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [site, samples]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
