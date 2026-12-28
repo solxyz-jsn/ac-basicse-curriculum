@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # 書式をそろえたコミットを、履歴の調べものから外す
 cd "$(dirname "$0")"; D=$PWD
-export LC_ALL=${LC_ALL:-en_US.UTF-8} GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
+. ../../utf8.sh
+export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; cd "$T"
 commit() { # 名前 日付 説明
   git add -A

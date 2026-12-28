@@ -1,5 +1,5 @@
 # app の写しに、調べたいファイルを入れて、3 つの道具を動かす
-export LC_ALL=${LC_ALL:-en_US.UTF-8}
+. "$(dirname "${BASH_SOURCE[0]}")/../utf8.sh"
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT

@@ -1,5 +1,5 @@
 # 各レッスンの .sh が読み込む。app の写しを作り、.yml の中身を手元で動かす
-export LC_ALL=${LC_ALL:-en_US.UTF-8}
+. "$(dirname "${BASH_SOURCE[0]}")/../utf8.sh"
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT

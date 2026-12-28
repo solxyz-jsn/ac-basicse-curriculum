@@ -93,6 +93,7 @@ import MockSwap from './figures/MockSwap.vue'
 - **大きさ。** `viewBox` の幅は 680。文字は 12px 以上。線に重なる文字には `halo` を付ける
 - **読み上げ。** SVG に `role="img"` と `aria-label`、ボタンに `role="radio"` / `aria-checked` などを付ける。動きは `prefers-reduced-motion` で止める
 - **図の中の値も確かめる。** 図に出す日付や出力は、Java で実際に計算した値にする
+- **再読み込みしてからも確かめる。** ボタンを押したときの図は、サイト内を移動して開いたときと、ページを直接開いたときの両方で見る。直接開いたときだけ中身が消える不具合があった(`config.mts` の `keepStaticInFigures` で防いでいる)
 - `caption` は「図 n 何を見せる図か」を 1 文で書く
 
 ### コード例と手を動かす
@@ -140,6 +141,15 @@ import MockSwap from './figures/MockSwap.vue'
 - サンプルは JDK 25 で動かす(CI も同じ)。書き方は Java 21 の案件でも使えるものにし、`pom.xml` の版は 21 のままにする。版で結果が変わるものは、両方の版で動かして違いを書く。出力をコメントに書くときは、実際に動かした結果を写す
 - 「手を動かす」の手順は `<Try :minutes="15" dir="samples/<roadmapId>">` の中に番号付きで書く。「書き換えるとこう失敗する」と書く手順は、必ず実際に書き換えて動かし、出たメッセージを写す
 - 「よくある間違い」の悪い例・良い例は短い断片でよいので、`<Compare>` の `#bad` / `#good` に直接書く。理由は `#why` に書く
+
+### 動かす環境
+
+受講者の環境は `docs/setup.md` にまとめる。Windows では WSL の Ubuntu の中で全部を動かす前提で書き、Git Bash や PowerShell の手順は書かない。
+
+- ページの上に出る「使う道具」は、`samples/<roadmapId>/` のファイルから自動で決まる(`docs/.vitepress/theme/curricula.data.ts`)
+- 新しい道具を使うときは、`docs/setup.md` と、点検用の `samples/check-env.sh` に足す
+- 日本語を出力する `.sh` は、`LC_ALL` を直接決めず、`samples/utf8.sh` を読み込む。WSL の Ubuntu には、はじめは `en_US.UTF-8` がない
+- 改行は `.gitattributes` で変換しないようにしてある。シェルスクリプトは LF で保存する
 
 ## 検査ルール(scripts/check.mjs)
 

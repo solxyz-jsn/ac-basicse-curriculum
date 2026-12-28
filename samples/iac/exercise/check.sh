@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # main.tf が、4 つの条件を満たすかを調べる。使い方: bash check.sh [answer]
-cd "$(dirname "$0")/$1" || exit 1
-. "$(git rev-parse --show-toplevel)/samples/iac/lib.sh"
+cd "$(dirname "$0")" || exit 1
+lib=$PWD/../lib.sh
+cd "./$1" || exit 1
+. "$lib"
 fail=0
 judge() { if [ "$1" = 0 ]; then echo "○ $2"; else echo "× $2"; fail=1; fi; }
 # 値は環境変数で渡す(宣言していない変数は、無視される)

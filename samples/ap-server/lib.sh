@@ -1,7 +1,7 @@
 # 各レッスンの .sh が読み込む
 #   利用者 → web(nginx か Apache のコンテナ、18088 番) → ap1(18091 番)、ap2(18092 番)
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-export LC_ALL=${LC_ALL:-en_US.UTF-8}
+. "$(dirname "${BASH_SOURCE[0]}")/../utf8.sh"
 URL=http://localhost:18088
 TMP=$(mktemp -d)
 AP1=; AP2=

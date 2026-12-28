@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 cd "$(dirname "$0")"
-export LC_ALL=${LC_ALL:-en_US.UTF-8}
+. ../../utf8.sh
 . ./generator.sh
 rm -rf work/app work/ts work/html
 main=work/app/src/main/java
