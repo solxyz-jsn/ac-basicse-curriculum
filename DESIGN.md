@@ -21,7 +21,7 @@
 | 図 | HTML / SVG で作る Vue 部品。外枠は共通の `<Figure>`、図の本体はカリキュラムごとの `figures/` に置く | 時間軸や切り替えのある図など、仕組みを見せる図を自由に作れる。サイトのダークモードに追従し、追加の依存もない。Mermaid は配置を調整できないため使わない |
 | 前章 | `docs/roadmap.md`。段階ごとに任せられる仕事、仕事の例、55 本のつながりを図で見せる。本数、時間、前提は `data/roadmap.json` と各 index.md から作る | 学ぶ理由と行き先を先に渡す。数を手で書かないので、カリキュラムを変えてもずれない |
 | 前提の順番 | `prerequisites` は、同じ段階か前の段階だけを指す。必須は、必須だけを前提にする。循環させない。`scripts/check.mjs` で検査する | 前章で約束している順番を守る |
-| 公開先 | 特定のホスティングに依存しない静的ファイルとしてビルドし、eラーニングサイトと同じドメインの下に置く | 社外(自宅など、VPN なし)からも閲覧するため、閲覧の可否は eラーニングのログインで決める。別ドメインに置くと、iframe 内で認証の Cookie が送られないブラウザがある |
+| 公開先 | GitHub Pages(`https://solxyz-jsn.github.io/ac-basicse-curriculum/`)。特定のホスティングに依存しない静的ファイルとしてビルドし、`BASE` で置き場所を変えられるようにしておく | SOLXYZ Academy は `solxyz-jsn.github.io` 配下の教材を iframe で表示できるため、Academy を変更せずに埋め込める。閲覧制限はかからない(「公開と閲覧制限」) |
 
 ## 埋め込み(iframe)の仕様
 
@@ -55,7 +55,7 @@ iframe 内で開かれると `<html class="embedded">` が付き、VitePress の
 ### 親サイト側の実装例
 
 ```js
-const ORIGIN = 'https://<org>.github.io'
+const ORIGIN = 'https://solxyz-jsn.github.io'
 window.addEventListener('message', e => {
   if (e.origin !== ORIGIN || e.data?.source !== 'sier-curriculum') return
   if (e.data.type === 'resize') iframe.style.height = e.data.height + 'px'
@@ -65,23 +65,28 @@ window.addEventListener('message', e => {
 
 ## 公開と閲覧制限
 
-GitHub Pages は URL を知っていれば誰でも閲覧できるため、使わない(デプロイは削除済み。CI は検査・ビルド・サンプル実行だけを行い、ビルド成果物を artifact として残す)。代わりに、ビルド成果物(`docs/.vitepress/dist`)を eラーニングサイトと同じドメインの下に置き、閲覧できる人を eラーニングのログインで絞る。
+eラーニングサイトは SOLXYZ Academy(`https://academy.solxyz.co.jp`)。Academy は `https://solxyz-jsn.github.io/` 配下の教材を iframe で表示できるため、このリポジトリを solxyz-jsn の下に置き、GitHub Pages で `https://solxyz-jsn.github.io/ac-basicse-curriculum/` に公開する。Academy 側の改修は要らない。
 
-置き方は 2 通りあり、eラーニングサイトの方式が決まってから選ぶ。どちらでも、ビルドは `BASE` で置き場所のパスを変えるだけで、教材のコードは変わらない。
+- CI(`.github/workflows/check.yml`)は main への push で、検査・ビルド・サンプル実行が通ったあとに GitHub Pages へデプロイする。リポジトリの Settings > Pages で Source を「GitHub Actions」にしておく
+- ビルド時の `BASE` は `/<リポジトリ名>/`、`VITE_PARENT_ORIGIN` は `https://academy.solxyz.co.jp`。リポジトリの変数 `SITE_BASE`・`PARENT_ORIGIN` で上書きできる
+- Academy の管理画面には、コンテンツの URL として `https://solxyz-jsn.github.io/ac-basicse-curriculum/<roadmapId>/<2桁番号>` を登録する
+- 拡張子なしの URL(`/test/01`)は、GitHub Pages がそのまま `/test/01.html` を返すため、`cleanUrls: true` が動く
+
+GitHub Pages は URL を知っていれば誰でも閲覧できる。閲覧制限はかからないため、AGENTS.md の「書かない」を守り、誰でも読める前提で書く。
+
+閲覧制限が必要になったときは、ビルド成果物(`docs/.vitepress/dist`)を eラーニングサイトと同じドメインの下に置き、閲覧できる人を eラーニングのログインで絞る。どちらの置き方でも、ビルドは `BASE` で置き場所のパスを変えるだけで、教材のコードは変わらない。
 
 | 置き方 | 例 | 閲覧制限 | 注意点 |
 | --- | --- | --- | --- |
 | サブドメイン(推奨) | `curriculum.learning.example.co.jp`(S3 + CloudFront) | eラーニングがログイン後に CloudFront の署名付き Cookie を、親ドメイン宛てに発行する | eラーニング側に Cookie 発行の改修が必要。同じサイト(登録ドメインが同じ)なので、iframe 内でも Cookie が送られる |
 | eラーニングのホスティングの下 | `learning.example.co.jp/curriculum/` | eラーニングのログインがそのまま効く | eラーニングと同じオリジンになるため、教材の JavaScript から eラーニングのページやセッションに触れられる。教材に入った不具合や悪意のあるコードが、eラーニング側の脆弱性になる |
 
-どちらの置き方でも、配信側で拡張子なしの URL(`/test/01`)を `/test/01.html` に読み替える設定が要る。config の `cleanUrls: true` は、GitHub Pages ではそのまま動くが、S3 + CloudFront では CloudFront Functions などで読み替えないと 404 になる。
+どちらの置き方でも、配信側で拡張子なしの URL(`/test/01`)を `/test/01.html` に読み替える設定が要る。S3 + CloudFront では CloudFront Functions などで読み替えないと 404 になる。
 
 サブドメインを推奨するのは、同じオリジンにしないことで、教材側の不具合が eラーニングに及ばないようにするため。
 
-eラーニングサイトが製品・SaaS で Cookie 発行の改修ができない場合は、教材側で社内の ID 基盤(Entra ID など)によるログインを持つ。この場合、ID 基盤のログイン画面は iframe 内に表示できないことが多いため、ログインだけ別ウィンドウで行う作りが必要になる。
-
 ## 未決事項
 
-- eラーニングサイトを自社開発にするか、製品・SaaS にするか。これで閲覧制限の作り(署名付き Cookie か、教材側のログインか)と置き方が決まる(「公開と閲覧制限」)
+- 閲覧制限を設けるか。設ける場合の置き方は「公開と閲覧制限」の表から選ぶ
 - 閲覧制限ができたあとに、AGENTS.md の「書かない」をどこまで緩めるか。閲覧制限があっても、顧客名・案件名・実案件のコードは書かない
 - 完了の判定を「確認問題の全問正解」にするか、閾値(例: 80%)にするか。現状は全問正解

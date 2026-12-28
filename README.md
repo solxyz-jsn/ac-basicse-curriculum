@@ -39,6 +39,10 @@ npm run seed -- java-basic                                # 種を再生成(既�
 
 ## 公開
 
-公開先は決めている途中です(DESIGN.md「公開と閲覧制限」)。CI(`.github/workflows/check.yml`)は検査・ビルド・サンプル実行だけを行い、ビルド成果物を artifact `site` として残します。置き場所のパスはリポジトリの変数 `SITE_BASE`(例 `/curriculum/`)、埋め込み先のオリジンは `PARENT_ORIGIN` で指定します。
+`https://solxyz-jsn.github.io/ac-basicse-curriculum/` に GitHub Pages で公開し、SOLXYZ Academy から iframe で表示します(DESIGN.md「公開と閲覧制限」)。誰でも閲覧できるため、AGENTS.md の「書かない」を守ってください。
+
+CI(`.github/workflows/check.yml`)は検査・ビルド・サンプル実行を行い、ビルド成果物を artifact `site` として残します。main への push では、すべて通ったあとに GitHub Pages へデプロイします。リポジトリの Settings > Pages で Source を「GitHub Actions」にしておいてください。
+
+置き場所のパスは既定で `/<リポジトリ名>/`、埋め込み先のオリジンは既定で `https://academy.solxyz.co.jp` です。それぞれリポジトリの変数 `SITE_BASE`、`PARENT_ORIGIN` で上書きできます。Academy の管理画面には、コンテンツの URL として `https://solxyz-jsn.github.io/ac-basicse-curriculum/java-basic/01` のような URL を登録します。
 
 執筆のルールは [AGENTS.md](./AGENTS.md)、構成の判断理由と埋め込みの仕様は [DESIGN.md](./DESIGN.md) を参照してください。
