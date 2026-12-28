@@ -1,11 +1,11 @@
 # 1 Java の interface と入れ物を作る
+  com/example/order/OrderController.java
   com/example/order/api/ApiUtil.java
   com/example/order/api/OrderApi.java
   com/example/order/model/NewOrder.java
   com/example/order/model/Order.java
   com/example/order/model/Problem.java
   com/example/order/model/Status.java
-  com/example/order/OrderController.java
   org/openapitools/configuration/EnumConverterConfiguration.java
 
 # 2 作られた interface の、メソッドの部分(OrderApi.java)
