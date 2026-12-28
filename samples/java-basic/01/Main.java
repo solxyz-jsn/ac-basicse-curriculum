@@ -37,11 +37,32 @@ class RecordingNotifier implements Notifier {
     }
 }
 
-/** 支払方法。許可した 3 種類以外は作れない */
-sealed interface PaymentMethod permits CreditCard, BankTransfer, ConvenienceStore {}
-record CreditCard(String last4) implements PaymentMethod {}
-record BankTransfer(String accountName) implements PaymentMethod {}
-record ConvenienceStore(String paymentNumber) implements PaymentMethod {}
+/** 支払方法ごとの案内文を返す約束 */
+interface PaymentMethod {
+    String guidance();
+}
+
+class CreditCard implements PaymentMethod {
+    private final String last4;
+
+    CreditCard(String last4) { this.last4 = last4; }
+
+    @Override
+    public String guidance() {
+        return "末尾 " + last4 + " のカードで再決済してください";
+    }
+}
+
+class ConvenienceStore implements PaymentMethod {
+    private final String paymentNumber;
+
+    ConvenienceStore(String paymentNumber) { this.paymentNumber = paymentNumber; }
+
+    @Override
+    public String guidance() {
+        return "払込番号 " + paymentNumber + " でお支払いください";
+    }
+}
 
 class DunningService {
     private final Notifier notifier;
@@ -51,14 +72,6 @@ class DunningService {
     }
 
     void remind(String customerMail, PaymentMethod method) {
-        notifier.send(customerMail, guidance(method));
-    }
-
-    static String guidance(PaymentMethod method) {
-        return switch (method) {          // 全種類を網羅していれば default は不要
-            case CreditCard c       -> "末尾 " + c.last4() + " のカードで再決済してください";
-            case BankTransfer b     -> "振込名義「" + b.accountName() + "」でお振り込みください";
-            case ConvenienceStore s -> "払込番号 " + s.paymentNumber() + " でお支払いください";
-        };
+        notifier.send(customerMail, method.guidance());
     }
 }
