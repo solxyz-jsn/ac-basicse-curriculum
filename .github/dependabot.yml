@@ -1,0 +1,24 @@
+version: 2
+updates:
+  # 教材のために古い版に固定しているサンプル。版を上げると、レッスンの本文や .out と合わなくなる。
+  # セキュリティ更新の PR も出さないよう ignore に入れ、版の更新の PR は open-pull-requests-limit: 0 で止める。
+  # 本番では動かさず、受講者が手元で動かすだけのコード。
+
+  # build/02: Maven が「近いほう」の commons-lang3 3.12.0 を選び、commons-text 1.12.0 が求める 3.14.0 が捨てられる例
+  - package-ecosystem: maven
+    directory: /samples/build/02
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    ignore:
+      - dependency-name: org.apache.commons:commons-lang3
+      - dependency-name: org.apache.commons:commons-text
+
+  # deps/01: 依存の一覧(SBOM)を出す例。run.out に全部の版が書いてある
+  - package-ecosystem: maven
+    directory: /samples/deps/01/app
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    ignore:
+      - dependency-name: "*"
