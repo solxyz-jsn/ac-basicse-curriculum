@@ -53,7 +53,7 @@ wsl --install -d Ubuntu-26.04
 wsl --list --verbose
 ```
 
-`Ubuntu-26.04` にするのは、JDK 25、Maven、Node.js 22 が、Ubuntu の標準の配布元だけでそろうからです。24.04 では Node.js が 18 と古く、そのままでは動かないサンプルがあります(2026年12月時点)。
+`Ubuntu-26.04` にするのは、教材のサンプルを動かして確かめた版だからです(2026年12月時点)。
 
 ### 2. 道具を入れる
 
@@ -61,8 +61,26 @@ wsl --list --verbose
 
 ```bash
 sudo apt update
-sudo apt install -y git curl unzip xxd openssh-client openjdk-25-jdk maven nodejs npm
+sudo apt install -y git curl unzip xxd xz-utils openssh-client openjdk-25-jdk maven
 ```
+
+Node.js だけは、公式の配布元から入れます。Ubuntu の標準の `nodejs` は、TypeScript をそのまま動かす機能が外されていて、`ts` のサンプルが動きません(2026年12月時点)。
+
+```bash
+cd /tmp
+V=v24.24.0
+curl -fLO https://nodejs.org/dist/$V/node-$V-linux-x64.tar.xz
+curl -fsSL https://nodejs.org/dist/$V/SHASUMS256.txt | grep "node-$V-linux-x64.tar.xz" | sha256sum -c
+```
+
+最後の行は、取ったファイルが公式のものと同じかを調べています。`OK` と出たら、入れます。
+
+```bash
+sudo tar -xJf node-v24.24.0-linux-x64.tar.xz -C /usr/local --strip-components=1 --no-same-owner
+node -v
+```
+
+`v24.24.0` と出れば入っています。CPU が Arm の PC では、`x64` を `arm64` に読み替えます。
 
 Windows の側に JDK や Node.js が入っていても、Ubuntu の側に別に入れます。
 

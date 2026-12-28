@@ -12,8 +12,15 @@ at_least() {
   else ng "$1 $2 は古い($3 以上が要る)" "$4"; fi
 }
 at_least "JDK" "$(javac -version 2>&1 | sed -n 's/^javac \([0-9]*\).*/\1/p')" 25 "sudo apt install openjdk-25-jdk"
-at_least "Node.js" "$(node -v 2> /dev/null | sed 's/^v\([0-9]*\).*/\1/')" 22 "sudo apt install nodejs npm(Ubuntu 26.04 の場合)"
-for c in "mvn maven" "git git" "curl curl" "unzip unzip" "xxd xxd" "ssh openssh-client" "npm npm"; do
+at_least "Node.js" "$(node -v 2> /dev/null | sed 's/^v\([0-9]*\).*/\1/')" 22 "docs の「動かす環境の準備」の手順 2"
+# Ubuntu の標準の nodejs は、TypeScript をそのまま動かす機能が外されている
+if command -v node > /dev/null; then
+  case "$(node -p 'process.features.typescript' 2> /dev/null)" in
+    strip | transform) ok "Node.js で TypeScript が動く" ;;
+    *) ng "この Node.js($(command -v node))では TypeScript が動かない" "docs の「動かす環境の準備」の手順 2 の、公式の Node.js を入れる" ;;
+  esac
+fi
+for c in "mvn maven" "git git" "curl curl" "unzip unzip" "xxd xxd" "ssh openssh-client"; do
   set -- $c
   if command -v "$1" > /dev/null; then ok "$1"; else ng "$1 がない" "sudo apt install $2"; fi
 done
