@@ -33,7 +33,7 @@ fi
 if ! command -v docker > /dev/null; then ng "docker がない" "docs の「動かす環境の準備」の手順 3"
 elif docker info > /dev/null 2>&1; then ok "Docker が動いている"
 elif docker info 2>&1 | grep -qi 'permission denied'; then ng "Docker を使う権限がない" 'sudo usermod -aG docker $USER の後、PowerShell で wsl --shutdown を動かして開き直す'
-else ng "Docker が動いていない" "sudo systemctl start docker(Docker Desktop なら、起動して WSL Integration を有効にする)"; fi
+else ng "Docker が動いていない" "sudo systemctl start docker"; fi
 if docker compose version > /dev/null 2>&1; then ok "docker compose"; else ng "docker compose がない" "sudo apt install docker-compose-v2"; fi
 
 case "$PWD" in
