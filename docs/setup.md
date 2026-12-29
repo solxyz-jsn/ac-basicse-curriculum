@@ -20,8 +20,6 @@ import WslLayers from './.vitepress/theme/components/roadmap/WslLayers.vue'
   <WslLayers />
 </Figure>
 
-**Docker Desktop を使う場合も、WSL 2 を入れます。** Docker Desktop には Hyper-V で動かす方式もありますが、Windows の Home では使えず、この教材のシェルスクリプトを動かす場所も別に要ります。
-
 ### 先に、会社に確かめること
 
 | 確かめること | 理由 |
@@ -29,9 +27,6 @@ import WslLayers from './.vitepress/theme/components/roadmap/WslLayers.vue'
 | WSL を使ってよいか、管理者の権限があるか | WSL を入れるときに要る。会社の PC では、情報システム部門の作業になることがある |
 | 仮想化が有効か(タスク マネージャーの「パフォーマンス」→「CPU」→「仮想化」) | 無効だと、WSL 2 が動かない。直すには、PC の起動時の設定(BIOS / UEFI)を変える |
 | プロキシや VPN を通すか | 通すときは、下の「会社のネットワークで失敗するとき」の設定が要る |
-| Docker Desktop の契約があるか | 契約がなくても、下の手順 3 の A なら進められる |
-
-Docker Desktop は、**従業員が 250 人以上、または年間の売上が 1,000 万ドル以上の会社が仕事で使うと、有償**です(2026年12月時点。正しい条件は[契約の本文](https://www.docker.com/legal/docker-subscription-service-agreement/)で確かめます)。研修も仕事のうちです。個人で無料だからと、会社の PC に入れないでください。
 
 ## Windows での手順
 
@@ -86,9 +81,7 @@ Windows の側に JDK や Node.js が入っていても、Ubuntu の側に別に
 
 ### 3. Docker を入れる
 
-**A と B の、どちらか一方だけ**にします。両方を入れると、どちらの Docker につながっているのか分からなくなります。
-
-**A. WSL の Ubuntu に入れる(おすすめ)。** Docker Desktop の契約は要りません。
+Docker は、WSL の Ubuntu に入れます。
 
 ```bash
 sudo apt install -y docker.io docker-compose-v2 docker-buildx
@@ -101,9 +94,7 @@ sudo usermod -aG docker $USER
 wsl --shutdown
 ```
 
-**B. Docker Desktop を使う(会社に契約がある場合)。** [公式の手順](https://docs.docker.com/desktop/setup/install/windows-install/)で Windows に入れます。Settings の Resources → WSL Integration で、`Ubuntu-26.04` を有効にします。
-
-どちらでも、Ubuntu のターミナルで次を打ち、`Hello from Docker!` と出れば動いています。
+Ubuntu のターミナルで次を打ち、`Hello from Docker!` と出れば動いています。
 
 ```bash
 docker run --rm hello-world
@@ -156,7 +147,7 @@ VS Code の中のターミナルも、Ubuntu になります。Java の拡張機
 | 出たもの | 原因 | 直し方 |
 | --- | --- | --- |
 | `permission denied while trying to connect to the Docker daemon` | 手順 3 の設定が、まだ効いていない | PowerShell で `wsl --shutdown` を打ち、Ubuntu を開き直す |
-| `Cannot connect to the Docker daemon` | Docker が動いていない | A は `sudo systemctl start docker`。B は Docker Desktop を起動し、WSL Integration を確かめる |
+| `Cannot connect to the Docker daemon` | Docker が動いていない | `sudo systemctl start docker` を打つ |
 | `$'\r': command not found` | スクリプトの改行が、Windows の形(CRLF)になっている | 下の「改行が CRLF になっているとき」を見る |
 | `port is already allocated`、`Address already in use` | 前のサンプルが、動いたまま残っている | `docker ps` で名前を見て、自分が起動したものだけを `docker stop 名前` で止める。アプリは `Ctrl + C` で止める |
 | `mvn` のたびに、`sun.misc.Unsafe` の `WARNING` が 4 行出る | JDK 25 が、Maven の中の古い部品に注意している | そのままでよい。成功か失敗かは、最後の `BUILD SUCCESS` か `BUILD FAILURE` で見る |
@@ -203,12 +194,10 @@ sudo apt install -y ./google-chrome-stable_current_amd64.deb
 
 ## Mac の場合
 
-WSL は要りません。`bash` は初めから入っています。JDK 25、Maven、Node.js 22 以上、Docker を入れ、手順 5 の点検を動かします。Docker Desktop の契約の条件は、Windows と同じです。
+WSL は要りません。`bash` は初めから入っています。JDK 25、Maven、Node.js 22 以上、Docker を入れ、手順 5 の点検を動かします。
 
 ## どこまで確かめてあるか
 
-手順 2 の道具と、手順 3 の A の Docker の部品は、Ubuntu 26.04 に入れて、教材のサンプルが動くことを確かめています(2026年12月時点)。確かめたのは Ubuntu のコンテナの中で、`linux` と `integration` のサンプルは、そこでは動かせていません(自動のテストでは動いています)。Chrome を入れるコマンドも、同じところで確かめました。**WSL を入れる手順、WSL の中での Docker の起動、Docker Desktop、VS Code は、公式の説明などをもとに書いたもので、Windows の実機では動かしていません。** 違うところがあれば、研修の担当者に知らせてください。
+手順 2 の道具と、手順 3 の Docker の部品は、Ubuntu 26.04 に入れて、教材のサンプルが動くことを確かめています(2026年12月時点)。確かめたのは Ubuntu のコンテナの中で、`linux` と `integration` のサンプルは、そこでは動かせていません(自動のテストでは動いています)。Chrome を入れるコマンドも、同じところで確かめました。**WSL を入れる手順、WSL の中での Docker の起動、VS Code は、公式の説明などをもとに書いたもので、Windows の実機では動かしていません。** 違うところがあれば、研修の担当者に知らせてください。
 
 - [WSL を入れる(Microsoft)](https://learn.microsoft.com/ja-jp/windows/wsl/install)
-- [Docker Desktop を Windows に入れる(Docker)](https://docs.docker.com/desktop/setup/install/windows-install/)
-- [WSL で使うときのファイルの置き場所(Docker)](https://docs.docker.com/desktop/features/wsl/best-practices/)
