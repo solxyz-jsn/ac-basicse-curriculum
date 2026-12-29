@@ -47,7 +47,60 @@ export function initEmbed(router: Router) {
     if (d.type === 'theme') document.documentElement.classList.toggle('dark', d.value === 'dark')
   })
 
+  // 親サイトはページ 1 枚を 1 コンテンツとして登録し、表示や受講記録をそのページに結びつける。
+  // iframe の中でほかのページへ移ると親の表示とずれるので、同じページ内の移動だけを許す。
+  // サイト内のリンクは VitePress のルーターが先に受け取って go() を呼ぶので、ここで取り消す
+  const before = router.onBeforeRouteChange
+  router.onBeforeRouteChange = async (to) => {
+    if (new URL(to, location.href).pathname !== location.pathname) return false
+    return before?.(to)
+  }
+  // ルーターが扱わないリンク(外部のサイト、target 付き、ページ以外のファイル)は、ブラウザの移動を止める
+  window.addEventListener('click', e => {
+    const a = e.target instanceof Element ? e.target.closest('a') : null
+    const href = a?.getAttribute('href') ?? a?.getAttribute('xlink:href')
+    if (!a || href == null) return
+    const url = new URL(href, a.baseURI)
+    if (url.origin === location.origin && url.pathname === location.pathname && url.search === location.search) return
+    e.preventDefault()
+    // 親の sandbox は新しいタブを開かせないので、外部のサイトは URL を写せるようにする
+    if (url.origin !== location.origin) showExternal(url.href)
+  }, true)
+
   const prev = router.onAfterRouteChange
   router.onAfterRouteChange = (to) => { prev?.(to); post('ready'); window.scrollTo(0, 0) }
   post('ready')
+}
+
+// 外部のサイトへのリンクを押したときの案内。Vue の外(body の直下)に置く
+function showExternal(href: string) {
+  document.querySelector('.embed-link')?.remove()
+  const box = document.createElement('div')
+  box.className = 'embed-link'
+  box.setAttribute('role', 'dialog')
+  box.setAttribute('aria-label', '外部のサイトへのリンク')
+  box.innerHTML = `
+    <p>この画面の中では、ほかのサイトを開けません。URL をコピーして、ブラウザの新しいタブで開いてください。</p>
+    <div class="row">
+      <input type="text" readonly aria-label="URL">
+      <button type="button" data-act="copy">コピー</button>
+      <button type="button" data-act="close" aria-label="閉じる">×</button>
+    </div>
+    <p class="done" role="status"></p>`
+  const input = box.querySelector('input')!
+  input.value = href
+  const close = () => box.remove()
+  box.addEventListener('keydown', e => { if (e.key === 'Escape') close() })
+  box.addEventListener('click', e => {
+    const act = (e.target as Element).closest('button')?.dataset.act
+    if (act === 'close') return close()
+    if (act !== 'copy') return
+    input.select()
+    // 親の iframe は clipboard-write を許していないので navigator.clipboard は使えない。選択範囲をコピーする
+    const ok = document.execCommand('copy')
+    box.querySelector('.done')!.textContent = ok ? 'コピーしました。' : 'コピーできませんでした。選択されている URL を Ctrl+C でコピーしてください。'
+  })
+  document.body.append(box)
+  input.focus()
+  input.select()
 }

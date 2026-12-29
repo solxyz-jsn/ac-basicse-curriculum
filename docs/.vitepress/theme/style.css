@@ -11,6 +11,30 @@ html.embedded .VPDoc .container { max-width: 900px !important }
 html.embedded .VPDoc .aside { display: none !important }
 html.embedded .VPDoc .content { max-width: 100% !important; padding: 0 !important }
 html.embedded .VPDoc .content-container { max-width: 100% !important }
+/* 埋め込みモードではページを移動させない(embed.ts)。前へ・次へは親サイトのサイドバーで選ぶ */
+html.embedded .VPDocFooter .prev-next { display: none }
+/* サイト内のリンク(相対パスとサイトの絶対パス)は押しても動かないので、リンクに見せない */
+html.embedded a:not([href^="#"]):not([href^="http"]) {
+  color: inherit; text-decoration: none; font-weight: inherit; cursor: text; pointer-events: none
+}
+/* 外部のサイトへのリンクを押したときの案内 */
+.embed-link {
+  position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 100; max-width: 640px; margin: 0 auto;
+  padding: 12px 16px; border: 1px solid var(--vp-c-divider); border-radius: 8px;
+  background: var(--vp-c-bg); box-shadow: var(--vp-shadow-3); font-size: 14px; line-height: 1.6
+}
+.embed-link p { margin: 0 }
+.embed-link .row { display: flex; gap: 8px; margin-top: 8px }
+.embed-link input {
+  flex: 1; min-width: 0; padding: 4px 8px; border: 1px solid var(--vp-c-divider); border-radius: 4px;
+  background: var(--vp-c-bg-soft); color: var(--vp-c-text-1); font-family: var(--vp-font-family-mono); font-size: 13px
+}
+.embed-link button {
+  padding: 4px 12px; border: 1px solid var(--vp-c-divider); border-radius: 4px; background: var(--vp-c-bg-soft); color: var(--vp-c-text-1)
+}
+.embed-link button:hover { border-color: var(--vp-c-brand-1) }
+.embed-link .done { margin-top: 6px; color: var(--vp-c-text-2); font-size: 13px }
+.embed-link .done:empty { display: none }
 
 /* ---- 図の書式 --------------------------------------------------------------
    図(docs/<id>/figures/*.vue)の SVG はこのクラスで色と文字をそろえる。
